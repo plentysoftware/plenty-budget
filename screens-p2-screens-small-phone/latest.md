@@ -1,35 +1,28 @@
 # screens-p2-screens-small-phone: success
 
-- commit: a7eeb01261df7ed1a572fe988a135d615e09fe7a
+- commit: 80a298c8082145575a6d9cfd85e18cbe4a504ee2
 - ref: p2-screens
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47778897128
-- time: 2026-12-07T09:47:59Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47808987196
+- time: 2026-12-07T12:10:01Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 2m 5s
-62 actionable tasks: 62 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-Screen: small-phone, 720x1280, text 1x
-
-## light
-
-- Settings > Your data: opened a new screen
-- Settings > Your data > Choose what to export: opened a dialog
-- Settings > Your data > About Choose what to export: opened a dialog
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-- Settings > Your data > About Choose what to import: opened a dialog
-- Settings > Your data > Move to a new phone: opened a new screen
-- Settings > Your data > About Move to a new phone: opened a dialog
 - Settings > Your data > What's stored: opened a dialog
 - Settings > Your data > About What's stored: opened a dialog
 - Settings > Recycle bin: opened a new screen
+- Settings > Accounts: opened a new screen
+- Settings > Accounts > Add an account: opened a new screen
+- Settings > Categories: opened a new screen
+- Settings > Categories > Add a category: opened a new screen
+- Settings > Bills and pay: opened a new screen
+- Settings > Bills and pay > Add a bill or pay: opened a new screen
+- Settings > Savings goals: opened a new screen
+- Settings > Savings goals > Add a goal: opened a new screen
+- Settings > Bring in a statement: opened another app (com.google.android.documentsui)
+- Settings > Export activity as CSV: opened another app (com.google.android.documentsui)
 - Settings > Budget: opened a new screen
 - Settings > Budget > Ways of keeping track, Both: opened a dialog
 - Settings > Budget > About Ways of keeping track: opened a dialog
@@ -109,14 +102,21 @@ Screen: small-phone, 720x1280, text 1x
 - Settings > About > Version, 0.1.0 (1): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > What's new: opened a web page in the browser
+- Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 
 ## dark (true black)
 
+- Settings > Plenty Connect: opened a new screen
 - Settings > Your data: opened a new screen
 - Settings > Recycle bin: opened a new screen
+- Settings > Accounts: opened a new screen
+- Settings > Categories: opened a new screen
+- Settings > Bills and pay: opened a new screen
+- Settings > Savings goals: opened a new screen
+- Settings > Bring in a statement: opened another app (com.google.android.documentsui)
+- Settings > Export activity as CSV: opened another app (com.google.android.documentsui)
 - Settings > Budget: opened a new screen
 - Settings > Permissions: opened a new screen
 - Settings > Make it yours: opened a new screen
