@@ -1,31 +1,25 @@
 # Plenty Budget: status
 
-## Version
+**Now:** 0.1.0 (beta) in progress. Branch `p2-screens` builds and passes its 61 unit tests (run 47777251483).
 
-0.1.0 (in progress, not released). December 2026. Shared code: plenty-apps (submodule).
+## Done
+- Logic (tested): money in whole cents, periods (monthly 1 to 28, fortnightly), repeats, ledger, budget sheet, rollover.
+- Data: tables with atomic writes, recycle bin restore for transactions, export and import (adds only missing records).
+- Screens: Home, Activity, Budget (tap plan or spent to change), Insights (donut, by account), Add / change / delete, Settings (Budget page plus the shared pages).
+- First open: pick Every dollar, Budget sheet or Both, then the starter accounts.
+- New icon (S2): braided money tree in a pot with a coin.
 
-## What it does now
+## Next, in order
+1. Screens, light and dark, read the report, fix what is flagged.
+2. Accounts and Categories pages (add, rename, archive, order, colour).
+3. Bills (recurring) and Goals pages.
+4. Scan tab: on-phone receipt reading and the Check receipt screen.
+5. Plenty Connect sync (needs the server side first, see HANDOVER).
+6. Import formats (CSV, QIF, OFX), widget, app lock.
 
-Money, budget periods, repeats and the ledger maths are done and tested (unit tests reproduce the design's sample figures). The data store saves safely. The app shell is being built (see Next).
+## Held (build nothing until Declan says "go")
+- Nothing held yet.
 
-## Decisions made
-
-- Name Plenty Budget, home screen "Budget", app ID `org.plentysoftware.budget`, repo `plenty-budget`.
-- Colours: Shiraz #6E1F33 with Gold #F2B33D. Icon: the braided money tree in a coin pot.
-- Monthly and fortnightly periods, rollover, savings goals. Built on To Do's structure.
-
-## Held (waiting for Declan's go)
-
-- Nothing.
-
-## Next
-
-- Screens, Settings, receipt scanner, Your data, Plenty Connect, PlentySync, checks, 0.1.0 release.
-
-## Known issues
-
-- None known.
-
-## For the Plenty Connect chat
-
-- See `docs/HANDOVER.md`.
+## Not done yet, so 0.1.0 is not published
+- Screens and household checks not run.
+- Signing secrets not confirmed: `gh secret list --repo plentysoftware/plenty-budget`.
