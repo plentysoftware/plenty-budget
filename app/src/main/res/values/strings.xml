@@ -182,4 +182,34 @@
     <string name="bm_add_account">Add an account</string>
     <string name="bm_add_category">Add a category</string>
     <string name="bm_manage">Manage</string>
+
+    <!-- Scan -->
+    <string name="sc_title">Scan a receipt</string>
+    <string name="sc_check_title">Check receipt</string>
+    <string name="sc_intro">Take a photo of the receipt or pick one from your photos. Budget reads it on this phone: the picture never leaves it and is not kept.</string>
+    <string name="sc_take">Take a photo</string>
+    <string name="sc_pick">Choose a photo</string>
+    <string name="sc_tips">Lay the receipt flat on a dark table in good light, with the text upright and filling the photo.</string>
+    <string name="sc_reading">Reading the receipt…</string>
+    <string name="sc_failed">Budget could not read that photo. Try again with better light, or add the spending by hand.</string>
+    <string name="sc_no_reader">The receipt reader is missing from this build.</string>
+    <string name="sc_nothing_found">Nothing that looks like items was found. You can type them in below.</string>
+    <string name="sc_shop">Shop</string>
+    <string name="sc_items">Items</string>
+    <string name="sc_item_name">Item</string>
+    <string name="sc_add_item">Add an item</string>
+    <string name="sc_remove_item">Remove item</string>
+    <string name="sc_pick_category">Category for %1$s</string>
+    <string name="sc_adds_up">Items add up to %1$s. The receipt says %2$s.</string>
+    <string name="sc_adds_up_ok">Items add up to %1$s, the same as the receipt.</string>
+    <string name="sc_items_only">Items add up to %1$s.</string>
+    <string name="sc_save">Save %1$s</string>
+    <string name="sc_save_none">Add at least one item with an amount.</string>
+    <string name="sc_saved">Saved %1$d items</string>
+    <string name="sc_duplicate">This looks like a receipt you already saved: same shop, day and total.</string>
+    <string name="sc_save_anyway">Save anyway</string>
+    <string name="sc_cancel">Cancel</string>
+    <string name="sc_recent">Recent receipts</string>
+    <string name="sc_no_recent">No receipts yet.</string>
+    <string name="sc_receipt_items">%1$d items</string>
 </resources>
