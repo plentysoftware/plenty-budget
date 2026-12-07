@@ -80,8 +80,33 @@ android {
     }
 }
 
+// The receipt reader's English language file (Tesseract "fast" data, Apache 2.0). It is fetched when the app is built,
+// kept out of the repository, and checked against the pinned SHA-256 in gradle.properties (TESSDATA_SHA256).
+val tessdataDir = layout.buildDirectory.dir("generated/tessdata")
+val fetchTessdata by tasks.registering {
+    val out = tessdataDir.map { it.file("tessdata/eng.traineddata").asFile }
+    val expected = providers.gradleProperty("TESSDATA_SHA256").orElse("")
+    outputs.file(out)
+    doLast {
+        val file = out.get()
+        file.parentFile.mkdirs()
+        val url = java.net.URI("https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/eng.traineddata").toURL()
+        val bytes = url.openStream().use { it.readBytes() }
+        val sha = java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        println("tessdata eng.traineddata sha256=$sha size=${bytes.size}")
+        if (bytes.size < 1_000_000) throw GradleException("The language file download looks wrong (${bytes.size} bytes)")
+        if (expected.get().isNotEmpty() && expected.get() != sha) throw GradleException("The language file does not match the pinned SHA-256 ($sha)")
+        file.writeBytes(bytes)
+    }
+}
+android.sourceSets.getByName("main").assets.directories.add(tessdataDir.get().asFile.path)
+tasks.configureEach {
+    if (name.startsWith("merge") && name.endsWith("Assets")) dependsOn(fetchTessdata)
+}
+
 dependencies {
     implementation(libs.fossify.commons)
+    implementation("cz.adaptech.tesseract4android:tesseract4android:4.7.0")
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.recyclerview)

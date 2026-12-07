@@ -73,6 +73,7 @@ class MainActivity : BudgetBaseActivity() {
         PlentyUi.placeFab(binding.mainNew, bottom)
         binding.mainNew.setOnClickListener { startActivity(Intent(this, AddActivity::class.java)) }
         listOf(data.accounts, data.txns).forEach { it.addListener(changed) }
+        data.receipts.addListener(changed)
         data.plans.addListener(changed)
         data.recurring.addListener(changed)
         // first open: the shared welcome (privacy, backup), then how to keep track and which accounts
@@ -105,6 +106,7 @@ class MainActivity : BudgetBaseActivity() {
         bottom.setTabs(listOf(
             PlentyBottomBar.Tab(HOME, R.drawable.bd_ic_home, getString(R.string.bd_home)),
             PlentyBottomBar.Tab(ACTIVITY, R.drawable.bd_ic_activity, getString(R.string.bd_activity)),
+            PlentyBottomBar.Tab(SCAN, R.drawable.bd_ic_scan, getString(R.string.bd_scan)),
             PlentyBottomBar.Tab(BUDGET, R.drawable.bd_ic_budget, getString(R.string.bd_budget)),
             PlentyBottomBar.Tab(INSIGHTS, R.drawable.bd_ic_insights, getString(R.string.bd_insights)),
         ), tab)
@@ -186,6 +188,10 @@ class MainActivity : BudgetBaseActivity() {
             ACTIVITY -> {
                 top.setTitle(getString(R.string.bd_activity))
                 activityScreen(content)
+            }
+            SCAN -> {
+                top.setTitle(getString(R.string.bd_scan))
+                scanScreen(content)
             }
             BUDGET -> {
                 top.setTitle(getString(R.string.bd_budget))
@@ -427,7 +433,7 @@ class MainActivity : BudgetBaseActivity() {
                 names.addView(label(getString(R.string.bd_transfer_to, nameOf(t.account), nameOf(t.toAccount)), 0.8f, false, soft()))
             }
             else -> {
-                names.addView(label(t.note.ifEmpty { categoryName(t.category) }, 1f, true))
+                names.addView(label(if (r.isGroup) (data.receipts.get(t.receipt)?.shop?.ifEmpty { null } ?: t.note) else t.note.ifEmpty { categoryName(t.category) }, 1f, true))
                 names.addView(label(
                     if (r.isGroup) getString(R.string.bd_items, r.txns.map { it.category }.distinct().size) + " · " + accountsIn.joinToString(" and ")
                     else (if (t.type == Txn.INCOME) getString(R.string.bd_income_word) else categoryName(t.category)) + " · " + nameOf(t.account),
@@ -444,6 +450,37 @@ class MainActivity : BudgetBaseActivity() {
         line.addView(label(amount, 1f, true, if (t.type == Txn.INCOME) green() else getProperTextColor()))
         line.setOnClickListener { startActivity(Intent(this, AddActivity::class.java).putExtra(AddActivity.ID, t.id)) }
         return line
+    }
+
+    // ---- Scan
+
+    private fun scanScreen(content: LinearLayout) {
+        content.addView(label(getString(R.string.sc_intro), 1f).apply { setPadding(dp(4), dp(8), dp(4), dp(8)) })
+        content.addView(label(getString(R.string.sc_tips), 0.9f, false, soft()).apply { setPadding(dp(4), 0, dp(4), dp(12)) })
+        content.addView(accent(label(getString(R.string.sc_take), 1f, true)).apply {
+            setOnClickListener { ScanActivity.open(this@MainActivity, ScanActivity.CAMERA) }
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) }
+        })
+        content.addView(label(getString(R.string.sc_pick), 1f, true).apply {
+            background = PlentyUi.rounded(this@MainActivity, PlentyUi.cardColor(this@MainActivity), 24)
+            gravity = Gravity.CENTER; minHeight = dp(48); isClickable = true
+            setOnClickListener { ScanActivity.open(this@MainActivity, ScanActivity.GALLERY) }
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        })
+        content.addView(heading(getString(R.string.sc_recent)))
+        val recent = data.receipts.all().sortedByDescending { it.updated }.take(10)
+        content.addView(card().apply {
+            if (recent.isEmpty()) addView(label(getString(R.string.sc_no_recent), 0.95f, false, soft()))
+            recent.forEach { r ->
+                val line = LinearLayout(this@MainActivity).apply { gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(6), 0, dp(6)) }
+                val names = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL }
+                names.addView(label(r.shop.ifEmpty { getString(R.string.bd_expense) }, 1f, true))
+                names.addView(label(r.date + " · " + getString(R.string.sc_receipt_items, r.items.size), 0.8f, false, soft()))
+                line.addView(names, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                line.addView(label(Fmt.money(this@MainActivity, r.totalCents), 1f, true))
+                addView(line)
+            }
+        })
     }
 
     // ---- Budget
@@ -683,9 +720,10 @@ class MainActivity : BudgetBaseActivity() {
     companion object {
         const val HOME = "home"
         const val ACTIVITY = "activity"
+        const val SCAN = "scan"
         const val BUDGET = "budget"
         const val INSIGHTS = "insights"
-        val TABS = setOf(HOME, ACTIVITY, BUDGET, INSIGHTS)
+        val TABS = setOf(HOME, ACTIVITY, SCAN, BUDGET, INSIGHTS)
         private const val MAX_ROWS = 400
         private const val MAX_CENTS = 9_999_999_999_999L
     }

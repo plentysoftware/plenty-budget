@@ -38,6 +38,14 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".ScanActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:label="@string/sc_title"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".ManageActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity"
