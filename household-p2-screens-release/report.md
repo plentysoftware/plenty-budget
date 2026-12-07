@@ -223,22 +223,17 @@ Settings > Categories > Add a category > Money in
 
 - Settings > Categories > Add a category > Money in: opened a new screen
 
-![Settings > Categories > Add a category > Accounts](shots/046-settings-categories-add-a-category-accounts.png)  
-Settings > Categories > Add a category > Accounts
-
-- Settings > Categories > Add a category > Accounts: opened a new screen
-
-![Settings > Categories > Add a category > Categories](shots/047-settings-categories-add-a-category-categories.png)  
+![Settings > Categories > Add a category > Categories](shots/046-settings-categories-add-a-category-categories.png)  
 Settings > Categories > Add a category > Categories
 
 - Settings > Categories > Add a category > Categories: opened a new screen
 
-![Settings > Categories > Add a category > Bills and pay](shots/048-settings-categories-add-a-category-bills-and-pay.png)  
+![Settings > Categories > Add a category > Bills and pay](shots/047-settings-categories-add-a-category-bills-and-pay.png)  
 Settings > Categories > Add a category > Bills and pay
 
 - Settings > Categories > Add a category > Bills and pay: opened a new screen
 
-![Settings > Categories > Add a category > Savings goals](shots/049-settings-categories-add-a-category-savings-goals.png)  
+![Settings > Categories > Add a category > Savings goals](shots/048-settings-categories-add-a-category-savings-goals.png)  
 Settings > Categories > Add a category > Savings goals
 
 - Settings > Categories > Add a category > Savings goals: opened a new screen
@@ -247,44 +242,44 @@ Settings > Categories > Add a category > Savings goals
 
 - Settings > Categories > Add a category > Export activity as CSV: opened another app (com.google.android.documentsui)
 
-![Settings > Categories > Add a category > Budget](shots/050-settings-categories-add-a-category-budget.png)  
+![Settings > Categories > Add a category > Budget](shots/049-settings-categories-add-a-category-budget.png)  
 Settings > Categories > Add a category > Budget
 
 - Settings > Categories > Add a category > Budget: opened a new screen
 
-![Settings > Categories > Add a category > Permissions](shots/051-settings-categories-add-a-category-permissions.png)  
+![Settings > Categories > Add a category > Permissions](shots/050-settings-categories-add-a-category-permissions.png)  
 Settings > Categories > Add a category > Permissions
 
 - Settings > Categories > Add a category > Permissions: opened a new screen
 
-![Settings > Categories > Add a category > Make it yours](shots/052-settings-categories-add-a-category-make-it-yours.png)  
+![Settings > Categories > Add a category > Make it yours](shots/051-settings-categories-add-a-category-make-it-yours.png)  
 Settings > Categories > Add a category > Make it yours
 
 - Settings > Categories > Add a category > Make it yours: opened a new screen
 
-![Settings > Categories > Add a category > Accessibility](shots/053-settings-categories-add-a-category-accessibility.png)  
+![Settings > Categories > Add a category > Accessibility](shots/052-settings-categories-add-a-category-accessibility.png)  
 Settings > Categories > Add a category > Accessibility
 
 - Settings > Categories > Add a category > Accessibility: opened a new screen
 
-![Settings > Categories > Add a category > Language and region](shots/054-settings-categories-add-a-category-language-and-region.png)  
+![Settings > Categories > Add a category > Language and region](shots/053-settings-categories-add-a-category-language-and-region.png)  
 Settings > Categories > Add a category > Language and region
 
 - Settings > Categories > Add a category > Language and region: opened a new screen
 
-![Settings > Categories > Add a category > Format](shots/055-settings-categories-add-a-category-format.png)  
+![Settings > Categories > Add a category > Format](shots/054-settings-categories-add-a-category-format.png)  
 Settings > Categories > Add a category > Format
 
 - Settings > Categories > Add a category > Format: opened a new screen
 
-![Settings > Categories > Add a category > Privacy and security](shots/056-settings-categories-add-a-category-privacy-and-security.png)  
+![Settings > Categories > Add a category > Privacy and security](shots/055-settings-categories-add-a-category-privacy-and-security.png)  
 Settings > Categories > Add a category > Privacy and security
 
 - Settings > Categories > Add a category > Privacy and security: opened a new screen
 
 - Settings > Categories > Add a category > Help: opened another app (com.android.chrome)
 
-![Settings > Categories > Add a category > About](shots/057-settings-categories-add-a-category-about.png)  
+![Settings > Categories > Add a category > About](shots/056-settings-categories-add-a-category-about.png)  
 Settings > Categories > Add a category > About
 
 - Settings > Categories > Add a category > About: opened a new screen
@@ -293,35 +288,35 @@ Settings > Categories > Add a category > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:F3zjRDveCj9Bxj3PBnGiv9PY6ek_L85TZfYStPKCJIpVmzdRY6mxYmPa7J9wxAG6pNn9gUWy", "dev_Ajq2cnKX.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:3odo0_m1Q8q5QgfiF0D4IgilcSgpZqUFIHmlNxWh1k37VspsgPg3poB_J3qOaL-RjFR9su_5", "dev_tUFLN724.", "on", null]], "records": {}}
 
-![reinstalled: first open 1](shots/058-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/057-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/059-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/058-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/060-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/059-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/061-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/060-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:F3zjRDveCj9Bxj3PBnGiv9PY6ek_L85TZfYStPKCJIpVmzdRY6mxYmPa7J9wxAG6pNn9gUWy", "dev_Ajq2cnKX.", "removed", "dev_LTtVCK3epUvS"], ["s1:F3zjRDveCj9Bxj3PBnGiv9PY6ek_L85TZfYStPKCJIpVmzdRY6mxYmPa7J9wxAG6pNn9gUWy", "dev_LTtVCK3e.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:3odo0_m1Q8q5QgfiF0D4IgilcSgpZqUFIHmlNxWh1k37VspsgPg3poB_J3qOaL-RjFR9su_5", "dev_tUFLN724.", "removed", "dev_p0YgaS4Mtbt0"], ["s1:3odo0_m1Q8q5QgfiF0D4IgilcSgpZqUFIHmlNxWh1k37VspsgPg3poB_J3qOaL-RjFR9su_5", "dev_p0YgaS4M.", "on", null]], "records": {}}
 
-![reinstalled: main screen](shots/062-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/061-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/063-plenty-connect-page.png)  
+![Plenty Connect page](shots/062-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/064-left-plenty-connect.png)  
+![left Plenty Connect](shots/063-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/065-join-screen.png)  
+![join screen](shots/064-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:F3zjRDveCj9Bxj3PBnGiv9PY6ek_L85TZfYStPKCJIpVmzdRY6mxYmPa7J9wxAG6pNn9gUWy", "dev_Ajq2cnKX.", "removed", "dev_LTtVCK3epUvS"], ["s1:F3zjRDveCj9Bxj3PBnGiv9PY6ek_L85TZfYStPKCJIpVmzdRY6mxYmPa7J9wxAG6pNn9gUWy", "dev_LTtVCK3e.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:3odo0_m1Q8q5QgfiF0D4IgilcSgpZqUFIHmlNxWh1k37VspsgPg3poB_J3qOaL-RjFR9su_5", "dev_tUFLN724.", "removed", "dev_p0YgaS4Mtbt0"], ["s1:3odo0_m1Q8q5QgfiF0D4IgilcSgpZqUFIHmlNxWh1k37VspsgPg3poB_J3qOaL-RjFR9su_5", "dev_p0YgaS4M.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -339,5 +334,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.2 on port 8787, data in /tmp/household-xASsW7
+Plenty Connect 0.20.2 on port 8787, data in /tmp/household-ZdkVGF
 ```
