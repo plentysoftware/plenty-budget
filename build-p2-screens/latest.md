@@ -1,19 +1,18 @@
 # build-p2-screens: failure
 
-- commit: 9fefe066cee48c504449927e487b58c44da9bbfe
+- commit: eab762928e26cbc47bd746904cfe172d22ed5f44
 - ref: p2-screens
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47803798651
-- time: 2026-12-07T10:51:30Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47804138997
+- time: 2026-12-07T10:52:35Z
 
 ## Errors
 ```
 e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ManageActivity.kt:63:41 Unresolved reference 'ic_plus_vector'.
 e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ReceiptReader.kt:84:17 Unresolved reference 'utf8Text' on receiver of type 'TessBaseAPI'.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796640657953.json
 
-> Task :app:compileFossDebugKotlin FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796640532938.json
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/build/reports/problems/problems-report.html
 
---
 FAILURE: Build failed with an exception.
 
 * What went wrong:
@@ -29,6 +28,8 @@ Execution failed for task ':app:compileFossDebugKotlin' (registered by plugin 'c
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:418:59 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:418:62 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:419:63 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:419:66 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:84 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -116,12 +117,10 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
-> Task :app:compileFossDebugKotlin
+> Task :app:compileFossDebugKotlin FAILED
 e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ManageActivity.kt:63:41 Unresolved reference 'ic_plus_vector'.
 e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ReceiptReader.kt:84:17 Unresolved reference 'utf8Text' on receiver of type 'TessBaseAPI'.
-
-> Task :app:compileFossDebugKotlin FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796640532938.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796640657953.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/build/reports/problems/problems-report.html
 
@@ -147,6 +146,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 39s
+BUILD FAILED in 1m 39s
 57 actionable tasks: 57 executed
 ```
