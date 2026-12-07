@@ -1,9 +1,9 @@
 # screens-p2-screens-large-text: success
 
-- commit: 22403f5d7fcfcfe0bcd9f31d2f944019a4a83591
+- commit: 5de5122b15ee8922871351e6c83fdca93529b87d
 - ref: p2-screens
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47899178909
-- time: 2026-12-07T19:52:47Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47906655923
+- time: 2026-12-07T20:42:14Z
 
 ## Errors
 ```
