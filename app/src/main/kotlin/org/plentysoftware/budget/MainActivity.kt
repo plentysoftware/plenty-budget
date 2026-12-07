@@ -172,6 +172,7 @@ class MainActivity : BudgetBaseActivity() {
     private fun draw() {
         if (isDestroyed) return
         top.clearActions()
+        (top.searchField?.parent as? View)?.visibility = if (tab == ACTIVITY) View.VISIBLE else View.GONE
         val content = binding.mainContent
         content.removeAllViews()
         val rules = prefs.rules()
@@ -286,8 +287,8 @@ class MainActivity : BudgetBaseActivity() {
     private fun homeScreen(content: LinearLayout, rules: Rules, today: LocalDate) {
         val accounts = data.activeAccounts()
         if (accounts.isEmpty()) {
-            empty(content, getString(R.string.bd_empty_activity_title), getString(R.string.bd_empty_activity_body), getString(R.string.bd_add_first)) {
-                startActivity(Intent(this, AddActivity::class.java))
+            empty(content, getString(R.string.bd_empty_activity_title), getString(R.string.bd_empty_activity_body), getString(R.string.bm_add_account)) {
+                ManageActivity.open(this, ManageActivity.ACCOUNTS)
             }
             return
         }
@@ -450,8 +451,8 @@ class MainActivity : BudgetBaseActivity() {
     private fun budgetScreen(content: LinearLayout, rules: Rules, today: LocalDate) {
         val accounts = data.activeAccounts()
         if (accounts.isEmpty()) {
-            empty(content, getString(R.string.bd_empty_budget_title), getString(R.string.bd_empty_budget_body), getString(R.string.bd_add_first)) {
-                startActivity(Intent(this, AddActivity::class.java))
+            empty(content, getString(R.string.bd_empty_budget_title), getString(R.string.bd_empty_budget_body), getString(R.string.bm_add_account)) {
+                ManageActivity.open(this, ManageActivity.ACCOUNTS)
             }
             return
         }
@@ -483,6 +484,7 @@ class MainActivity : BudgetBaseActivity() {
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) }
         })
 
+        manageLinks(content)
         if (sheet.groups.isEmpty()) {
             content.addView(label(getString(R.string.bd_empty_budget_body), 1f, false, soft()).apply { setPadding(dp(4), dp(8), dp(4), dp(8)) })
             return
@@ -508,6 +510,19 @@ class MainActivity : BudgetBaseActivity() {
         content.addView(card().apply {
             addView(sheetRow(getString(R.string.bd_total), Fmt.plain(sheet.groups.sumOf { it.plan + it.carry }), Fmt.plain(sheet.spent), Fmt.plain(sheet.left), total = true, danger = sheet.left < 0))
         })
+    }
+
+    private fun manageLinks(content: LinearLayout) {
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        listOf(R.string.bm_accounts to ManageActivity.ACCOUNTS, R.string.bm_categories to ManageActivity.CATEGORIES, R.string.bm_bills to ManageActivity.BILLS, R.string.bm_goals to ManageActivity.GOALS).forEach { (name, kind) ->
+            row.addView(label(getString(name), 0.9f, true).apply {
+                background = PlentyUi.rounded(this@MainActivity, PlentyUi.cardColor(this@MainActivity), 20)
+                setPadding(dp(14), dp(8), dp(14), dp(8)); minHeight = dp(44); gravity = Gravity.CENTER; isClickable = true
+                setOnClickListener { ManageActivity.open(this@MainActivity, kind) }
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(8) }
+            })
+        }
+        content.addView(android.widget.HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(row); setPadding(0, 0, 0, dp(10)) })
     }
 
     private fun sheetRow(name: String, plan: String, spent: String, left: String, head: Boolean = false, total: Boolean = false, danger: Boolean = false, colour: Int = 0): LinearLayout {
