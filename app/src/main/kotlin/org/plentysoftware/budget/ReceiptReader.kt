@@ -81,7 +81,7 @@ object ReceiptReader {
             if (!api.init(dir.absolutePath, "eng")) return null
             api.pageSegMode = TessBaseAPI.PageSegMode.PSM_AUTO
             api.setImage(prepare(bitmap))
-            api.utf8Text
+            api.getUTF8Text()
         } catch (_: Throwable) {
             null
         } finally {

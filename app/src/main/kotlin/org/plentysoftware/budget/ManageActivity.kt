@@ -60,7 +60,7 @@ class ManageActivity : BudgetBaseActivity() {
         column.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         root.addView(column, android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         fab = android.widget.ImageButton(this).apply {
-            setImageResource(R.drawable.ic_plus_vector)
+            setImageResource(org.fossify.commons.R.drawable.ic_plus_vector)
             contentDescription = getString(R.string.bd_add)
             background = PlentyUi.rounded(this@ManageActivity, PlentyTheme.buttonColor(this@ManageActivity), 18)
             val b = PlentyTheme.buttonColor(this@ManageActivity)
