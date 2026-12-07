@@ -46,6 +46,14 @@ class BudgetSettingsActivity : BudgetBaseActivity() {
             description = s(R.string.bd_desc),
             appSections = listOf(
                 SettingsSection(
+                    s(R.string.bm_manage), listOf(
+                        SettingsRow.Action(s(R.string.bm_accounts), onClick = { ManageActivity.open(it, ManageActivity.ACCOUNTS) }),
+                        SettingsRow.Action(s(R.string.bm_categories), onClick = { ManageActivity.open(it, ManageActivity.CATEGORIES) }),
+                        SettingsRow.Action(s(R.string.bm_bills), onClick = { ManageActivity.open(it, ManageActivity.BILLS) }),
+                        SettingsRow.Action(s(R.string.bm_goals), onClick = { ManageActivity.open(it, ManageActivity.GOALS) }),
+                    )
+                ),
+                SettingsSection(
                     s(R.string.bd_settings_budget), listOf(
                         SettingsRow.Page(s(R.string.bd_settings_budget), org.fossify.commons.R.drawable.plenty_ic_checklist, BUDGET),
                     )

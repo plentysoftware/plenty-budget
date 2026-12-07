@@ -20,6 +20,22 @@ class BudgetApp : org.fossify.commons.FossifyApp() {
                 false
             }
         }
+        PlentyBin.restorers[BIN_BILL] = { c, e ->
+            try {
+                BudgetStore.get(c).recurring.put(kotlinx.serialization.json.Json { ignoreUnknownKeys = true }.decodeFromString(Recurring.serializer(), e.data))
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+        PlentyBin.restorers[BIN_GOAL] = { c, e ->
+            try {
+                BudgetStore.get(c).goals.put(kotlinx.serialization.json.Json { ignoreUnknownKeys = true }.decodeFromString(Goal.serializer(), e.data))
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
         // bills that came due while the app was closed
         try {
             BudgetStore.get(this).processRecurring(LocalDate.now())
@@ -45,5 +61,7 @@ class BudgetApp : org.fossify.commons.FossifyApp() {
 
     companion object {
         const val BIN_TXN = "budget_txn"
+        const val BIN_BILL = "budget_bill"
+        const val BIN_GOAL = "budget_goal"
     }
 }
