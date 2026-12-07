@@ -1,103 +1,133 @@
-# household-p2-screens-release: cancelled
+# household-p2-screens-release: success
 
-- commit: 254c62db665e1ba8683bf078e015c41eee58c422
+- commit: a7eeb01261df7ed1a572fe988a135d615e09fe7a
 - ref: p2-screens
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47777251857
-- time: 2026-12-07T08:17:04Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47778896671
+- time: 2026-12-07T09:01:31Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-Type-safe project accessors is an incubating feature.
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: opened a dialog
+- Settings > Your data > About Choose what to export: opened a dialog
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > About Choose what to import: opened a dialog
+- Settings > Your data > Move to a new phone: opened a new screen
+- Settings > Your data > Move to a new phone > Save to a folder: opened a dialog
+- Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
+- Settings > Your data > Move to a new phone > Share: opened a dialog
+- Settings > Your data > Move to a new phone > About Share: opened a dialog
+- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
+- Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
+- Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
+- Settings > Your data > Move to a new phone > About From a file: opened a dialog
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
+- Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
+- Settings > Your data > About Move to a new phone: opened a dialog
+- Settings > Your data > What's stored: opened a dialog
+- Settings > Your data > About What's stored: opened a dialog
+- Settings > Recycle bin: opened a new screen
+- Settings > Budget: opened a new screen
+- Settings > Budget > Ways of keeping track, Both: opened a dialog
+- Settings > Budget > About Ways of keeping track: opened a dialog
+- Settings > Budget > Budget period, Monthly: opened a dialog
+- Settings > Budget > Month starts on day, 1: opened a dialog
+- Settings > Budget > About Month starts on day: opened a dialog
+- Settings > Budget > Roll over what is left: changed something on the page
+- Settings > Budget > About Roll over what is left: opened a dialog
+- Settings > Permissions: opened a new screen
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Camera: opened a dialog
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+- Settings > Permissions > About App permissions: opened a dialog
+- Settings > Make it yours: opened a new screen
+- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
+- Settings > Make it yours > About Light or dark: opened a dialog
+- Settings > Make it yours > Style, Plenty: opened a dialog
+- Settings > Make it yours > About Style: opened a dialog
+- Settings > Make it yours > True black in dark mode: changed something on the page
+- Settings > Make it yours > About True black in dark mode: opened a dialog
+- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
+- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
+- Settings > Make it yours > Accent colour, Orange #F2B33D: opened a dialog
+- Settings > Make it yours > About Accent colour: opened a dialog
+- Settings > Make it yours > Theme colour, Pink #6E1F33: opened a dialog
+- Settings > Make it yours > About Theme colour: opened a dialog
+- Settings > Make it yours > Corners, Round: opened a dialog
+- Settings > Make it yours > About Corners: opened a dialog
+- Settings > Make it yours > Spacing, Normal: opened a dialog
+- Settings > Make it yours > About Spacing: opened a dialog
+- Settings > Make it yours > Names under the tabs, Always: opened a dialog
+- Settings > Make it yours > About Names under the tabs: opened a dialog
+- Settings > Accessibility: opened a new screen
+- Settings > Accessibility > Bold text: changed something on the page
+- Settings > Accessibility > About Bold text: opened a dialog
+- Settings > Accessibility > High contrast: changed something on the page
+- Settings > Accessibility > About High contrast: opened a dialog
+- Settings > Accessibility > Easier reading spacing: changed something on the page
+- Settings > Accessibility > About Easier reading spacing: opened a dialog
+- Settings > Accessibility > Show ticks on switches: changed something on the page
+- Settings > Accessibility > About Show ticks on switches: opened a dialog
+- Settings > Accessibility > Bigger buttons: changed something on the page
+- Settings > Accessibility > About Bigger buttons: opened a dialog
+- Settings > Accessibility > No swiping: changed something on the page
+- Settings > Accessibility > About No swiping: opened a dialog
+- Settings > Accessibility > Less motion: changed something on the page
+- Settings > Accessibility > About Less motion: opened a dialog
+- Settings > Accessibility > Messages stay longer: changed something on the page
+- Settings > Accessibility > About Messages stay longer: opened a dialog
+- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
+- Settings > Language and region: opened a new screen
+- Settings > Language and region > Language, English: opened a dialog
+- Settings > Language and region > About Language: opened a dialog
+- Settings > Language and region > Region, As the phone: United States: opened a dialog
+- Settings > Language and region > About Region: opened a dialog
+- Settings > Language and region > Format: opened a new screen
+- Settings > Language and region > Format > Units, Region default: Imperial: opened a dialog
+- Settings > Language and region > Format > About Units: opened a dialog
+- Settings > Language and region > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > Language and region > Format > About Temperature: opened a dialog
+- Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
+- Settings > Language and region > Format > About Currency: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Language and region > Format > About Date format: opened a dialog
+- Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
+- Settings > Language and region > Format > About Time format: opened a dialog
+- Settings > Language and region > Format > First day of the week, Region default: Sunday: opened a dialog
+- Settings > Language and region > Format > About First day of the week: opened a dialog
+- Settings > Format: opened a new screen
+- Settings > Format > Units, Region default: Imperial: opened a dialog
+- Settings > Format > About Units: opened a dialog
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > Format > About Temperature: opened a dialog
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
+- Settings > Format > About Currency: opened a dialog
+- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > About Date format: opened a dialog
+- Settings > Format > Time format, Region default: 12-hour: opened a dialog
+- Settings > Format > About Time format: opened a dialog
+- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
+- Settings > Format > About First day of the week: opened a dialog
+- Settings > Privacy and security: opened a new screen
+- Settings > Privacy and security > App lock, Off: opened a dialog
+- Settings > Privacy and security > About App lock: opened a dialog
+- Settings > Privacy and security > Hide from screenshots: changed something on the page
+- Settings > Privacy and security > About Hide from screenshots: opened a dialog
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen
+- Settings > About > Version, 0.1.0 (1): changed something on the page
+- Settings > About > About Version: opened a dialog
+- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > Fossify: opened another app (com.android.chrome)
+- Settings > About > About Fossify: opened a dialog
 
-> Configure project :app
-WARNING: The option setting 'android.enableJetifier=true' is deprecated.
-The current default is 'false'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+## Scenarios (checked on the server)
 
-> Configure project :plenty-apps:commons
-WARNING: The option setting 'android.enableJetifier=true' is deprecated.
-The current default is 'false'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
-
-> Task :plenty-apps:commons:preBuild UP-TO-DATE
-> Task :app:preBuild UP-TO-DATE
-> Task :plenty-apps:commons:preReleaseBuild UP-TO-DATE
-> Task :app:preFossReleaseBuild UP-TO-DATE
-> Task :app:mergeFossReleaseJniLibFolders
-> Task :plenty-apps:commons:mergeReleaseJniLibFolders
-> Task :plenty-apps:commons:mergeReleaseNativeLibs NO-SOURCE
-> Task :plenty-apps:commons:copyReleaseJniLibsProjectOnly
-> Task :app:checkFossReleaseDuplicateClasses
-> Task :plenty-apps:commons:generateReleaseResources
-> Task :plenty-apps:commons:dataBindingMergeDependencyArtifactsRelease
-> Task :app:dataBindingMergeDependencyArtifactsFossRelease
-> Task :app:generateFossReleaseResources
-> Task :app:mergeFossReleaseNativeLibs
-> Task :app:packageFossReleaseResources
-> Task :app:generateFossReleaseBuildConfig
-
-> Task :app:stripFossReleaseDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
-
-> Task :app:javaPreCompileFossRelease
-> Task :app:extractFossReleaseNativeSymbolTables
-> Task :app:mapFossReleaseSourceSetPaths
-> Task :app:mergeFossReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:createFossReleaseCompatibleScreenManifests
-> Task :app:extractDeepLinksFossRelease
-> Task :app:extractProguardFiles
-> Task :app:mergeFossReleaseStartupProfile
-> Task :app:generateFossReleaseAssets UP-TO-DATE
-> Task :app:extractFossReleaseVersionControlInfo
-> Task :app:writeFossReleaseAppMetadata
-> Task :app:writeFossReleaseSigningConfigVersions
-> Task :plenty-apps:commons:packageReleaseResources
-> Task :plenty-apps:commons:processReleaseNavigationResources
-> Task :plenty-apps:commons:prepareReleaseArtProfile
-> Task :plenty-apps:commons:javaPreCompileRelease
-> Task :plenty-apps:commons:writeReleaseAarMetadata
-> Task :plenty-apps:commons:extractDeepLinksRelease
-> Task :plenty-apps:commons:mapReleaseSourceSetPaths
-
-> Task :plenty-apps:commons:processReleaseManifest
-/home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/AndroidManifest.xml:63:5-65:31 Warning:
-	uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION was tagged at AndroidManifest.xml:63 to remove other declarations but no other declaration present
-/home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/AndroidManifest.xml:68:5-70:31 Warning:
-	uses-permission#com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY was tagged at AndroidManifest.xml:68 to remove other declarations but no other declaration present
-/home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/AndroidManifest.xml:111:9-114:57 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:111 to replace other declarations but no other declaration present
-
-> Task :plenty-apps:commons:generateReleaseAssets UP-TO-DATE
-> Task :plenty-apps:commons:parseReleaseLocalResources
-> Task :plenty-apps:commons:mergeReleaseAssets
-> Task :plenty-apps:commons:compileReleaseLibraryResources
-> Task :plenty-apps:commons:dataBindingGenBaseClassesRelease
-> Task :plenty-apps:commons:generateReleaseRFile
-> Task :app:processFossReleaseNavigationResources
-> Task :app:parseFossReleaseLocalResources
-> Task :app:mergeFossReleaseArtProfile
-> Task :app:generateFossReleaseRFile
-> Task :app:mergeFossReleaseResources
-> Task :app:checkFossReleaseAarMetadata
-> Task :app:dataBindingGenBaseClassesFossRelease
-> Task :app:compileFossReleaseNavigationResources
-
-> Task :app:processFossReleaseMainManifest
-/home/runner/work/plenty-budget/plenty-budget/app/src/main/AndroidManifest.xml Warning:
-	uses-permission#com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processFossReleaseManifest
-> Task :app:mergeFossReleaseAssets
-> Task :app:compressFossReleaseAssets
-> Task :app:processFossReleaseManifestForPackage
-> Task :app:processFossReleaseResources
-> Task :plenty-apps:commons:kspReleaseKotlin
-> Task :plenty-apps:commons:compileReleaseKotlin
+- first install, after the Plenty Connect app: {"devices": [["s1:Ry1BdAkoelHwQisrKhm9Gg3JgEqdYwShMNX1cnfgTYhkrXvll2B0qLgNr2H4V5aDwvMT47Sr", "dev_fZonGKC9.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:Ry1BdAkoelHwQisrKhm9Gg3JgEqdYwShMNX1cnfgTYhkrXvll2B0qLgNr2H4V5aDwvMT47Sr", "dev_fZonGKC9.", "removed", "dev_9UsOKFWd8VSO"], ["s1:Ry1BdAkoelHwQisrKhm9Gg3JgEqdYwShMNX1cnfgTYhkrXvll2B0qLgNr2H4V5aDwvMT47Sr", "dev_9UsOKFWd.", "on", null]], "records": {}}
+1 problems
 ```
