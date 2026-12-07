@@ -1,9 +1,9 @@
 # household-p2-screens-release: cancelled
 
-- commit: 9fefe066cee48c504449927e487b58c44da9bbfe
+- commit: eab762928e26cbc47bd746904cfe172d22ed5f44
 - ref: p2-screens
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47803799227
-- time: 2026-12-07T10:50:54Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47804139365
+- time: 2026-12-07T10:51:58Z
 
 ## Errors
 ```
@@ -26,10 +26,10 @@ The current default is 'false'.
 It will be removed in version 10.0 of the Android Gradle plugin.
 Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
 
-> Task :app:preBuild UP-TO-DATE
 > Task :plenty-apps:commons:preBuild UP-TO-DATE
-> Task :app:preFossReleaseBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
 > Task :plenty-apps:commons:preReleaseBuild UP-TO-DATE
+> Task :app:preFossReleaseBuild UP-TO-DATE
 > Task :plenty-apps:commons:mergeReleaseJniLibFolders
 > Task :app:mergeFossReleaseJniLibFolders
 > Task :plenty-apps:commons:mergeReleaseNativeLibs NO-SOURCE
@@ -37,17 +37,10 @@ Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradl
 > Task :plenty-apps:commons:dataBindingMergeDependencyArtifactsRelease
 > Task :plenty-apps:commons:generateReleaseResources
 > Task :app:checkFossReleaseDuplicateClasses
-> Task :app:mergeFossReleaseNativeLibs
 > Task :app:dataBindingMergeDependencyArtifactsFossRelease
 > Task :app:generateFossReleaseResources
-
-> Task :app:stripFossReleaseDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libjpeg.so, libleptonica.so, libpngx.so, libtesseract.so. Run with --info option to learn more.
-
 > Task :app:packageFossReleaseResources
 > Task :app:generateFossReleaseBuildConfig
-> Task :app:extractFossReleaseNativeSymbolTables
-> Task :app:mergeFossReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:javaPreCompileFossRelease
 > Task :app:mapFossReleaseSourceSetPaths
 > Task :app:createFossReleaseCompatibleScreenManifests
@@ -64,11 +57,14 @@ tessdata eng.traineddata sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a
 > Task :app:writeFossReleaseSigningConfigVersions
 > Task :plenty-apps:commons:packageReleaseResources
 > Task :plenty-apps:commons:processReleaseNavigationResources
+> Task :app:mergeFossReleaseNativeLibs
 > Task :plenty-apps:commons:prepareReleaseArtProfile
+> Task :plenty-apps:commons:javaPreCompileRelease
 > Task :plenty-apps:commons:writeReleaseAarMetadata
 > Task :plenty-apps:commons:extractDeepLinksRelease
-> Task :plenty-apps:commons:javaPreCompileRelease
 > Task :plenty-apps:commons:mapReleaseSourceSetPaths
+> Task :plenty-apps:commons:generateReleaseAssets UP-TO-DATE
+> Task :plenty-apps:commons:mergeReleaseAssets
 > Task :plenty-apps:commons:parseReleaseLocalResources
 
 > Task :plenty-apps:commons:processReleaseManifest
@@ -81,25 +77,6 @@ tessdata eng.traineddata sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a
 
 > Task :plenty-apps:commons:compileReleaseLibraryResources
 > Task :plenty-apps:commons:dataBindingGenBaseClassesRelease
-> Task :plenty-apps:commons:generateReleaseAssets UP-TO-DATE
-> Task :plenty-apps:commons:mergeReleaseAssets
 > Task :plenty-apps:commons:generateReleaseRFile
 > Task :app:processFossReleaseNavigationResources
-> Task :app:parseFossReleaseLocalResources
-> Task :app:generateFossReleaseRFile
-> Task :app:mergeFossReleaseArtProfile
-> Task :app:mergeFossReleaseResources
-> Task :app:checkFossReleaseAarMetadata
-> Task :app:dataBindingGenBaseClassesFossRelease
-> Task :app:compileFossReleaseNavigationResources
-
-> Task :app:processFossReleaseMainManifest
-/home/runner/work/plenty-budget/plenty-budget/app/src/main/AndroidManifest.xml Warning:
-	uses-permission#com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processFossReleaseManifest
-> Task :app:mergeFossReleaseAssets
-> Task :app:processFossReleaseManifestForPackage
-> Task :app:compressFossReleaseAssets
-> Task :app:processFossReleaseResources
 ```
