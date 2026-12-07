@@ -1,57 +1,12 @@
-# household-p2-screens-release: failure
+# household-p2-screens-release: cancelled
 
-- commit: c92083aec0df449a93b32a34d785330a62548bbc
+- commit: 9fefe066cee48c504449927e487b58c44da9bbfe
 - ref: p2-screens
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47803583829
-- time: 2026-12-07T10:48:20Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47803799227
+- time: 2026-12-07T10:50:54Z
 
 ## Errors
 ```
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:93:24: Unresolved reference 'net'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:94:38: Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:94:38: Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:94:42: Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:95:24: Unresolved reference 'security'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:95:117: Unresolved reference 'it'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:96:68: Unresolved reference 'size'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:97:19: Unresolved reference 'size'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:97:108: Unresolved reference 'size'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796640488316.json
-
-FAILURE: Build failed with an exception.
-
-* Where:
-Build file '/home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts' line: 86
-
-* What went wrong:
-Script compilation errors:
-
-  Line 86: val fetchTessdata by tasks.registering {
-                                      ^ 'fun RegisteringDomainObjectDelegateProviderWithAction<out TaskContainer, Task>.provideDelegate(receiver: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<TaskProvider<Task>>' is deprecated. Use 'val task = tasks.register(name) { }' instead. See the Gradle 9.6 upgrading guide.
---
-                                  ^ Unresolved reference 'net'.
-
-  Line 94:         val bytes = url.openStream().use { it.readBytes() }
-                                                ^ Cannot infer type for type parameter 'T'. Specify it explicitly.
-
---
-                                  ^ Unresolved reference 'security'.
-
-  Line 95:         val sha = java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
-                                                                                                                               ^ Unresolved reference 'it'.
-
-  Line 96:         println("tessdata eng.traineddata sha256=$sha size=${bytes.size}")
-                                                                              ^ Unresolved reference 'size'.
-
-  Line 97:         if (bytes.size < 1_000_000) throw GradleException("The language file download looks wrong (${bytes.size} bytes)")
-                             ^ Unresolved reference 'size'.
-
-  Line 97:         if (bytes.size < 1_000_000) throw GradleException("The language file download looks wrong (${bytes.size} bytes)")
-                                                                                                                      ^ Unresolved reference 'size'.
-
-12 errors
-
-* Try:
 ```
 ## End of the log
 ```
@@ -64,71 +19,87 @@ WARNING: The option setting 'android.enableJetifier=true' is deprecated.
 The current default is 'false'.
 It will be removed in version 10.0 of the Android Gradle plugin.
 Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
-w: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:86:28: 'fun RegisteringDomainObjectDelegateProviderWithAction<out TaskContainer, Task>.provideDelegate(receiver: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<TaskProvider<Task>>' is deprecated. Use 'val task = tasks.register(name) { }' instead. See the Gradle 9.6 upgrading guide.
-w: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:86:28: 'fun <T : Any, C : NamedDomainObjectContainer<T>> C.registering(action: T.() -> Unit): RegisteringDomainObjectDelegateProviderWithAction<out C, T>' is deprecated. Use 'val element = register(name) { }' instead. See the Gradle 9.6 upgrading guide.
-w: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:86:28: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:93:24: Unresolved reference 'net'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:94:38: Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:94:38: Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:94:42: Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:95:24: Unresolved reference 'security'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:95:117: Unresolved reference 'it'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:96:68: Unresolved reference 'size'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:97:19: Unresolved reference 'size'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts:97:108: Unresolved reference 'size'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796640488316.json
 
-FAILURE: Build failed with an exception.
+> Configure project :plenty-apps:commons
+WARNING: The option setting 'android.enableJetifier=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
 
-* Where:
-Build file '/home/runner/work/plenty-budget/plenty-budget/app/build.gradle.kts' line: 86
+> Task :app:preBuild UP-TO-DATE
+> Task :plenty-apps:commons:preBuild UP-TO-DATE
+> Task :app:preFossReleaseBuild UP-TO-DATE
+> Task :plenty-apps:commons:preReleaseBuild UP-TO-DATE
+> Task :plenty-apps:commons:mergeReleaseJniLibFolders
+> Task :app:mergeFossReleaseJniLibFolders
+> Task :plenty-apps:commons:mergeReleaseNativeLibs NO-SOURCE
+> Task :plenty-apps:commons:copyReleaseJniLibsProjectOnly
+> Task :plenty-apps:commons:dataBindingMergeDependencyArtifactsRelease
+> Task :plenty-apps:commons:generateReleaseResources
+> Task :app:checkFossReleaseDuplicateClasses
+> Task :app:mergeFossReleaseNativeLibs
+> Task :app:dataBindingMergeDependencyArtifactsFossRelease
+> Task :app:generateFossReleaseResources
 
-* What went wrong:
-Script compilation errors:
+> Task :app:stripFossReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libjpeg.so, libleptonica.so, libpngx.so, libtesseract.so. Run with --info option to learn more.
 
-  Line 86: val fetchTessdata by tasks.registering {
-                                      ^ 'fun RegisteringDomainObjectDelegateProviderWithAction<out TaskContainer, Task>.provideDelegate(receiver: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<TaskProvider<Task>>' is deprecated. Use 'val task = tasks.register(name) { }' instead. See the Gradle 9.6 upgrading guide.
+> Task :app:packageFossReleaseResources
+> Task :app:generateFossReleaseBuildConfig
+> Task :app:extractFossReleaseNativeSymbolTables
+> Task :app:mergeFossReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileFossRelease
+> Task :app:mapFossReleaseSourceSetPaths
+> Task :app:createFossReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksFossRelease
+> Task :app:extractProguardFiles
+> Task :app:mergeFossReleaseStartupProfile
 
-  Line 86: val fetchTessdata by tasks.registering {
-                                      ^ 'fun <T : Any, C : NamedDomainObjectContainer<T>> C.registering(action: T.() -> Unit): RegisteringDomainObjectDelegateProviderWithAction<out C, T>' is deprecated. Use 'val element = register(name) { }' instead. See the Gradle 9.6 upgrading guide.
+> Task :app:fetchTessdata
+tessdata eng.traineddata sha256=7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2 size=4113088
 
-  Line 86: val fetchTessdata by tasks.registering {
-                                      ^ 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
+> Task :app:generateFossReleaseAssets UP-TO-DATE
+> Task :app:extractFossReleaseVersionControlInfo
+> Task :app:writeFossReleaseAppMetadata
+> Task :app:writeFossReleaseSigningConfigVersions
+> Task :plenty-apps:commons:packageReleaseResources
+> Task :plenty-apps:commons:processReleaseNavigationResources
+> Task :plenty-apps:commons:prepareReleaseArtProfile
+> Task :plenty-apps:commons:writeReleaseAarMetadata
+> Task :plenty-apps:commons:extractDeepLinksRelease
+> Task :plenty-apps:commons:javaPreCompileRelease
+> Task :plenty-apps:commons:mapReleaseSourceSetPaths
+> Task :plenty-apps:commons:parseReleaseLocalResources
 
-  Line 93:         val url = java.net.URI("https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/eng.traineddata").toURL()
-                                  ^ Unresolved reference 'net'.
+> Task :plenty-apps:commons:processReleaseManifest
+/home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/AndroidManifest.xml:63:5-65:31 Warning:
+	uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION was tagged at AndroidManifest.xml:63 to remove other declarations but no other declaration present
+/home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/AndroidManifest.xml:68:5-70:31 Warning:
+	uses-permission#com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY was tagged at AndroidManifest.xml:68 to remove other declarations but no other declaration present
+/home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/AndroidManifest.xml:111:9-114:57 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:111 to replace other declarations but no other declaration present
 
-  Line 94:         val bytes = url.openStream().use { it.readBytes() }
-                                                ^ Cannot infer type for type parameter 'T'. Specify it explicitly.
+> Task :plenty-apps:commons:compileReleaseLibraryResources
+> Task :plenty-apps:commons:dataBindingGenBaseClassesRelease
+> Task :plenty-apps:commons:generateReleaseAssets UP-TO-DATE
+> Task :plenty-apps:commons:mergeReleaseAssets
+> Task :plenty-apps:commons:generateReleaseRFile
+> Task :app:processFossReleaseNavigationResources
+> Task :app:parseFossReleaseLocalResources
+> Task :app:generateFossReleaseRFile
+> Task :app:mergeFossReleaseArtProfile
+> Task :app:mergeFossReleaseResources
+> Task :app:checkFossReleaseAarMetadata
+> Task :app:dataBindingGenBaseClassesFossRelease
+> Task :app:compileFossReleaseNavigationResources
 
-  Line 94:         val bytes = url.openStream().use { it.readBytes() }
-                                                ^ Cannot infer type for type parameter 'R'. Specify it explicitly.
+> Task :app:processFossReleaseMainManifest
+/home/runner/work/plenty-budget/plenty-budget/app/src/main/AndroidManifest.xml Warning:
+	uses-permission#com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
-  Line 94:         val bytes = url.openStream().use { it.readBytes() }
-                                                    ^ Cannot infer type for type parameter 'T'. Specify it explicitly.
-
-  Line 95:         val sha = java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
-                                  ^ Unresolved reference 'security'.
-
-  Line 95:         val sha = java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
-                                                                                                                               ^ Unresolved reference 'it'.
-
-  Line 96:         println("tessdata eng.traineddata sha256=$sha size=${bytes.size}")
-                                                                              ^ Unresolved reference 'size'.
-
-  Line 97:         if (bytes.size < 1_000_000) throw GradleException("The language file download looks wrong (${bytes.size} bytes)")
-                             ^ Unresolved reference 'size'.
-
-  Line 97:         if (bytes.size < 1_000_000) throw GradleException("The language file download looks wrong (${bytes.size} bytes)")
-                                                                                                                      ^ Unresolved reference 'size'.
-
-12 errors
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-
-BUILD FAILED in 11s
+> Task :app:processFossReleaseManifest
+> Task :app:mergeFossReleaseAssets
+> Task :app:processFossReleaseManifestForPackage
+> Task :app:compressFossReleaseAssets
+> Task :app:processFossReleaseResources
 ```
