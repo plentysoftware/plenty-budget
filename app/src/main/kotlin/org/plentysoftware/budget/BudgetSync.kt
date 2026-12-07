@@ -19,7 +19,7 @@ import org.plentysoftware.connect.Connect
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Two-way sync with Plenty Connect, one collection ("budget") whose records say what they are in `data.kind`:
+ * Two-way sync with Plenty Connect, one collection ("budget") whose records say what they are in `data._kind`:
  * account, category, txn, plan, bill, goal or receipt. A record's id on the server is "<kind>.<local id>". Money is
  * always whole cents. Receipts go up as the items read off them, never the photo (it is never kept).
  *
@@ -107,11 +107,11 @@ object BudgetSync {
     private class Kind<T : Rec>(val name: String, val table: Table<T>, val ser: KSerializer<T>) {
         fun data(r: T): JsonObject = buildJsonObject {
             json.encodeToJsonElement(ser, r).jsonObject.forEach { (k, v) -> if (k != "meta" && k != "id") put(k, v) }
-            put("kind", name)
+            put("_kind", name)
         }
 
         fun fromData(id: String, d: JsonObject, rev: Long, share: String, owner: String): T? = try {
-            val body = JsonObject(d.filterKeys { it != "kind" } + ("id" to JsonPrimitive(id)))
+            val body = JsonObject(d.filterKeys { it != "_kind" } + ("id" to JsonPrimitive(id)))
             val r = json.decodeFromJsonElement(ser, body)
             table.withMeta(r, Meta(remote = serverId(name, id), rev = rev, dirty = false, ownerId = owner, share = share))
         } catch (_: Exception) {
