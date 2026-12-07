@@ -114,7 +114,8 @@ class AddActivity : BudgetBaseActivity() {
         val button = PlentyTheme.buttonColor(this)
         items.forEach { (id, name) ->
             val on = id == picked
-            row.addView(label(name, 0.95f, true, if (on) PlentyTheme.onColor(button) else getProperTextColor()).apply {
+            row.addView(label((if (on) "✓ " else "") + name, 0.95f, true, if (on) PlentyTheme.onColor(button) else getProperTextColor()).apply {
+                contentDescription = if (on) name + ", " + getString(R.string.bd_selected) else name
                 background = PlentyUi.rounded(this@AddActivity, if (on) button else PlentyUi.cardColor(this@AddActivity), 20)
                 setPadding(dp(16), dp(8), dp(16), dp(8)); minHeight = dp(44); gravity = Gravity.CENTER; isClickable = true
                 setOnClickListener { keep(); pick(id); draw() }
@@ -139,6 +140,10 @@ class AddActivity : BudgetBaseActivity() {
         top.setTitle(run {
             if (editing == null) getString(R.string.bd_add) else getString(R.string.bd_edit)
         })
+        if (error.isNotEmpty()) {
+            form.addView(label(error, 1f, true, PlentyTheme.readableAccent(0xFFB42318.toInt(), getProperBackgroundColor(), true)).apply { setPadding(dp(2), dp(4), 0, dp(8)); accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE })
+            error = ""
+        }
         val accounts = data.activeAccounts()
         form.addView(chips(listOf(Txn.EXPENSE to getString(R.string.bd_expense), Txn.INCOME to getString(R.string.bd_income), Txn.TRANSFER to getString(R.string.bd_transfer)), type) {
             type = it
@@ -192,12 +197,20 @@ class AddActivity : BudgetBaseActivity() {
         }
     }
 
+    private var error = ""
+
+    private fun fail(id: Int) {
+        keep()
+        error = getString(id)
+        draw()
+    }
+
     private fun save() {
         val cents = Fmt.parse(amount.text.toString())
-        if (cents == null || cents <= 0) return toast(R.string.bd_need_amount)
-        if (cents > MAX_CENTS) return toast(R.string.bd_amount_too_big)
-        if (data.accounts.get(account) == null) return toast(R.string.bd_need_account)
-        if (type == Txn.TRANSFER && (data.accounts.get(toAccount) == null || toAccount == account)) return toast(R.string.bd_need_two_accounts)
+        if (cents == null || cents <= 0) return fail(R.string.bd_need_amount)
+        if (cents > MAX_CENTS) return fail(R.string.bd_amount_too_big)
+        if (data.accounts.get(account) == null) return fail(R.string.bd_need_account)
+        if (type == Txn.TRANSFER && (data.accounts.get(toAccount) == null || toAccount == account)) return fail(R.string.bd_need_two_accounts)
         val old = editing
         val txn = (old ?: Txn(type = type, cents = cents, account = account, date = date.toString())).copy(
             type = type, cents = cents, account = account,

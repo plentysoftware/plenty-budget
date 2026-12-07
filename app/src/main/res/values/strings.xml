@@ -239,4 +239,5 @@
     <string name="bd_widget_open">Open Budget to start</string>
     <string name="bd_widget_per_day">%1$s a day</string>
     <string name="bd_widget_none_left">Nothing left this period</string>
+    <string name="bd_selected">selected</string>
 </resources>
