@@ -1,0 +1,37 @@
+name: Build
+on:
+  push:
+    # main, and the round's work branches (p2-..., p3-...): a work branch's result also goes to the ci-results branch
+    # (folder build-<branch>, latest.md)
+    branches: [main, 'p1-*', 'p2-*', 'p3-*']
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - name: Build Plenty Budget and run its tests
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon :app:assembleFossDebug :app:testFossDebugUnitTest 2>&1 | tee build.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: plenty-budget-debug
+          path: app/build/outputs/apk/foss/debug/*.apk
+      # the result, errors included, on the ci-results branch (only for pushes to work branches; main keeps its checks)
+      - name: Save the report
+        if: always() && github.event_name == 'push' && github.ref_name != 'main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          kind="build-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log
