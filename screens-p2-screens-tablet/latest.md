@@ -1,9 +1,9 @@
 # screens-p2-screens-tablet: success
 
-- commit: 22403f5d7fcfcfe0bcd9f31d2f944019a4a83591
+- commit: 5de5122b15ee8922871351e6c83fdca93529b87d
 - ref: p2-screens
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47899178909
-- time: 2026-12-07T19:44:07Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47906655923
+- time: 2026-12-07T20:36:05Z
 
 ## Errors
 ```
@@ -31,13 +31,13 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Your data > About What's stored: opened a dialog
 - Settings > Recycle bin: opened a new screen
 - Settings > Accounts: opened a new screen
-- Settings > Accounts > Add an account: **nothing happened**
+- Settings > Accounts > Add an account: opened a new screen
 - Settings > Categories: opened a new screen
-- Settings > Categories > Add a category: **nothing happened**
+- Settings > Categories > Add a category: opened a new screen
 - Settings > Bills and pay: opened a new screen
-- Settings > Bills and pay > Add a bill or pay: **nothing happened**
+- Settings > Bills and pay > Add a bill or pay: opened a new screen
 - Settings > Savings goals: opened a new screen
-- Settings > Savings goals > Add a goal: **nothing happened**
+- Settings > Savings goals > Add a goal: opened a new screen
 - Settings > Bring in a statement: opened another app (com.google.android.documentsui)
 - Settings > Export activity as CSV: opened another app (com.google.android.documentsui)
 - Settings > Budget: opened a new screen
@@ -70,7 +70,7 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Make it yours > About Corners: opened a dialog
 - Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
 - Settings > Make it yours > About Spacing: **nothing happened**
-- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
+- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Accessibility: opened a new screen
 - Settings > Accessibility > Bold text: changed something on the page
@@ -90,7 +90,7 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Accessibility > Messages stay longer: changed something on the page
 - Settings > Accessibility > About Messages stay longer: opened a dialog
 - Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
-- Settings > Language and region: opened another app (com.android.chrome)
+- Settings > Language and region: **nothing happened**
 - Settings > Format: opened another app (com.android.chrome)
 - Settings > Privacy and security: opened a new screen
 - Settings > Privacy and security > App lock, Off: opened a dialog
@@ -129,5 +129,5 @@ Screen: tablet, 1600x2560, text 1x
 
 ## The icon on the home screen
 
-6 problems
+4 problems
 ```
