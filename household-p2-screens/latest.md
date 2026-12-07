@@ -1,133 +1,133 @@
 # household-p2-screens: success
 
-- commit: 80a298c8082145575a6d9cfd85e18cbe4a504ee2
+- commit: 22403f5d7fcfcfe0bcd9f31d2f944019a4a83591
 - ref: p2-screens
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47808987283
-- time: 2026-12-07T12:07:54Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47899179073
+- time: 2026-12-07T19:36:35Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Bills and pay > Add a bill or pay: opened a new screen
-- Settings > Bills and pay > Add a bill or pay > Expense: **nothing happened**
-- Settings > Bills and pay > Add a bill or pay > Income: changed something on the page
-- Settings > Bills and pay > Add a bill or pay > Transfer: changed something on the page
-- Settings > Bills and pay > Add a bill or pay > Every week: changed something on the page
-- Settings > Bills and pay > Add a bill or pay > Every fortnight: changed something on the page
-- Settings > Bills and pay > Add a bill or pay > Every month: changed something on the page
-- Settings > Bills and pay > Add a bill or pay > Every 3 months: changed something on the page
-- Settings > Bills and pay > Add a bill or pay > Monday 7 December 2026: opened a dialog
-- Settings > Bills and pay > Add a bill or pay > Yes: changed something on the page
-- Settings > Bills and pay > Add a bill or pay > No: changed something on the page
-- Settings > Bills and pay > Add a bill or pay > Save: changed something on the page
-- Settings > Savings goals: opened a new screen
-- Settings > Savings goals > Add a goal: opened a new screen
-- Settings > Savings goals > Add a goal > None: **nothing happened**
-- Settings > Savings goals > Add a goal > No date: opened a dialog
-- Settings > Savings goals > Add a goal > Save: **nothing happened**
-- Settings > Bring in a statement: opened another app (com.google.android.documentsui)
-- Settings > Export activity as CSV: opened another app (com.google.android.documentsui)
-- Settings > Budget: opened a new screen
-- Settings > Budget > Ways of keeping track, Both: opened a dialog
-- Settings > Budget > About Ways of keeping track: opened a dialog
-- Settings > Budget > Budget period, Monthly: opened a dialog
-- Settings > Budget > Month starts on day, 1: opened a dialog
-- Settings > Budget > About Month starts on day: opened a dialog
-- Settings > Budget > Roll over what is left: changed something on the page
-- Settings > Budget > About Roll over what is left: opened a dialog
-- Settings > Permissions: opened a new screen
-- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Camera: opened a dialog
-- Settings > Permissions > App permissions: opened another app (com.android.settings)
-- Settings > Permissions > About App permissions: opened a dialog
-- Settings > Make it yours: opened a new screen
-- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
-- Settings > Make it yours > About Light or dark: opened a dialog
-- Settings > Make it yours > Style, Plenty: opened a dialog
-- Settings > Make it yours > About Style: opened a dialog
-- Settings > Make it yours > True black in dark mode: changed something on the page
-- Settings > Make it yours > About True black in dark mode: opened a dialog
-- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
-- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
-- Settings > Make it yours > Accent colour, Orange #F2B33D: opened a dialog
-- Settings > Make it yours > About Accent colour: opened a dialog
-- Settings > Make it yours > Theme colour, Pink #6E1F33: opened a dialog
-- Settings > Make it yours > About Theme colour: opened a dialog
-- Settings > Make it yours > Corners, Round: opened a dialog
-- Settings > Make it yours > About Corners: opened a dialog
-- Settings > Make it yours > Spacing, Normal: opened a dialog
-- Settings > Make it yours > About Spacing: opened a dialog
-- Settings > Make it yours > Names under the tabs, Always: opened a dialog
-- Settings > Make it yours > About Names under the tabs: opened a dialog
-- Settings > Accessibility: opened a new screen
-- Settings > Accessibility > Bold text: changed something on the page
-- Settings > Accessibility > About Bold text: opened a dialog
-- Settings > Accessibility > High contrast: changed something on the page
-- Settings > Accessibility > About High contrast: opened a dialog
-- Settings > Accessibility > Easier reading spacing: changed something on the page
-- Settings > Accessibility > About Easier reading spacing: opened a dialog
-- Settings > Accessibility > Show ticks on switches: changed something on the page
-- Settings > Accessibility > About Show ticks on switches: opened a dialog
-- Settings > Accessibility > Bigger buttons: changed something on the page
-- Settings > Accessibility > About Bigger buttons: opened a dialog
-- Settings > Accessibility > No swiping: changed something on the page
-- Settings > Accessibility > About No swiping: opened a dialog
-- Settings > Accessibility > Less motion: changed something on the page
-- Settings > Accessibility > About Less motion: opened a dialog
-- Settings > Accessibility > Messages stay longer: changed something on the page
-- Settings > Accessibility > About Messages stay longer: opened a dialog
-- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
-- Settings > Language and region: opened a new screen
-- Settings > Language and region > Language, English: opened a dialog
-- Settings > Language and region > About Language: opened a dialog
-- Settings > Language and region > Region, As the phone: United States: opened a dialog
-- Settings > Language and region > About Region: opened a dialog
-- Settings > Language and region > Format: opened a new screen
-- Settings > Language and region > Format > Units, Region default: Imperial: opened a dialog
-- Settings > Language and region > Format > About Units: opened a dialog
-- Settings > Language and region > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
-- Settings > Language and region > Format > About Temperature: opened a dialog
-- Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
-- Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/07/2026: opened a dialog
-- Settings > Language and region > Format > About Date format: opened a dialog
-- Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
-- Settings > Language and region > Format > About Time format: opened a dialog
-- Settings > Language and region > Format > First day of the week, Region default: Sunday: opened a dialog
-- Settings > Language and region > Format > About First day of the week: opened a dialog
-- Settings > Format: opened a new screen
-- Settings > Format > Units, Region default: Imperial: opened a dialog
-- Settings > Format > About Units: opened a dialog
-- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
-- Settings > Format > About Temperature: opened a dialog
-- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
-- Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
-- Settings > Format > About Date format: opened a dialog
-- Settings > Format > Time format, Region default: 12-hour: opened a dialog
-- Settings > Format > About Time format: opened a dialog
-- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
-- Settings > Format > About First day of the week: opened a dialog
-- Settings > Privacy and security: opened a new screen
-- Settings > Privacy and security > App lock, Off: opened a dialog
-- Settings > Privacy and security > About App lock: opened a dialog
-- Settings > Privacy and security > Hide from screenshots: changed something on the page
-- Settings > Privacy and security > About Hide from screenshots: opened a dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen
-- Settings > About > Version, 0.1.0 (1): changed something on the page
-- Settings > About > About Version: opened a dialog
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > What's new: opened another app (com.android.chrome)
-- Settings > About > Fossify: opened another app (com.android.chrome)
-- Settings > About > About Fossify: opened a dialog
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+
+> Task :plenty-apps:commons:compileDebugJavaWithJavac
+> Task :plenty-apps:commons:compressDebugJavaRes
+> Task :plenty-apps:commons:bundleLibCompileToJarDebug
+> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
+
+> Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+
+> Task :app:compileFossDebugJavaWithJavac
+> Task :app:compressFossDebugJavaRes
+> Task :app:mergeFossDebugJavaResource
+> Task :app:dexBuilderFossDebug
+> Task :app:mergeProjectDexFossDebug
+> Task :app:mergeLibDexFossDebug
+> Task :app:packageFossDebug
+> Task :app:createFossDebugApkListingFileRedirect
+> Task :app:assembleFossDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796670798036.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 25s
+62 actionable tasks: 62 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+Screen: normal, 1080x2400, text 1x (set up by the workflow)
+
+## Plenty Connect app first
+
+- the Plenty Connect app joined the test household
+
+## light
+
+- Settings > Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Sync now: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
+- Settings > Plenty Connect > About Sync in the background: opened a dialog
+- Settings > Plenty Connect > About Encrypted link: opened a dialog
+- Settings > Plenty Connect > Sync now, Problem: changed something on the page
+- Settings > Plenty Connect > Accounts, entries, bills, goals and plans: changed something on the page
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: opened a dialog
+- Settings > Your data > About Choose what to export: opened a dialog
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > About Choose what to import: opened a dialog
+- Settings > Your data > Move to a new phone: opened a new screen
+- Settings > Your data > Move to a new phone > Save to a folder: opened a dialog
+- Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
+- Settings > Your data > Move to a new phone > Share: opened a dialog
+- Settings > Your data > Move to a new phone > About Share: opened a dialog
+- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
+- Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
+- Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
+- Settings > Your data > Move to a new phone > About From a file: opened a dialog
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
+- Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
+- Settings > Your data > About Move to a new phone: opened a dialog
+- Settings > Your data > What's stored: opened a dialog
+- Settings > Your data > About What's stored: opened a dialog
+- Settings > Recycle bin: opened a new screen
+- Settings > Accounts: opened a new screen
+- Settings > Accounts > Add an account: opened a new screen
+- Settings > Accounts > Add an account > Colour: **nothing happened**
+- Settings > Accounts > Add an account > Yes: changed something on the page
+- Settings > Accounts > Add an account > Save: changed something on the page
+- Settings > Categories: opened a new screen
+- Settings > Categories > Add a category: opened a new screen
+- Settings > Categories > Add a category > ✓ Spending: **nothing happened**
+- Settings > Categories > Add a category > Money in: opened a new screen
+- Settings > Categories > Add a category > Accounts: opened a new screen
+- Settings > Categories > Add a category > Categories: opened a new screen
+- Settings > Categories > Add a category > Bills and pay: opened a new screen
+- Settings > Categories > Add a category > Savings goals: opened a new screen
+- Settings > Categories > Add a category > Bring in a statement: opened another app (com.google.android.documentsui)
+- Settings > Categories > Add a category > Export activity as CSV: opened another app (com.google.android.documentsui)
+- Settings > Categories > Add a category > Budget: opened a new screen
+- Settings > Categories > Add a category > Permissions: opened a new screen
+- Settings > Categories > Add a category > Make it yours: opened a new screen
+- Settings > Categories > Add a category > Accessibility: opened a new screen
+- Settings > Categories > Add a category > Language and region: opened a new screen
+- Settings > Categories > Add a category > Format: opened a new screen
+- Settings > Categories > Add a category > Privacy and security: opened a new screen
+- Settings > Categories > Add a category > Help: opened another app (com.android.chrome)
+- Settings > Categories > Add a category > About: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:sXEjMdfM9e1m4Q2rcpKv25beUSjISdMqvnMoz0pxW8bjhNzY4KQ8Bh2_6NhA0gAg0XW8KspA", "dev_shPKC3CG.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:sXEjMdfM9e1m4Q2rcpKv25beUSjISdMqvnMoz0pxW8bjhNzY4KQ8Bh2_6NhA0gAg0XW8KspA", "dev_shPKC3CG.", "removed", "dev_MrwqEYFKqchx"], ["s1:sXEjMdfM9e1m4Q2rcpKv25beUSjISdMqvnMoz0pxW8bjhNzY4KQ8Bh2_6NhA0gAg0XW8KspA", "dev_MrwqEYFK.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:sXEjMdfM9e1m4Q2rcpKv25beUSjISdMqvnMoz0pxW8bjhNzY4KQ8Bh2_6NhA0gAg0XW8KspA", "dev_shPKC3CG.", "removed", "dev_MrwqEYFKqchx"], ["s1:sXEjMdfM9e1m4Q2rcpKv25beUSjISdMqvnMoz0pxW8bjhNzY4KQ8Bh2_6NhA0gAg0XW8KspA", "dev_MrwqEYFK.", "on", null]], "records": {}}
-8 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:LavEgCvrMakhnWG4wqIVtQxy5uelVuSVnKPR-vs7G6a0JZPQWjFgDh4FCg44ll9qjai-crAb", "dev_5EEhPmgz.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:LavEgCvrMakhnWG4wqIVtQxy5uelVuSVnKPR-vs7G6a0JZPQWjFgDh4FCg44ll9qjai-crAb", "dev_5EEhPmgz.", "removed", "dev_uYzhMei1t-FR"], ["s1:LavEgCvrMakhnWG4wqIVtQxy5uelVuSVnKPR-vs7G6a0JZPQWjFgDh4FCg44ll9qjai-crAb", "dev_uYzhMei1.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:LavEgCvrMakhnWG4wqIVtQxy5uelVuSVnKPR-vs7G6a0JZPQWjFgDh4FCg44ll9qjai-crAb", "dev_5EEhPmgz.", "removed", "dev_uYzhMei1t-FR"], ["s1:LavEgCvrMakhnWG4wqIVtQxy5uelVuSVnKPR-vs7G6a0JZPQWjFgDh4FCg44ll9qjai-crAb", "dev_uYzhMei1.", "on", null]], "records": {}}
+2 problems
 ```
