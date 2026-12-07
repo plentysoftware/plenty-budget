@@ -1,36 +1,15 @@
-# build-p2-screens: failure
+# build-p2-screens: success
 
-- commit: 4bbea6d400e3d6f30ca0570635041c001beaf97a
+- commit: 1e72c0a8ead934aed3a668c19bcda4947a2193c2
 - ref: p2-screens
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47804312692
-- time: 2026-12-07T10:54:43Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47804862265
+- time: 2026-12-07T10:57:53Z
 
 ## Errors
 ```
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ManageActivity.kt:63:41 Unresolved reference 'ic_plus_vector'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ReceiptReader.kt:84:17 Unresolved reference 'utf8Text' on receiver of type 'TessBaseAPI'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796640727802.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:compileFossDebugKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNRESOLVED_REFERENCE
-       Kotlin compiler error
-         Unresolved reference 'ic_plus_vector'.
-         Location: /home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ManageActivity.kt:63
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:418:59 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:418:62 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:419:63 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:419:66 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:84 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1040:87 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
@@ -117,28 +96,30 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
-> Task :app:compileFossDebugKotlin FAILED
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ManageActivity.kt:63:41 Unresolved reference 'ic_plus_vector'.
-e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ReceiptReader.kt:84:17 Unresolved reference 'utf8Text' on receiver of type 'TessBaseAPI'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796640727802.json
+> Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:17:45 Redundant creation of Json format. Creating instances for each use can be slow.
+w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:25:50 Redundant creation of Json format. Creating instances for each use can be slow.
+w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:33:46 Redundant creation of Json format. Creating instances for each use can be slow.
+
+> Task :app:compileFossDebugJavaWithJavac
+> Task :app:compressFossDebugJavaRes
+> Task :app:mergeFossDebugJavaResource
+> Task :app:dexBuilderFossDebug
+> Task :app:bundleFossDebugClassesToRuntimeJar
+> Task :app:bundleFossDebugClassesToCompileJar
+> Task :app:mergeProjectDexFossDebug
+> Task :app:compileFossDebugUnitTestKotlin
+> Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressFossDebugUnitTestJavaRes
+> Task :app:extractFossDebugUnitTestJavaRes
+> Task :app:testFossDebugUnitTest
+> Task :app:mergeLibDexFossDebug
+> Task :app:packageFossDebug
+> Task :app:createFossDebugApkListingFileRedirect
+> Task :app:assembleFossDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796640966841.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:compileFossDebugKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNRESOLVED_REFERENCE
-       Kotlin compiler error
-         Unresolved reference 'ic_plus_vector'.
-         Location: /home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ManageActivity.kt:63
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -146,6 +127,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 36s
-57 actionable tasks: 57 executed
+BUILD SUCCESSFUL in 1m 46s
+71 actionable tasks: 71 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 ```
