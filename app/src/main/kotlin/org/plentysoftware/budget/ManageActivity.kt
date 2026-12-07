@@ -68,6 +68,7 @@ class ManageActivity : BudgetBaseActivity() {
             setOnClickListener { openForm("") }
         }
         root.addView(fab, android.widget.FrameLayout.LayoutParams(dp(56), dp(56), Gravity.BOTTOM or Gravity.END).apply { setMargins(0, 0, dp(20), dp(24)) })
+        root.keepClearOfBottomBar()
         setContentView(root)
         onBackPressedDispatcher.addCallback(this, back)
         data.accounts.addListener(changed); data.categories.addListener(changed)

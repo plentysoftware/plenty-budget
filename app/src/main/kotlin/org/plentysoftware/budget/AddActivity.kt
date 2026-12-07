@@ -50,6 +50,7 @@ class AddActivity : BudgetBaseActivity() {
         form = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(32)) }
         scroll.addView(form)
         root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.keepClearOfBottomBar()
         setContentView(root)
 
         editing = intent.getStringExtra(ID)?.let { data.txns.get(it) }

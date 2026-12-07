@@ -72,6 +72,7 @@ class ScanActivity : BudgetBaseActivity() {
         body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(32)) }
         scroll.addView(body)
         root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.keepClearOfBottomBar()
         setContentView(root)
         val accounts = data.activeAccounts()
         account = (accounts.firstOrNull { it.daily } ?: accounts.firstOrNull())?.id ?: ""
