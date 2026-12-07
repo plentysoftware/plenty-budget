@@ -7,8 +7,6 @@
 - Nothing happened after tapping **Settings > Bills and pay > Add a bill or pay**
 - Nothing happened after tapping **Settings > Savings goals > Add a goal**
 - Nothing happened after tapping **Settings > Make it yours > About Spacing**
-- Nothing happened after tapping **Settings > Make it yours > Names under the tabs, Always**
-- Nothing happened after tapping **Settings > Language and region**
 - Nothing happened after tapping **Settings > Language and region**
 Screen: tablet, 1600x2560, text 1x
 
@@ -289,7 +287,7 @@ Settings > Make it yours > About Corners
 
 - Settings > Make it yours > About Spacing: **nothing happened**
 
-- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
+- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
 
 ![Settings > Make it yours > About Names under the tabs](shots/056-settings-make-it-yours-about-names-under-the-tabs.png)  
 Settings > Make it yours > About Names under the tabs
@@ -383,7 +381,7 @@ Settings > Accessibility > About Messages stay longer
 
 - Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
 
-- Settings > Language and region: **nothing happened**
+- Settings > Language and region: opened another app (com.android.chrome)
 
 - Settings > Format: opened another app (com.android.chrome)
 

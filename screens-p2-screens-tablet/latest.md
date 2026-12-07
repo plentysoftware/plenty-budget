@@ -1,9 +1,9 @@
 # screens-p2-screens-tablet: success
 
-- commit: 80a298c8082145575a6d9cfd85e18cbe4a504ee2
+- commit: 22403f5d7fcfcfe0bcd9f31d2f944019a4a83591
 - ref: p2-screens
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47808987196
-- time: 2026-12-07T11:54:54Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47899178909
+- time: 2026-12-07T19:44:07Z
 
 ## Errors
 ```
@@ -70,7 +70,7 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Make it yours > About Corners: opened a dialog
 - Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
 - Settings > Make it yours > About Spacing: **nothing happened**
-- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
+- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Accessibility: opened a new screen
 - Settings > Accessibility > Bold text: changed something on the page
@@ -90,7 +90,7 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Accessibility > Messages stay longer: changed something on the page
 - Settings > Accessibility > About Messages stay longer: opened a dialog
 - Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
-- Settings > Language and region: **nothing happened**
+- Settings > Language and region: opened another app (com.android.chrome)
 - Settings > Format: opened another app (com.android.chrome)
 - Settings > Privacy and security: opened a new screen
 - Settings > Privacy and security > App lock, Off: opened a dialog
@@ -129,5 +129,5 @@ Screen: tablet, 1600x2560, text 1x
 
 ## The icon on the home screen
 
-8 problems
+6 problems
 ```
