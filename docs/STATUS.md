@@ -1,25 +1,21 @@
 # Plenty Budget: status
 
-**Now:** 0.1.0 (beta) in progress. Branch `p2-screens` builds and passes its 61 unit tests (run 47777251483).
+**Now:** 0.1.0 (beta) ready to release once the checks pass. Branch `p2-screens`; build and unit tests pass.
 
 ## Done
-- Logic (tested): money in whole cents, periods (monthly 1 to 28, fortnightly), repeats, ledger, budget sheet, rollover.
-- Data: tables with atomic writes, recycle bin restore for transactions, export and import (adds only missing records).
-- Screens: Home, Activity, Budget (tap plan or spent to change), Insights (donut, by account), Add / change / delete, Settings (Budget page plus the shared pages).
-- First open: pick Every dollar, Budget sheet or Both, then the starter accounts.
-- New icon (S2): braided money tree in a pot with a coin.
+- Logic (tested): whole cents, periods, repeats, ledger, sheet, rollover, receipt parser, statement parser.
+- Screens: Home, Activity, Scan, Budget, Insights, Add / change / delete, Accounts, Categories, Bills and pay, Savings goals, Settings (shared pages plus a Budget page).
+- Scan: photo or pick, read on the phone (Tesseract, English), Check receipt, saves as one grouped entry per item. The photo is never kept.
+- Bring in CSV, QIF or OFX; export CSV; the shared export and import; recycle bin for entries, bills and goals.
+- Plenty Connect sync (collection `budget`), widget (Left to spend), app lock and hide-from-recents via the shared Privacy page.
+- Handover for the Plenty Connect chat: `docs/HANDOVER.md`.
 
-## Next, in order
-1. Screens, light and dark, read the report, fix what is flagged.
-2. Accounts and Categories pages (add, rename, archive, order, colour).
-3. Bills (recurring) and Goals pages.
-4. Scan tab: on-phone receipt reading and the Check receipt screen.
-5. Plenty Connect sync (needs the server side first, see HANDOVER).
-6. Import formats (CSV, QIF, OFX), widget, app lock.
+## Before release
+- Pin the receipt reader's language file: set `TESSDATA_SHA256` in `gradle.properties` (Declan runs the one command).
+- Screens and household checks on the newest commit.
+
+## Next (after 0.1.0)
+- Phone-to-phone sync (PlentySync), shared budgets (needs a server decision), more import formats, notifications for bills.
 
 ## Held (build nothing until Declan says "go")
-- Nothing held yet.
-
-## Not done yet, so 0.1.0 is not published
-- Screens and household checks not run.
-- Signing secrets not confirmed: `gh secret list --repo plentysoftware/plenty-budget`.
+- Nothing held.
