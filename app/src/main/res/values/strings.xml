@@ -212,4 +212,19 @@
     <string name="sc_recent">Recent receipts</string>
     <string name="sc_no_recent">No receipts yet.</string>
     <string name="sc_receipt_items">%1$d items</string>
+
+    <!-- Bring in and export statements -->
+    <string name="im_import">Bring in a statement</string>
+    <string name="im_import_info">Reads a CSV, QIF or OFX file from your bank or another budgeting app. It adds only what is not already here.</string>
+    <string name="im_pick_account">Which account is it for?</string>
+    <string name="im_nothing">Nothing readable was found in that file.</string>
+    <string name="im_too_big">That file is too big (the limit is 5 MB).</string>
+    <string name="im_done">Added %1$d. Skipped %2$d already here.</string>
+    <string name="im_ask">Found %1$d lines from %2$s to %3$s.</string>
+    <string name="im_add">Add them</string>
+    <string name="im_export">Export activity as CSV</string>
+    <string name="im_export_info">A spreadsheet of every entry. It is not protected by a password, so keep it safe.</string>
+    <string name="im_exported">Saved the CSV.</string>
+    <string name="im_export_failed">Could not save the file.</string>
+    <string name="im_csv_head">Date,Type,Account,To account,Category,Amount,Note</string>
 </resources>

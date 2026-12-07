@@ -1,7 +1,13 @@
 package org.plentysoftware.budget
 
 import android.app.DatePickerDialog
+import android.net.Uri
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
+import org.fossify.commons.extensions.toast
+import org.plentysoftware.ui.PlentyChoice
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.choose
 import org.fossify.commons.extensions.getDatePickerDialogTheme
 import org.plentysoftware.settings.PlentySettingsScreen
 import org.plentysoftware.settings.SettingsPage
@@ -16,6 +22,9 @@ import java.util.Locale
 class BudgetSettingsActivity : BudgetBaseActivity() {
     private lateinit var screen: PlentySettingsScreen
 
+    private val pickStatement = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) readStatement(uri) }
+    private val saveCsv = registerForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -> if (uri != null) writeCsv(uri) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         screen = PlentySettingsScreen(this, ::page) { row -> if (SharedPages.changesLook(row, this)) recreate() }
@@ -28,6 +37,67 @@ class BudgetSettingsActivity : BudgetBaseActivity() {
     }
 
     private fun s(id: Int) = getString(id)
+
+    private fun readStatement(uri: Uri) {
+        val text = try {
+            val bytes = contentResolver.openInputStream(uri)?.use { it.readNBytes(MAX_BYTES + 1) } ?: return
+            if (bytes.size > MAX_BYTES) return toast(R.string.im_too_big)
+            String(bytes, Charsets.UTF_8)
+        } catch (_: Exception) {
+            return toast(R.string.im_nothing)
+        }
+        val name = uri.lastPathSegment ?: ""
+        val rows = try { StatementParser.parse(name, text) } catch (_: Exception) { emptyList() }
+        if (rows.isEmpty()) return toast(R.string.im_nothing)
+        val data = BudgetStore.get(this)
+        val accounts = data.activeAccounts()
+        if (accounts.isEmpty()) return toast(R.string.bd_need_account)
+        val first = rows.minOf { it.date }
+        val last = rows.maxOf { it.date }
+        PlentyDialogs.choose(this, s(R.string.im_pick_account), getString(R.string.im_ask, rows.size, first.toString(), last.toString()),
+            accounts.map { a -> PlentyChoice(a.name) { addRows(a.id, rows) } })
+    }
+
+    private fun addRows(account: String, rows: List<StatementParser.Row>) {
+        val data = BudgetStore.get(this)
+        val seen = HashMap<String, Int>()
+        data.txns.all().filter { it.account == account }.forEach { seen.merge(key(it.date, if (it.type == Txn.INCOME) it.cents else -it.cents, it.note), 1, Int::plus) }
+        val add = ArrayList<Txn>()
+        var skipped = 0
+        for (r in rows) {
+            val k = key(r.date.toString(), r.cents, r.note)
+            val n = seen[k] ?: 0
+            // the same line twice in one file is two entries; one already here is skipped once
+            if (n > 0) { seen[k] = n - 1; skipped++; continue }
+            add.add(Txn(type = if (r.cents > 0) Txn.INCOME else Txn.EXPENSE, cents = Math.abs(r.cents), account = account, date = r.date.toString(), note = r.note))
+        }
+        data.txns.putAll(add)
+        toast(getString(R.string.im_done, add.size, skipped))
+    }
+
+    private fun key(date: String, signed: Long, note: String) = date + "|" + signed + "|" + note.trim().lowercase()
+
+    private fun writeCsv(uri: Uri) {
+        try {
+            val data = BudgetStore.get(this)
+            fun cell(v: String): String {
+                // a cell that starts like a formula would run in a spreadsheet: put a quote in front
+                val safe = if (v.isNotEmpty() && v[0] in "=+-@\t\r") "'" + v else v
+                return "\"" + safe.replace("\"", "\"\"") + "\""
+            }
+            val sb = StringBuilder(s(R.string.im_csv_head)).append("\r\n")
+            data.txns.all().sortedBy { it.date }.forEach { t ->
+                sb.append(listOf(
+                    t.date, t.type, data.accounts.get(t.account)?.name ?: "", data.accounts.get(t.toAccount)?.name ?: "",
+                    data.categories.get(t.category)?.name ?: "", Money.forBox(if (t.type == Txn.EXPENSE) -t.cents else t.cents, '.'), t.note,
+                ).joinToString(",") { cell(it) }).append("\r\n")
+            }
+            contentResolver.openOutputStream(uri)?.use { it.write(sb.toString().toByteArray(Charsets.UTF_8)) }
+            toast(R.string.im_exported)
+        } catch (_: Exception) {
+            toast(R.string.im_export_failed)
+        }
+    }
 
     private fun page(id: String): SettingsPage? = when (id) {
         PlentySettingsScreen.MAIN -> main()
@@ -51,6 +121,8 @@ class BudgetSettingsActivity : BudgetBaseActivity() {
                         SettingsRow.Action(s(R.string.bm_categories), onClick = { ManageActivity.open(it, ManageActivity.CATEGORIES) }),
                         SettingsRow.Action(s(R.string.bm_bills), onClick = { ManageActivity.open(it, ManageActivity.BILLS) }),
                         SettingsRow.Action(s(R.string.bm_goals), onClick = { ManageActivity.open(it, ManageActivity.GOALS) }),
+                        SettingsRow.Action(s(R.string.im_import), s(R.string.im_import_info), onClick = { pickStatement.launch(arrayOf("*/*")) }),
+                        SettingsRow.Action(s(R.string.im_export), s(R.string.im_export_info), onClick = { saveCsv.launch("plenty-budget-activity.csv") }),
                     )
                 ),
                 SettingsSection(
@@ -110,6 +182,7 @@ class BudgetSettingsActivity : BudgetBaseActivity() {
 
     companion object {
         const val BUDGET = "budget"
+        private const val MAX_BYTES = 5 * 1024 * 1024
         private const val REPO = "https://github.com/plentysoftware/plenty-budget"
     }
 }
