@@ -623,7 +623,7 @@ Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-- Settings > Help: opened a web page in the browser
+- Settings > Help: opened another app (com.android.chrome)
 
 ![Settings > About](shots/123-settings-about.png)  
 Settings > About
