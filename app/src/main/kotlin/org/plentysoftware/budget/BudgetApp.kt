@@ -36,6 +36,13 @@ class BudgetApp : org.fossify.commons.FossifyApp() {
                 false
             }
         }
+        // Plenty Connect: background sync at the phone's interval, and soon after a change here
+        org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> BudgetSync.maybeSync(c, force, done) }
+        org.plentysoftware.connect.Connect.onLeft = { c -> BudgetSync.forget(c) }
+        org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(BudgetSync.BUDGET to getString(R.string.bd_sync_budget))
+        val data = BudgetStore.get(this)
+        val soon = { BudgetSync.changed(this); BudgetWidget.refresh(this) }
+        listOf(data.accounts, data.categories, data.txns, data.plans, data.recurring, data.goals, data.receipts, data.tombs).forEach { it.addListener(soon) }
         // bills that came due while the app was closed
         try {
             BudgetStore.get(this).processRecurring(LocalDate.now())

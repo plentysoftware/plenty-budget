@@ -227,4 +227,16 @@
     <string name="im_exported">Saved the CSV.</string>
     <string name="im_export_failed">Could not save the file.</string>
     <string name="im_csv_head">Date,Type,Account,To account,Category,Amount,Note</string>
+
+    <!-- Plenty Connect -->
+    <string name="bd_sync_budget">Accounts, entries, bills, goals and plans</string>
+    <string name="bd_sync_wait">Your Plenty Connect server could not take a change yet. It is kept on this phone and sent again later.</string>
+    <string name="bd_sync_refused">Your Plenty Connect server did not keep a change.</string>
+    <string name="bd_sync_more">And %1$d more.</string>
+
+    <!-- Widget -->
+    <string name="bd_widget_desc">What is left to spend this period.</string>
+    <string name="bd_widget_open">Open Budget to start</string>
+    <string name="bd_widget_per_day">%1$s a day</string>
+    <string name="bd_widget_none_left">Nothing left this period</string>
 </resources>

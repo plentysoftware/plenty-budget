@@ -57,6 +57,18 @@
             android:label="@string/bd_settings"
             android:parentActivityName=".MainActivity" />
 
+        <receiver
+            android:name=".BudgetWidget"
+            android:exported="true"
+            android:label="@string/bd_left_to_spend">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/budget_widget_info" />
+        </receiver>
+
         <!-- Android's "app settings" button opens Settings through this, at the main page only -->
         <activity-alias
             android:name=".activities.SettingsEntry"

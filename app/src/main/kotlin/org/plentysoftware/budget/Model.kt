@@ -189,3 +189,15 @@ data class Receipt(
     val updated: Long = System.currentTimeMillis(),
     override val meta: Meta = Meta(),
 ) : Rec
+
+
+/** A record deleted here that Plenty Connect hasn't been told about yet. Kept until it is sent. */
+@Serializable
+data class Tomb(
+    override val id: String,
+    /** The kind of record it was (see [BudgetSync]). */
+    val kind: String,
+    val rev: Long = 0,
+    val updated: Long = System.currentTimeMillis(),
+    override val meta: Meta = Meta(),
+) : Rec
