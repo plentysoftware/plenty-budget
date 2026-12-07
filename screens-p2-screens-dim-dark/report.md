@@ -84,41 +84,44 @@ Settings > Savings goals
 
 - Settings > Export activity as CSV: opened another app (com.google.android.documentsui)
 
-- Settings > Budget: opened another app (com.google.android.apps.nexuslauncher)
+![Settings > Budget](shots/020-settings-budget.png)  
+Settings > Budget
 
-![Settings > Permissions](shots/020-settings-permissions.png)  
+- Settings > Budget: opened a new screen
+
+![Settings > Permissions](shots/021-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/021-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/022-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/022-settings-accessibility.png)  
+![Settings > Accessibility](shots/023-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/023-settings-language-and-region.png)  
+![Settings > Language and region](shots/024-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/024-settings-format.png)  
+![Settings > Format](shots/025-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/025-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/026-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/026-settings-about.png)  
+![Settings > About](shots/027-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -127,5 +130,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/027-app-drawer.png)  
+![app drawer](shots/028-app-drawer.png)  
 app drawer
