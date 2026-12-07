@@ -106,7 +106,7 @@ object BudgetSync {
 
     private class Kind<T : Rec>(val name: String, val table: Table<T>, val ser: KSerializer<T>) {
         fun data(r: T): JsonObject = buildJsonObject {
-            json.encodeToJsonElement(ser, r).jsonObject.forEach { (k, v) -> if (k != "meta" && k != "id") put(k, v) }
+            json.encodeToJsonElement(ser, r).jsonObject.forEach { (k, v) -> if (k != "meta" && k != "id" && !(name == RECEIPT && k in PRIVATE_RECEIPT)) put(k, v) }
             put("_kind", name)
         }
 
@@ -118,6 +118,9 @@ object BudgetSync {
             null
         }
     }
+
+    /** What a receipt keeps on this phone only: never sent (the photo is not kept, the text can hold shop and card details). */
+    private val PRIVATE_RECEIPT = setOf("image", "hash", "text")
 
     private fun kinds(d: Data): List<Kind<*>> = listOf(
         Kind(ACCOUNT, d.accounts, Account.serializer()), Kind(CATEGORY, d.categories, Category.serializer()),
