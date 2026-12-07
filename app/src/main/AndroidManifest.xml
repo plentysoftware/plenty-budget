@@ -1,19 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission
+        android:name="android.permission.USE_FINGERPRINT"
+        tools:node="remove" />
+
     <application
         android:name=".BudgetApp"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/plenty_data_extraction_rules"
+        android:fullBackupContent="@xml/plenty_backup_rules"
+        android:appCategory="productivity"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_launcher_name"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".MainActivity" android:exported="true" android:label="@string/app_home_name">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_home_name"
+            android:launchMode="singleTask">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".AddActivity"
+            android:exported="false"
+            android:label="@string/bd_add"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".BudgetSettingsActivity"
+            android:exported="false"
+            android:label="@string/bd_settings"
+            android:parentActivityName=".MainActivity" />
+
+        <!-- Android's "app settings" button opens Settings through this, at the main page only -->
+        <activity-alias
+            android:name=".activities.SettingsEntry"
+            android:exported="true"
+            android:label="@string/bd_settings"
+            android:targetActivity=".BudgetSettingsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

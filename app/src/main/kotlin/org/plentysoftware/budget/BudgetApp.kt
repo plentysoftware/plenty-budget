@@ -1,3 +1,49 @@
 package org.plentysoftware.budget
 
-class BudgetApp : org.fossify.commons.FossifyApp()
+import org.plentysoftware.bin.PlentyBin
+import org.plentysoftware.settings.PlentySettingsFile
+import java.time.LocalDate
+
+/** Plenty Budget's application (Fossify's, which sets up the shared code). */
+class BudgetApp : org.fossify.commons.FossifyApp() {
+    override fun onCreate() {
+        super.onCreate()
+        settingsFiles()
+        // Settings > Your data > Choose what to export / import
+        org.plentysoftware.share.PlentyData.app = BudgetData
+        // Settings > Recycle bin: put back
+        PlentyBin.restorers[BIN_TXN] = { c, e ->
+            try {
+                BudgetStore.get(c).txns.put(kotlinx.serialization.json.Json { ignoreUnknownKeys = true }.decodeFromString(Txn.serializer(), e.data))
+                true
+            } catch (_: Exception) {
+                false
+            }
+        }
+        // bills that came due while the app was closed
+        try {
+            BudgetStore.get(this).processRecurring(LocalDate.now())
+        } catch (_: Exception) {
+        }
+    }
+
+    /** Every setting Budget has, with its default, so a settings file or a new phone gets all of them. */
+    private fun settingsFiles() {
+        PlentySettingsFile.addFile(BudgetPrefs.FILE, defaults = mapOf(
+            "tracking" to Tracking.BOTH,
+            "period" to Rules.MONTH,
+            "start_day" to 1,
+            "anchor" to BudgetPrefs.DEFAULT_ANCHOR,
+            "rollover" to true,
+        ))
+        PlentySettingsFile.phoneOnly(BudgetPrefs.FILE, "tab", "welcomed")
+        org.plentysoftware.settings.PlentySettingsRules.appTextRules += mapOf(
+            "tracking" to { v: String -> v in Tracking.ALL },
+            "period" to { v: String -> v == Rules.MONTH || v == Rules.FORTNIGHT },
+        )
+    }
+
+    companion object {
+        const val BIN_TXN = "budget_txn"
+    }
+}
