@@ -1,0 +1,258 @@
+package org.plentysoftware.budget
+
+import android.content.Context
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
+import kotlinx.serialization.json.put
+import org.fossify.commons.helpers.ensureBackgroundThread
+import org.plentysoftware.connect.Connect
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * Two-way sync with Plenty Connect, one collection ("budget") whose records say what they are in `data.kind`:
+ * account, category, txn, plan, bill, goal or receipt. A record's id on the server is "<kind>.<local id>". Money is
+ * always whole cents. Receipts go up as the items read off them, never the photo (it is never kept).
+ *
+ * The last change wins (the server keeps the copy it replaced). A deletion is kept here as a note until the server
+ * has it. If the server doesn't know the "budget" collection yet (an older Plenty Connect) nothing is sent and
+ * nothing is shown as a problem: the app tries again later, quietly.
+ */
+object BudgetSync {
+    const val BUDGET = "budget"
+    const val ACCOUNT = "account"
+    const val CATEGORY = "category"
+    const val TXN = "txn"
+    const val PLAN = "plan"
+    const val BILL = "bill"
+    const val GOAL = "goal"
+    const val RECEIPT = "receipt"
+    private const val EVERY = 60 * 1000L
+    private const val RETRY_OLD_SERVER = 60 * 60 * 1000L
+    private val running = AtomicBoolean(false)
+    private val again = AtomicBoolean(false)
+    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+
+    private fun prefs(c: Context) = c.getSharedPreferences("plenty_budget_sync", Context.MODE_PRIVATE)
+    private fun since(c: Context) = prefs(c).getLong("since", 0)
+    private fun setSince(c: Context, v: Long) = prefs(c).edit().putLong("since", v).apply()
+
+    fun serverId(kind: String, id: String) = "$kind.$id"
+
+    /** Something changed here: to Plenty Connect now, if there is something to send. */
+    fun changed(context: Context) {
+        if (running.get()) return
+        val app = context.applicationContext
+        if (!Connect.client(app).isJoined) return
+        if (!BudgetStore.get(app).hasUnsent()) return
+        maybeSync(app, force = true)
+    }
+
+    fun forget(context: Context) {
+        prefs(context).edit().clear().apply()
+        try { BudgetStore.get(context).forgetServer() } catch (_: Exception) { }
+    }
+
+    fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
+        val app = context.applicationContext
+        val client = Connect.client(app)
+        val oldServer = System.currentTimeMillis() - prefs(app).getLong("old_server_at", 0) < RETRY_OLD_SERVER
+        if (!client.isJoined || (oldServer && !force) || (!force && System.currentTimeMillis() - Connect.lastSync(app) < EVERY)) {
+            done?.invoke(null)
+            return
+        }
+        if (!running.compareAndSet(false, true)) {
+            if (force) again.set(true)
+            done?.invoke(null)
+            return
+        }
+        ensureBackgroundThread {
+            val problem = try {
+                val warning = if (Connect.sends(app, BUDGET)) syncOnce(app) else null
+                Connect.setLastSync(app, System.currentTimeMillis())
+                warning
+            } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
+                if (e.code in UNKNOWN) {
+                    prefs(app).edit().putLong("old_server_at", System.currentTimeMillis()).apply()
+                    null
+                } else e.message ?: e.javaClass.simpleName
+            } catch (e: Exception) {
+                e.message ?: e.javaClass.simpleName
+            } finally {
+                running.set(false)
+            }
+            Connect.setLastProblem(app, problem)
+            done?.invoke(problem)
+            if (again.getAndSet(false) && problem == null) maybeSync(app, force = true)
+        }
+    }
+
+    /** Answers that mean "this server has no Budget collection yet". */
+    private val UNKNOWN = setOf("unknown-collection", "bad-collection", "not-found", "unknown-kind")
+
+    /** Answers that mean a change can't go up yet: it stays here and is sent again later. */
+    private val WAIT = setOf("full", "too-big", "slow")
+
+    // ---------------------------------------------------------------- kinds
+
+    private class Kind<T : Rec>(val name: String, val table: Table<T>, val ser: KSerializer<T>) {
+        fun data(r: T): JsonObject = buildJsonObject {
+            json.encodeToJsonElement(ser, r).jsonObject.forEach { (k, v) -> if (k != "meta" && k != "id") put(k, v) }
+            put("kind", name)
+        }
+
+        fun fromData(id: String, d: JsonObject, rev: Long, share: String, owner: String): T? = try {
+            val body = JsonObject(d.filterKeys { it != "kind" } + ("id" to JsonPrimitive(id)))
+            val r = json.decodeFromJsonElement(ser, body)
+            table.withMeta(r, Meta(remote = serverId(name, id), rev = rev, dirty = false, ownerId = owner, share = share))
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun kinds(d: Data): List<Kind<*>> = listOf(
+        Kind(ACCOUNT, d.accounts, Account.serializer()), Kind(CATEGORY, d.categories, Category.serializer()),
+        Kind(GOAL, d.goals, Goal.serializer()), Kind(BILL, d.recurring, Recurring.serializer()),
+        Kind(PLAN, d.plans, Plan.serializer()), Kind(RECEIPT, d.receipts, Receipt.serializer()), Kind(TXN, d.txns, Txn.serializer()),
+    )
+
+    private class Out(val kind: String, val id: String, val rev: Long, val deleted: Boolean, val data: JsonObject?, val share: String, val sent: Rec?)
+
+    // ---------------------------------------------------------------- one sync
+
+    private fun syncOnce(context: Context): String? {
+        val client = Connect.client(context)
+        val data = BudgetStore.get(context)
+        val problems = ArrayList<String>()
+        val all = kinds(data)
+        client.hello()
+        // a first sync (a new install, or joining again) looks at the server before sending anything
+        if (since(context) == 0L) pull(context, client, data, all)
+
+        val out = ArrayList<Out>()
+        all.forEach { k -> collect(k, out) }
+        data.tombs.dirty().forEach { t -> out.add(Out(t.kind, t.id, t.rev, true, null, "private", t)) }
+        out.chunked(200).forEach { batch ->
+            val body = buildJsonObject {
+                put("lastWins", true)
+                put("changes", JsonArray(batch.map { o ->
+                    buildJsonObject {
+                        put("c", BUDGET)
+                        put("id", serverId(o.kind, o.id))
+                        put("base", o.rev)
+                        put("share", o.share)
+                        put("deleted", o.deleted)
+                        if (!o.deleted && o.data != null) put("data", o.data)
+                    }
+                }))
+            }
+            val results = client.call("POST", "/api/v1/sync", body).jsonObject["results"]?.jsonArray ?: JsonArray(emptyList())
+            results.forEachIndexed { i, e ->
+                val r = e.jsonObject
+                val o = batch.getOrNull(i) ?: return@forEachIndexed
+                val code = (r["error"] as? JsonPrimitive)?.contentOrNull
+                when {
+                    r["ok"]?.jsonPrimitive?.booleanOrNull == true -> sent(data, all, o, r["rev"]?.jsonPrimitive?.longOrNull ?: 0)
+                    r["conflict"]?.jsonPrimitive?.booleanOrNull == true -> conflict(data, all, o, r["current"] as? JsonObject)
+                    code != null && code in UNKNOWN -> throw org.plentysoftware.connect.ConnectClient.ConnectException(code, "")
+                    code != null && code in WAIT -> problems += (r["message"] as? JsonPrimitive)?.contentOrNull ?: context.getString(R.string.bd_sync_wait)
+                    else -> {
+                        problems += (r["message"] as? JsonPrimitive)?.contentOrNull ?: context.getString(R.string.bd_sync_refused)
+                        // not kept and not coming back: take the server's copy back
+                        if (o.deleted) data.tombs.removeQuiet(o.id)
+                    }
+                }
+            }
+        }
+        pull(context, client, data, all)
+        return when (problems.size) {
+            0 -> null
+            1 -> problems[0]
+            else -> problems[0] + " " + context.getString(R.string.bd_sync_more, problems.size - 1)
+        }
+    }
+
+    private fun <T : Rec> collect(k: Kind<T>, out: MutableList<Out>) {
+        k.table.dirty().forEach { r -> out.add(Out(k.name, r.id, r.meta.rev, false, k.data(r), r.meta.share.ifEmpty { "private" }, r)) }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun sent(data: Data, all: List<Kind<*>>, o: Out, rev: Long) {
+        if (o.deleted) {
+            data.tombs.removeQuiet(o.id)
+            return
+        }
+        val k = all.first { it.name == o.kind } as Kind<Rec>
+        val now = k.table.get(o.id) ?: return
+        // changed again while it was going up: keep it to send again, with the server's new number
+        val same = k.data(now) == o.data
+        k.table.put(k.table.withMeta(now, now.meta.copy(remote = serverId(o.kind, o.id), rev = rev, dirty = !same)), changed = false)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun conflict(data: Data, all: List<Kind<*>>, o: Out, current: JsonObject?) {
+        if (o.deleted) {
+            data.tombs.removeQuiet(o.id)
+            return
+        }
+        val k = all.first { it.name == o.kind } as Kind<Rec>
+        val d = current?.get("data") as? JsonObject
+        if (current == null || current["deleted"]?.jsonPrimitive?.booleanOrNull == true || d == null) {
+            k.table.removeQuiet(o.id)
+            return
+        }
+        k.fromData(o.id, d, current["rev"]?.jsonPrimitive?.longOrNull ?: 0, current["share"]?.jsonPrimitive?.contentOrNull ?: "private", "")?.let { k.table.put(it, changed = false) }
+    }
+
+    // ---------------------------------------------------------------- everyone else's changes
+
+    @Suppress("UNCHECKED_CAST")
+    private fun pull(context: Context, client: org.plentysoftware.connect.ConnectClient, data: Data, all: List<Kind<*>>) {
+        var since = since(context)
+        var more = true
+        while (more) {
+            val answer = client.call("GET", "/api/v1/sync?c=$BUDGET&since=$since&limit=500").jsonObject
+            val changes = answer["changes"]?.jsonArray ?: JsonArray(emptyList())
+            changes.forEach { element ->
+                val ch = element.jsonObject
+                val sid = ch["id"]?.jsonPrimitive?.contentOrNull ?: return@forEach
+                val kindName = sid.substringBefore('.', "")
+                val id = sid.substringAfter('.', "")
+                val k = all.firstOrNull { it.name == kindName } as Kind<Rec>? ?: return@forEach
+                if (id.isEmpty()) return@forEach
+                val d = ch["data"] as? JsonObject
+                if (ch["deleted"]?.jsonPrimitive?.booleanOrNull == true || d == null) {
+                    // a change of ours still waiting to go up is kept: it was made after what the server heard
+                    if (k.table.get(id)?.meta?.dirty != true) k.table.removeQuiet(id)
+                    return@forEach
+                }
+                val mine = k.table.get(id)
+                if (mine != null && mine.meta.dirty) return@forEach
+                val owner = ch["owner"]?.jsonPrimitive?.contentOrNull?.takeIf { it != client.personId } ?: ""
+                val r = k.fromData(id, d, ch["rev"]?.jsonPrimitive?.longOrNull ?: 0, ch["share"]?.jsonPrimitive?.contentOrNull ?: "private", owner) ?: return@forEach
+                if (r is Plan) dropDuplicatePlan(data, r)
+                k.table.put(r, changed = false)
+            }
+            val until = answer["until"]?.jsonPrimitive?.longOrNull ?: since
+            more = answer["more"]?.jsonPrimitive?.booleanOrNull == true && until > since
+            since = until
+            setSince(context, since)
+        }
+    }
+
+    /** Two phones can each make a plan line for the same month, account and category: the older one goes. */
+    private fun dropDuplicatePlan(data: Data, incoming: Plan) {
+        data.plans.all().filter { it.id != incoming.id && it.key == incoming.key }.forEach { other ->
+            if (other.updated <= incoming.updated) data.plans.remove(other.id)
+        }
+    }
+}

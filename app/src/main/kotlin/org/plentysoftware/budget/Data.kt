@@ -12,6 +12,34 @@ class Data(val dir: File) {
     val recurring = Table(File(dir, "recurring.json"), Recurring.serializer()) { r, m -> r.copy(meta = m) }
     val goals = Table(File(dir, "goals.json"), Goal.serializer()) { r, m -> r.copy(meta = m) }
     val receipts = Table(File(dir, "receipts.json"), Receipt.serializer()) { r, m -> r.copy(meta = m) }
+    /** Deletions waiting to be sent to Plenty Connect. */
+    val tombs = Table(File(dir, "deleted.json"), Tomb.serializer()) { r, m -> r.copy(meta = m) }
+
+    init {
+        accounts.onRemove = { tomb(BudgetSync.ACCOUNT, it) }
+        categories.onRemove = { tomb(BudgetSync.CATEGORY, it) }
+        txns.onRemove = { tomb(BudgetSync.TXN, it) }
+        plans.onRemove = { tomb(BudgetSync.PLAN, it) }
+        recurring.onRemove = { tomb(BudgetSync.BILL, it) }
+        goals.onRemove = { tomb(BudgetSync.GOAL, it) }
+        receipts.onRemove = { tomb(BudgetSync.RECEIPT, it) }
+    }
+
+    /** Remembers a deletion for the server, but only when the server has ever heard of the record. */
+    private fun tomb(kind: String, r: Rec) {
+        if (r.meta.remote.isEmpty()) return
+        tombs.put(Tomb(id = r.id, kind = kind, rev = r.meta.rev))
+    }
+
+    /** Anything changed here that Plenty Connect hasn't been sent. */
+    fun hasUnsent(): Boolean = listOf(accounts.dirty(), categories.dirty(), txns.dirty(), plans.dirty(), recurring.dirty(), goals.dirty(), receipts.dirty(), tombs.dirty()).any { it.isNotEmpty() }
+
+    /** Left the server: everything counts as new for the next one, and the deletions are forgotten. */
+    fun forgetServer() {
+        fun <T : Rec> redo(t: Table<T>) = t.putAll(t.all().map { t.withMeta(it, Meta()) }, changed = false)
+        redo(accounts); redo(categories); redo(txns); redo(plans); redo(recurring); redo(goals); redo(receipts)
+        tombs.clear()
+    }
 
     fun activeAccounts() = accounts.all().filter { !it.archived }.sortedBy { it.order }
 

@@ -9,6 +9,7 @@ import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.choose
 import org.fossify.commons.extensions.getDatePickerDialogTheme
+import org.plentysoftware.settings.ConnectPage
 import org.plentysoftware.settings.PlentySettingsScreen
 import org.plentysoftware.settings.SettingsPage
 import org.plentysoftware.settings.SettingsRow
@@ -105,6 +106,20 @@ class BudgetSettingsActivity : BudgetBaseActivity() {
         SharedPages.PRIVACY -> SharedPages.privacy(this, { screen.draw() }, more = listOf(
             SettingsSection(s(R.string.bd_privacy_leaves), listOf(SettingsRow.Note(s(R.string.bd_privacy_leaves_note)))),
         ))
+        ConnectPage.ID -> ConnectPage.page(
+            activity = this,
+            kinds = listOf(BudgetSync.BUDGET to s(R.string.bd_sync_budget)),
+            syncNow = {
+                toast(org.fossify.commons.R.string.plenty_connect_syncing)
+                BudgetSync.maybeSync(this, force = true) { problem ->
+                    runOnUiThread {
+                        toast(problem ?: s(org.fossify.commons.R.string.plenty_connect_sync_done))
+                        if (!isDestroyed) screen.draw()
+                    }
+                }
+            },
+            redraw = { screen.draw() },
+        )
         else -> SharedPages.shared(this, id) { screen.draw() }
     }
 
@@ -132,8 +147,6 @@ class BudgetSettingsActivity : BudgetBaseActivity() {
                 ),
             ),
             notifications = false,
-            // Plenty Connect arrives with sync: no row until it works
-            connect = false,
             helpUrl = "$REPO#help",
             about = SharedPages.AboutInfo(sourceUrl = REPO),
         )

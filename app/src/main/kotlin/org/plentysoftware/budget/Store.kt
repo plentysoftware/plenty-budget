@@ -56,7 +56,17 @@ class Table<T : Rec>(
         save(list)
     }
 
+    /** Told when a record is deleted here, so the deletion can go to Plenty Connect (see BudgetSync). */
+    var onRemove: ((T) -> Unit)? = null
+
     @Synchronized fun remove(id: String): T? {
+        val gone = removeQuiet(id) ?: return null
+        onRemove?.invoke(gone)
+        return gone
+    }
+
+    /** Deletes without telling anyone: for a deletion that came from the server. */
+    @Synchronized fun removeQuiet(id: String): T? {
         val list = load()
         val i = list.indexOfFirst { it.id == id }
         if (i < 0) return null
@@ -64,6 +74,9 @@ class Table<T : Rec>(
         save(list)
         return gone
     }
+
+    /** The record with other sync details. */
+    fun withMeta(item: T, meta: Meta): T = copy(item, meta)
 
     @Synchronized fun replaceAll(batch: List<T>) {
         val list = load()
