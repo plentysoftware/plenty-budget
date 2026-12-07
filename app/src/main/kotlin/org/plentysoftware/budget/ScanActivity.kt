@@ -254,7 +254,7 @@ class ScanActivity : BudgetBaseActivity() {
             val b = PlentyTheme.buttonColor(this)
             accounts.forEach { a ->
                 val on = a.id == account
-                row.addView(label(a.name, 0.95f, true, if (on) PlentyTheme.onColor(b) else getProperTextColor()).apply {
+                row.addView(label((if (on) "✓ " else "") + a.name, 0.95f, true, if (on) PlentyTheme.onColor(b) else getProperTextColor()).apply {
                     background = PlentyUi.rounded(this@ScanActivity, if (on) b else PlentyUi.cardColor(this@ScanActivity), 20)
                     setPadding(dp(16), dp(8), dp(16), dp(8)); minHeight = dp(44); gravity = Gravity.CENTER; isClickable = true
                     setOnClickListener { collect(); account = a.id; draw() }

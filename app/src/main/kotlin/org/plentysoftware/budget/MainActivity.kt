@@ -375,7 +375,7 @@ class MainActivity : BudgetBaseActivity() {
         val accounts = data.activeAccounts()
         if (accounts.isNotEmpty()) {
             val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            fun chip(text: String, on: Boolean, pick: () -> Unit) = label(text, 0.9f, true, if (on) PlentyTheme.onColor(PlentyTheme.buttonColor(this)) else getProperTextColor()).apply {
+            fun chip(text: String, on: Boolean, pick: () -> Unit) = label((if (on) "✓ " else "") + text, 0.9f, true, if (on) PlentyTheme.onColor(PlentyTheme.buttonColor(this)) else getProperTextColor()).apply {
                 background = PlentyUi.rounded(this@MainActivity, if (on) PlentyTheme.buttonColor(this@MainActivity) else PlentyUi.cardColor(this@MainActivity), 20)
                 setPadding(dp(14), dp(8), dp(14), dp(8))
                 minHeight = dp(40)
@@ -629,7 +629,7 @@ class MainActivity : BudgetBaseActivity() {
         val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
         listOf(Ranges.WEEK to R.string.bd_week, Ranges.MONTH to R.string.bd_month, Ranges.YEAR to R.string.bd_year).forEach { (id, name) ->
             val on = range == id
-            chips.addView(label(getString(name), 0.95f, true, if (on) PlentyTheme.onColor(PlentyTheme.buttonColor(this)) else getProperTextColor()).apply {
+            chips.addView(label((if (on) "✓ " else "") + getString(name), 0.95f, true, if (on) PlentyTheme.onColor(PlentyTheme.buttonColor(this)) else getProperTextColor()).apply {
                 background = PlentyUi.rounded(this@MainActivity, if (on) PlentyTheme.buttonColor(this@MainActivity) else PlentyUi.cardColor(this@MainActivity), 20)
                 setPadding(dp(18), dp(8), dp(18), dp(8)); minHeight = dp(44); gravity = Gravity.CENTER; isClickable = true
                 setOnClickListener { range = id; rangeShift = 0; draw() }

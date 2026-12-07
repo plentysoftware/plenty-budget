@@ -263,6 +263,15 @@ class ManageActivity : BudgetBaseActivity() {
         draw()
     }
 
+    private var error = ""
+
+    /** A problem with the form, shown at its top where it can't be missed (and read out). */
+    private fun fail(id: Int) {
+        readBoxes()
+        error = getString(id)
+        draw()
+    }
+
     private fun closeForm() {
         readBoxes()
         editId = null
@@ -294,7 +303,8 @@ class ManageActivity : BudgetBaseActivity() {
         val button = PlentyTheme.buttonColor(this)
         items.forEach { (id, name) ->
             val on = form[key] == id
-            row.addView(label(name, 0.95f, true, if (on) PlentyTheme.onColor(button) else getProperTextColor()).apply {
+            row.addView(label((if (on) "✓ " else "") + name, 0.95f, true, if (on) PlentyTheme.onColor(button) else getProperTextColor()).apply {
+                contentDescription = if (on) name + ", " + getString(R.string.bd_selected) else name
                 background = PlentyUi.rounded(this@ManageActivity, if (on) button else PlentyUi.cardColor(this@ManageActivity), 20)
                 setPadding(dp(16), dp(8), dp(16), dp(8)); minHeight = dp(44); gravity = Gravity.CENTER; isClickable = true
                 setOnClickListener { readBoxes(); form[key] = id; draw() }
@@ -351,6 +361,10 @@ class ManageActivity : BudgetBaseActivity() {
         fab.visibility = View.GONE
         val existing = id.isNotEmpty()
         top.setTitle(if (existing) getString(R.string.bd_edit) else getString(R.string.bd_add))
+        if (error.isNotEmpty()) {
+            body.addView(label(error, 1f, true, red()).apply { setPadding(dp(2), dp(8), 0, dp(4)); accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE })
+            error = ""
+        }
         when (kind) {
             ACCOUNTS -> {
                 field("name", R.string.bm_name)
@@ -417,8 +431,8 @@ class ManageActivity : BudgetBaseActivity() {
         when (kind) {
             ACCOUNTS -> {
                 val name = form["name"]!!.trim()
-                if (name.isEmpty()) return toast(R.string.bm_need_name)
-                val start = money("start") ?: return toast(R.string.bd_need_amount)
+                if (name.isEmpty()) return fail(R.string.bm_need_name)
+                val start = money("start") ?: return fail(R.string.bd_need_amount)
                 val old = data.accounts.get(id)
                 data.accounts.put((old ?: Account(name = name, colour = 0, order = data.accounts.all().size)).copy(
                     name = name, colour = form["colour"]!!.toInt(), startCents = start, purpose = form["purpose"]!!.trim(),
@@ -426,22 +440,22 @@ class ManageActivity : BudgetBaseActivity() {
             }
             CATEGORIES -> {
                 val name = form["name"]!!.trim()
-                if (name.isEmpty()) return toast(R.string.bm_need_name)
+                if (name.isEmpty()) return fail(R.string.bm_need_name)
                 val old = data.categories.get(id)
                 data.categories.put((old ?: Category(name = name, order = data.categories.all().size)).copy(
                     name = name, kind = form["kind"]!!, account = if (form["kind"] == Category.INCOME) "" else form["account"]!!, archived = false, updated = now))
             }
             BILLS -> {
                 val title = form["title"]!!.trim()
-                if (title.isEmpty()) return toast(R.string.bm_need_name)
+                if (title.isEmpty()) return fail(R.string.bm_need_name)
                 val cents = money("cents", required = true)
-                if (cents == null || cents <= 0) return toast(R.string.bd_need_amount)
+                if (cents == null || cents <= 0) return fail(R.string.bd_need_amount)
                 val account = form["account"]!!
-                if (data.accounts.get(account) == null) return toast(R.string.bd_need_account)
+                if (data.accounts.get(account) == null) return fail(R.string.bd_need_account)
                 val type = form["type"]!!
                 val to = if (type == Txn.TRANSFER) form["to"]!! else ""
-                if (type == Txn.TRANSFER && (data.accounts.get(to) == null || to == account)) return toast(R.string.bd_need_two_accounts)
-                val next = try { LocalDate.parse(form["next"]) } catch (_: Exception) { return toast(R.string.bm_need_date) }
+                if (type == Txn.TRANSFER && (data.accounts.get(to) == null || to == account)) return fail(R.string.bd_need_two_accounts)
+                val next = try { LocalDate.parse(form["next"]) } catch (_: Exception) { return fail(R.string.bm_need_date) }
                 val old = data.recurring.get(id)
                 data.recurring.put((old ?: Recurring(title = title, cents = cents, account = account, next = next.toString())).copy(
                     title = title, type = type, cents = cents, account = account, toAccount = to,
@@ -452,10 +466,10 @@ class ManageActivity : BudgetBaseActivity() {
             }
             else -> {
                 val name = form["name"]!!.trim()
-                if (name.isEmpty()) return toast(R.string.bm_need_name)
+                if (name.isEmpty()) return fail(R.string.bm_need_name)
                 val target = money("target", required = true)
-                if (target == null || target <= 0) return toast(R.string.bd_need_amount)
-                val saved = money("saved") ?: return toast(R.string.bd_need_amount)
+                if (target == null || target <= 0) return fail(R.string.bd_need_amount)
+                val saved = money("saved") ?: return fail(R.string.bd_need_amount)
                 val old = data.goals.get(id)
                 data.goals.put((old ?: Goal(name = name, targetCents = target)).copy(
                     name = name, targetCents = target, account = form["account"]!!, by = form["by"]!!, savedCents = saved, updated = now))
