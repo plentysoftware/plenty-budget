@@ -1,15 +1,15 @@
 # build-p2-screens: failure
 
-- commit: eab762928e26cbc47bd746904cfe172d22ed5f44
+- commit: 4bbea6d400e3d6f30ca0570635041c001beaf97a
 - ref: p2-screens
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47804138997
-- time: 2026-12-07T10:52:35Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47804312692
+- time: 2026-12-07T10:54:43Z
 
 ## Errors
 ```
 e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ManageActivity.kt:63:41 Unresolved reference 'ic_plus_vector'.
 e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ReceiptReader.kt:84:17 Unresolved reference 'utf8Text' on receiver of type 'TessBaseAPI'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796640657953.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796640727802.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/build/reports/problems/problems-report.html
 
@@ -120,7 +120,7 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/
 > Task :app:compileFossDebugKotlin FAILED
 e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ManageActivity.kt:63:41 Unresolved reference 'ic_plus_vector'.
 e: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/ReceiptReader.kt:84:17 Unresolved reference 'utf8Text' on receiver of type 'TessBaseAPI'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796640657953.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796640727802.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/build/reports/problems/problems-report.html
 
@@ -146,6 +146,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 39s
+BUILD FAILED in 2m 36s
 57 actionable tasks: 57 executed
 ```
