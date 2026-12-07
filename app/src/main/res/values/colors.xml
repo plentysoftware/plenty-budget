@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="budget_icon_background">#FF6E1F33</color>
+    <color name="plenty_default_bar">#FF6E1F33</color>
+    <color name="plenty_default_accent">#FFF2B33D</color>
+</resources>
