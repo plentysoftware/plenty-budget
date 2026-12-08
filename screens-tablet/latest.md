@@ -1,17 +1,15 @@
 # screens-tablet: success
 
-- commit: 5de5122b15ee8922871351e6c83fdca93529b87d
+- commit: 28639e279a1686092db353cfa622d96f339dc851
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47937216164
-- time: 2026-12-07T23:24:59Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47988122991
+- time: 2026-12-08T05:12:50Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: tablet, 1600x2560, text 1x
 
 ## light
@@ -48,6 +46,8 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Budget > About Month starts on day: opened a dialog
 - Settings > Budget > Roll over what is left: changed something on the page
 - Settings > Budget > About Roll over what is left: opened a dialog
+- Settings > Budget > Keep receipt photos: changed something on the page
+- Settings > Budget > About Keep receipt photos: opened a dialog
 - Settings > Permissions: opened a new screen
 - Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
 - Settings > Permissions > About Camera: opened a dialog
@@ -99,7 +99,7 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.1.0 (1): changed something on the page
+- Settings > About > Version, 0.2.0 (2): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
