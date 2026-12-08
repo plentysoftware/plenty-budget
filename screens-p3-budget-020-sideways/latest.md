@@ -1,9 +1,9 @@
 # screens-p3-budget-020-sideways: success
 
-- commit: fb1cf1d8441d59afb1dc4d63a49befed755c0496
+- commit: 28639e279a1686092db353cfa622d96f339dc851
 - ref: p3-budget-020
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47970636810
-- time: 2026-12-08T03:09:12Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47982219895
+- time: 2026-12-08T04:38:11Z
 
 ## Errors
 ```
@@ -124,7 +124,7 @@
 - Settings > Language and region: opened a new screen
 - Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
-- Settings > Help: opened a web page in the browser
+- Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
 
 ## The icon on the home screen

@@ -62,7 +62,7 @@ Settings > Your data > About Choose what to export
 
 - Settings > Your data > About Choose what to export: opened a dialog
 
-- Settings > Your data > Choose what to import: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
 
 ![Settings > Your data > About Choose what to import](shots/014-settings-your-data-about-choose-what-to-import.png)  
 Settings > Your data > About Choose what to import
@@ -633,7 +633,7 @@ Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-- Settings > Help: opened a web page in the browser
+- Settings > Help: opened another app (com.android.chrome)
 
 ![Settings > About](shots/125-settings-about.png)  
 Settings > About
