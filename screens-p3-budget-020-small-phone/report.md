@@ -546,7 +546,7 @@ Settings > About > About Version
 
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 
-- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > What's new: opened a web page in the browser
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 

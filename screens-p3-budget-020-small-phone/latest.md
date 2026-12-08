@@ -1,9 +1,9 @@
 # screens-p3-budget-020-small-phone: success
 
-- commit: fb1cf1d8441d59afb1dc4d63a49befed755c0496
+- commit: 28639e279a1686092db353cfa622d96f339dc851
 - ref: p3-budget-020
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47970636810
-- time: 2026-12-08T03:08:39Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47982219895
+- time: 2026-12-08T04:34:26Z
 
 ## Errors
 ```
@@ -102,7 +102,7 @@
 - Settings > About > Version, 0.2.0 (2): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > What's new: opened a web page in the browser
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 
