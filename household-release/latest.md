@@ -1,16 +1,15 @@
 # household-release: success
 
-- commit: 5de5122b15ee8922871351e6c83fdca93529b87d
+- commit: 28639e279a1686092db353cfa622d96f339dc851
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47937216323
-- time: 2026-12-07T23:14:07Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47988122996
+- time: 2026-12-08T05:08:25Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
@@ -32,8 +31,8 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connec
 > Task :plenty-apps:commons:compileReleaseJavaWithJavac
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:compressReleaseJavaRes
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
@@ -52,7 +51,7 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connec
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796683770190.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796705003131.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -62,7 +61,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 7s
+BUILD SUCCESSFUL in 4m 16s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -78,7 +77,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
 - Settings > Plenty Connect > About Sync in the background: opened a dialog
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
-- Settings > Plenty Connect > Sync now, Problem: changed something on the page
+- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 - Settings > Plenty Connect > Accounts, entries, bills, goals and plans: changed something on the page
 - Settings > Your data: opened a new screen
 - Settings > Your data > Choose what to export: opened a dialog
@@ -109,6 +108,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Categories > Add a category: opened a new screen
 - Settings > Categories > Add a category > ✓ Spending: **nothing happened**
 - Settings > Categories > Add a category > Money in: opened a new screen
+- Settings > Categories > Add a category > Accounts: opened a new screen
 - Settings > Categories > Add a category > Categories: opened a new screen
 - Settings > Categories > Add a category > Bills and pay: opened a new screen
 - Settings > Categories > Add a category > Savings goals: opened a new screen
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:zxiBZo9PHWzntpqpNb_YrIFXF8hD-8WVPtoQRHiP2Ge11HKG604WfMBofweH7fxoYJ_lsHgT", "dev_ntzxmSL1.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:zxiBZo9PHWzntpqpNb_YrIFXF8hD-8WVPtoQRHiP2Ge11HKG604WfMBofweH7fxoYJ_lsHgT", "dev_ntzxmSL1.", "removed", "dev_l9-QXzLmAYA2"], ["s1:zxiBZo9PHWzntpqpNb_YrIFXF8hD-8WVPtoQRHiP2Ge11HKG604WfMBofweH7fxoYJ_lsHgT", "dev_l9-QXzLm.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:zxiBZo9PHWzntpqpNb_YrIFXF8hD-8WVPtoQRHiP2Ge11HKG604WfMBofweH7fxoYJ_lsHgT", "dev_ntzxmSL1.", "removed", "dev_l9-QXzLmAYA2"], ["s1:zxiBZo9PHWzntpqpNb_YrIFXF8hD-8WVPtoQRHiP2Ge11HKG604WfMBofweH7fxoYJ_lsHgT", "dev_l9-QXzLm.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_rsJugg7e.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_rsJugg7e.", "removed", "dev_PVSC3lGw46dT"], ["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_PVSC3lGw.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_rsJugg7e.", "removed", "dev_PVSC3lGw46dT"], ["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_PVSC3lGw.", "on", null]], "records": {}}
 2 problems
 ```

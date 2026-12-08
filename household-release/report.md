@@ -28,168 +28,162 @@ light: first open 2
 ![light: first open 3](shots/004-light-first-open-3.png)  
 light: first open 3
 
-![light: after Use Plenty Connect](shots/005-light-after-use-plenty-connect.png)  
-light: after Use Plenty Connect
-
-![light: main screen](shots/006-light-main-screen.png)  
+![light: main screen](shots/005-light-main-screen.png)  
 light: main screen
 
-![light: tab Home, tab 1 of 5](shots/007-light-tab-home-tab-1-of-5.png)  
+![light: tab Home, tab 1 of 5](shots/006-light-tab-home-tab-1-of-5.png)  
 light: tab Home, tab 1 of 5
 
-![light: tab Activity, tab 2 of 5](shots/008-light-tab-activity-tab-2-of-5.png)  
+![light: tab Activity, tab 2 of 5](shots/007-light-tab-activity-tab-2-of-5.png)  
 light: tab Activity, tab 2 of 5
 
-![light: tab Scan, tab 3 of 5](shots/009-light-tab-scan-tab-3-of-5.png)  
+![light: tab Scan, tab 3 of 5](shots/008-light-tab-scan-tab-3-of-5.png)  
 light: tab Scan, tab 3 of 5
 
-![light: tab Budget, tab 4 of 5](shots/010-light-tab-budget-tab-4-of-5.png)  
+![light: tab Budget, tab 4 of 5](shots/009-light-tab-budget-tab-4-of-5.png)  
 light: tab Budget, tab 4 of 5
 
-![light: tab Insights, tab 5 of 5](shots/011-light-tab-insights-tab-5-of-5.png)  
+![light: tab Insights, tab 5 of 5](shots/010-light-tab-insights-tab-5-of-5.png)  
 light: tab Insights, tab 5 of 5
 
-![light: top bar Week](shots/012-light-top-bar-week.png)  
+![light: top bar Week](shots/011-light-top-bar-week.png)  
 light: top bar Week
 
-![light: settings](shots/013-light-settings.png)  
+![light: settings](shots/012-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/014-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/013-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
 - Settings > Plenty Connect > Sync now: changed something on the page
 
-![Settings > Plenty Connect > Sync now (changed)](shots/015-settings-plenty-connect-sync-now-changed.png)  
+![Settings > Plenty Connect > Sync now (changed)](shots/014-settings-plenty-connect-sync-now-changed.png)  
 Settings > Plenty Connect > Sync now (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/016-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/015-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
 
-![Settings > Plenty Connect > About Sync in the background](shots/017-settings-plenty-connect-about-sync-in-the-background.png)  
+![Settings > Plenty Connect > About Sync in the background](shots/016-settings-plenty-connect-about-sync-in-the-background.png)  
 Settings > Plenty Connect > About Sync in the background
 
 - Settings > Plenty Connect > About Sync in the background: opened a dialog
 
-![Settings > Plenty Connect > About Encrypted link](shots/018-settings-plenty-connect-about-encrypted-link.png)  
+![Settings > Plenty Connect > About Encrypted link](shots/017-settings-plenty-connect-about-encrypted-link.png)  
 Settings > Plenty Connect > About Encrypted link
 
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
 
-- Settings > Plenty Connect > Sync now, Problem: changed something on the page
-
-![Settings > Plenty Connect > Sync now, Problem (changed)](shots/019-settings-plenty-connect-sync-now-problem-changed.png)  
-Settings > Plenty Connect > Sync now, Problem (changed)
+- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 
 - Settings > Plenty Connect > Accounts, entries, bills, goals and plans: changed something on the page
 
-![Settings > Plenty Connect > Accounts, entries, bills, goals and plans (changed)](shots/020-settings-plenty-connect-accounts-entries-bills-goals-and-pla.png)  
+![Settings > Plenty Connect > Accounts, entries, bills, goals and plans (changed)](shots/018-settings-plenty-connect-accounts-entries-bills-goals-and-pla.png)  
 Settings > Plenty Connect > Accounts, entries, bills, goals and plans (changed)
 
-![Settings > Your data](shots/021-settings-your-data.png)  
+![Settings > Your data](shots/019-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Your data > Choose what to export](shots/022-settings-your-data-choose-what-to-export.png)  
+![Settings > Your data > Choose what to export](shots/020-settings-your-data-choose-what-to-export.png)  
 Settings > Your data > Choose what to export
 
 - Settings > Your data > Choose what to export: opened a dialog
 
-![Settings > Your data > About Choose what to export](shots/023-settings-your-data-about-choose-what-to-export.png)  
+![Settings > Your data > About Choose what to export](shots/021-settings-your-data-about-choose-what-to-export.png)  
 Settings > Your data > About Choose what to export
 
 - Settings > Your data > About Choose what to export: opened a dialog
 
 - Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
 
-![Settings > Your data > About Choose what to import](shots/024-settings-your-data-about-choose-what-to-import.png)  
+![Settings > Your data > About Choose what to import](shots/022-settings-your-data-about-choose-what-to-import.png)  
 Settings > Your data > About Choose what to import
 
 - Settings > Your data > About Choose what to import: opened a dialog
 
-![Settings > Your data > Move to a new phone](shots/025-settings-your-data-move-to-a-new-phone.png)  
+![Settings > Your data > Move to a new phone](shots/023-settings-your-data-move-to-a-new-phone.png)  
 Settings > Your data > Move to a new phone
 
 - Settings > Your data > Move to a new phone: opened a new screen
 
-![Settings > Your data > Move to a new phone > Save to a folder](shots/026-settings-your-data-move-to-a-new-phone-save-to-a-folder.png)  
+![Settings > Your data > Move to a new phone > Save to a folder](shots/024-settings-your-data-move-to-a-new-phone-save-to-a-folder.png)  
 Settings > Your data > Move to a new phone > Save to a folder
 
 - Settings > Your data > Move to a new phone > Save to a folder: opened a dialog
 
-![Settings > Your data > Move to a new phone > About Save to a folder](shots/027-settings-your-data-move-to-a-new-phone-about-save-to-a-folde.png)  
+![Settings > Your data > Move to a new phone > About Save to a folder](shots/025-settings-your-data-move-to-a-new-phone-about-save-to-a-folde.png)  
 Settings > Your data > Move to a new phone > About Save to a folder
 
 - Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
 
-![Settings > Your data > Move to a new phone > Share](shots/028-settings-your-data-move-to-a-new-phone-share.png)  
+![Settings > Your data > Move to a new phone > Share](shots/026-settings-your-data-move-to-a-new-phone-share.png)  
 Settings > Your data > Move to a new phone > Share
 
 - Settings > Your data > Move to a new phone > Share: opened a dialog
 
-![Settings > Your data > Move to a new phone > About Share](shots/029-settings-your-data-move-to-a-new-phone-about-share.png)  
+![Settings > Your data > Move to a new phone > About Share](shots/027-settings-your-data-move-to-a-new-phone-about-share.png)  
 Settings > Your data > Move to a new phone > About Share
 
 - Settings > Your data > Move to a new phone > About Share: opened a dialog
 
-![Settings > Your data > Move to a new phone > Send to a phone nearby](shots/030-settings-your-data-move-to-a-new-phone-send-to-a-phone-nearb.png)  
+![Settings > Your data > Move to a new phone > Send to a phone nearby](shots/028-settings-your-data-move-to-a-new-phone-send-to-a-phone-nearb.png)  
 Settings > Your data > Move to a new phone > Send to a phone nearby
 
 - Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
 
-![Settings > Your data > Move to a new phone > About Send to a phone nearby](shots/031-settings-your-data-move-to-a-new-phone-about-send-to-a-phone.png)  
+![Settings > Your data > Move to a new phone > About Send to a phone nearby](shots/029-settings-your-data-move-to-a-new-phone-about-send-to-a-phone.png)  
 Settings > Your data > Move to a new phone > About Send to a phone nearby
 
 - Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
 
 - Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
 
-![Settings > Your data > Move to a new phone > About From a file](shots/032-settings-your-data-move-to-a-new-phone-about-from-a-file.png)  
+![Settings > Your data > Move to a new phone > About From a file](shots/030-settings-your-data-move-to-a-new-phone-about-from-a-file.png)  
 Settings > Your data > Move to a new phone > About From a file
 
 - Settings > Your data > Move to a new phone > About From a file: opened a dialog
 
-![Settings > Your data > Move to a new phone > Scan another phone's code](shots/033-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
+![Settings > Your data > Move to a new phone > Scan another phone's code](shots/031-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
 Settings > Your data > Move to a new phone > Scan another phone's code
 
 - Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
 
-![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/034-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
+![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/032-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
 Settings > Your data > Move to a new phone > About Scan another phone's code
 
 - Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
 
-![Settings > Your data > About Move to a new phone](shots/035-settings-your-data-about-move-to-a-new-phone.png)  
+![Settings > Your data > About Move to a new phone](shots/033-settings-your-data-about-move-to-a-new-phone.png)  
 Settings > Your data > About Move to a new phone
 
 - Settings > Your data > About Move to a new phone: opened a dialog
 
-![Settings > Your data > What's stored](shots/036-settings-your-data-what-s-stored.png)  
+![Settings > Your data > What's stored](shots/034-settings-your-data-what-s-stored.png)  
 Settings > Your data > What's stored
 
 - Settings > Your data > What's stored: opened a dialog
 
-![Settings > Your data > About What's stored](shots/037-settings-your-data-about-what-s-stored.png)  
+![Settings > Your data > About What's stored](shots/035-settings-your-data-about-what-s-stored.png)  
 Settings > Your data > About What's stored
 
 - Settings > Your data > About What's stored: opened a dialog
 
-![Settings > Recycle bin](shots/038-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/036-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Accounts](shots/039-settings-accounts.png)  
+![Settings > Accounts](shots/037-settings-accounts.png)  
 Settings > Accounts
 
 - Settings > Accounts: opened a new screen
 
-![Settings > Accounts > Add an account](shots/040-settings-accounts-add-an-account.png)  
+![Settings > Accounts > Add an account](shots/038-settings-accounts-add-an-account.png)  
 Settings > Accounts > Add an account
 
 - Settings > Accounts > Add an account: opened a new screen
@@ -198,42 +192,47 @@ Settings > Accounts > Add an account
 
 - Settings > Accounts > Add an account > Yes: changed something on the page
 
-![Settings > Accounts > Add an account > Yes (changed)](shots/041-settings-accounts-add-an-account-yes-changed.png)  
+![Settings > Accounts > Add an account > Yes (changed)](shots/039-settings-accounts-add-an-account-yes-changed.png)  
 Settings > Accounts > Add an account > Yes (changed)
 
 - Settings > Accounts > Add an account > Save: changed something on the page
 
-![Settings > Accounts > Add an account > Save (changed)](shots/042-settings-accounts-add-an-account-save-changed.png)  
+![Settings > Accounts > Add an account > Save (changed)](shots/040-settings-accounts-add-an-account-save-changed.png)  
 Settings > Accounts > Add an account > Save (changed)
 
-![Settings > Categories](shots/043-settings-categories.png)  
+![Settings > Categories](shots/041-settings-categories.png)  
 Settings > Categories
 
 - Settings > Categories: opened a new screen
 
-![Settings > Categories > Add a category](shots/044-settings-categories-add-a-category.png)  
+![Settings > Categories > Add a category](shots/042-settings-categories-add-a-category.png)  
 Settings > Categories > Add a category
 
 - Settings > Categories > Add a category: opened a new screen
 
 - Settings > Categories > Add a category > ✓ Spending: **nothing happened**
 
-![Settings > Categories > Add a category > Money in](shots/045-settings-categories-add-a-category-money-in.png)  
+![Settings > Categories > Add a category > Money in](shots/043-settings-categories-add-a-category-money-in.png)  
 Settings > Categories > Add a category > Money in
 
 - Settings > Categories > Add a category > Money in: opened a new screen
 
-![Settings > Categories > Add a category > Categories](shots/046-settings-categories-add-a-category-categories.png)  
+![Settings > Categories > Add a category > Accounts](shots/044-settings-categories-add-a-category-accounts.png)  
+Settings > Categories > Add a category > Accounts
+
+- Settings > Categories > Add a category > Accounts: opened a new screen
+
+![Settings > Categories > Add a category > Categories](shots/045-settings-categories-add-a-category-categories.png)  
 Settings > Categories > Add a category > Categories
 
 - Settings > Categories > Add a category > Categories: opened a new screen
 
-![Settings > Categories > Add a category > Bills and pay](shots/047-settings-categories-add-a-category-bills-and-pay.png)  
+![Settings > Categories > Add a category > Bills and pay](shots/046-settings-categories-add-a-category-bills-and-pay.png)  
 Settings > Categories > Add a category > Bills and pay
 
 - Settings > Categories > Add a category > Bills and pay: opened a new screen
 
-![Settings > Categories > Add a category > Savings goals](shots/048-settings-categories-add-a-category-savings-goals.png)  
+![Settings > Categories > Add a category > Savings goals](shots/047-settings-categories-add-a-category-savings-goals.png)  
 Settings > Categories > Add a category > Savings goals
 
 - Settings > Categories > Add a category > Savings goals: opened a new screen
@@ -242,44 +241,44 @@ Settings > Categories > Add a category > Savings goals
 
 - Settings > Categories > Add a category > Export activity as CSV: opened another app (com.google.android.documentsui)
 
-![Settings > Categories > Add a category > Budget](shots/049-settings-categories-add-a-category-budget.png)  
+![Settings > Categories > Add a category > Budget](shots/048-settings-categories-add-a-category-budget.png)  
 Settings > Categories > Add a category > Budget
 
 - Settings > Categories > Add a category > Budget: opened a new screen
 
-![Settings > Categories > Add a category > Permissions](shots/050-settings-categories-add-a-category-permissions.png)  
+![Settings > Categories > Add a category > Permissions](shots/049-settings-categories-add-a-category-permissions.png)  
 Settings > Categories > Add a category > Permissions
 
 - Settings > Categories > Add a category > Permissions: opened a new screen
 
-![Settings > Categories > Add a category > Make it yours](shots/051-settings-categories-add-a-category-make-it-yours.png)  
+![Settings > Categories > Add a category > Make it yours](shots/050-settings-categories-add-a-category-make-it-yours.png)  
 Settings > Categories > Add a category > Make it yours
 
 - Settings > Categories > Add a category > Make it yours: opened a new screen
 
-![Settings > Categories > Add a category > Accessibility](shots/052-settings-categories-add-a-category-accessibility.png)  
+![Settings > Categories > Add a category > Accessibility](shots/051-settings-categories-add-a-category-accessibility.png)  
 Settings > Categories > Add a category > Accessibility
 
 - Settings > Categories > Add a category > Accessibility: opened a new screen
 
-![Settings > Categories > Add a category > Language and region](shots/053-settings-categories-add-a-category-language-and-region.png)  
+![Settings > Categories > Add a category > Language and region](shots/052-settings-categories-add-a-category-language-and-region.png)  
 Settings > Categories > Add a category > Language and region
 
 - Settings > Categories > Add a category > Language and region: opened a new screen
 
-![Settings > Categories > Add a category > Format](shots/054-settings-categories-add-a-category-format.png)  
+![Settings > Categories > Add a category > Format](shots/053-settings-categories-add-a-category-format.png)  
 Settings > Categories > Add a category > Format
 
 - Settings > Categories > Add a category > Format: opened a new screen
 
-![Settings > Categories > Add a category > Privacy and security](shots/055-settings-categories-add-a-category-privacy-and-security.png)  
+![Settings > Categories > Add a category > Privacy and security](shots/054-settings-categories-add-a-category-privacy-and-security.png)  
 Settings > Categories > Add a category > Privacy and security
 
 - Settings > Categories > Add a category > Privacy and security: opened a new screen
 
 - Settings > Categories > Add a category > Help: opened another app (com.android.chrome)
 
-![Settings > Categories > Add a category > About](shots/056-settings-categories-add-a-category-about.png)  
+![Settings > Categories > Add a category > About](shots/055-settings-categories-add-a-category-about.png)  
 Settings > Categories > Add a category > About
 
 - Settings > Categories > Add a category > About: opened a new screen
@@ -288,35 +287,35 @@ Settings > Categories > Add a category > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:zxiBZo9PHWzntpqpNb_YrIFXF8hD-8WVPtoQRHiP2Ge11HKG604WfMBofweH7fxoYJ_lsHgT", "dev_ntzxmSL1.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_rsJugg7e.", "on", null]], "records": {}}
 
-![reinstalled: first open 1](shots/057-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/056-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/058-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/057-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/059-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/058-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/060-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/059-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:zxiBZo9PHWzntpqpNb_YrIFXF8hD-8WVPtoQRHiP2Ge11HKG604WfMBofweH7fxoYJ_lsHgT", "dev_ntzxmSL1.", "removed", "dev_l9-QXzLmAYA2"], ["s1:zxiBZo9PHWzntpqpNb_YrIFXF8hD-8WVPtoQRHiP2Ge11HKG604WfMBofweH7fxoYJ_lsHgT", "dev_l9-QXzLm.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_rsJugg7e.", "removed", "dev_PVSC3lGw46dT"], ["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_PVSC3lGw.", "on", null]], "records": {}}
 
-![reinstalled: main screen](shots/061-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/060-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/062-plenty-connect-page.png)  
+![Plenty Connect page](shots/061-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/063-left-plenty-connect.png)  
+![left Plenty Connect](shots/062-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/064-join-screen.png)  
+![join screen](shots/063-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:zxiBZo9PHWzntpqpNb_YrIFXF8hD-8WVPtoQRHiP2Ge11HKG604WfMBofweH7fxoYJ_lsHgT", "dev_ntzxmSL1.", "removed", "dev_l9-QXzLmAYA2"], ["s1:zxiBZo9PHWzntpqpNb_YrIFXF8hD-8WVPtoQRHiP2Ge11HKG604WfMBofweH7fxoYJ_lsHgT", "dev_l9-QXzLm.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_rsJugg7e.", "removed", "dev_PVSC3lGw46dT"], ["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_PVSC3lGw.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -334,5 +333,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.2 on port 8787, data in /tmp/household-j4z6Oo
+Plenty Connect 0.20.3 on port 8787, data in /tmp/household-c5n2ld
 ```
