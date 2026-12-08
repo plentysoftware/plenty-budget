@@ -1,19 +1,20 @@
 # household: success
 
-- commit: 5de5122b15ee8922871351e6c83fdca93529b87d
+- commit: 28639e279a1686092db353cfa622d96f339dc851
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47937216323
-- time: 2026-12-07T23:11:08Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47988122996
+- time: 2026-12-08T05:01:57Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
@@ -51,7 +52,7 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connec
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796683644394.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796704848256.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -61,7 +62,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 19s
+BUILD SUCCESSFUL in 1m 26s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -77,7 +78,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
 - Settings > Plenty Connect > About Sync in the background: opened a dialog
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
-- Settings > Plenty Connect > Sync now, Problem: changed something on the page
+- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 - Settings > Plenty Connect > Accounts, entries, bills, goals and plans: changed something on the page
 - Settings > Your data: opened a new screen
 - Settings > Your data > Choose what to export: opened a dialog
@@ -93,7 +94,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
 - Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
 - Settings > Your data > Move to a new phone > About From a file: opened a dialog
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
 - Settings > Your data > About Move to a new phone: opened a dialog
 - Settings > Your data > What's stored: opened a dialog
@@ -108,7 +109,6 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Categories > Add a category: opened a new screen
 - Settings > Categories > Add a category > ✓ Spending: **nothing happened**
 - Settings > Categories > Add a category > Money in: opened a new screen
-- Settings > Categories > Add a category > Accounts: opened a new screen
 - Settings > Categories > Add a category > Categories: opened a new screen
 - Settings > Categories > Add a category > Bills and pay: opened a new screen
 - Settings > Categories > Add a category > Savings goals: opened a new screen
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:5TdwU0iQKq_BTixw-eqT4o1ECfDbsjKux7NIdczTTKETsO7ieottFh9L1PUD5bmJ8Iy6SH9C", "dev_NeMydSje.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:5TdwU0iQKq_BTixw-eqT4o1ECfDbsjKux7NIdczTTKETsO7ieottFh9L1PUD5bmJ8Iy6SH9C", "dev_NeMydSje.", "removed", "dev_GGz_4xAuQuce"], ["s1:5TdwU0iQKq_BTixw-eqT4o1ECfDbsjKux7NIdczTTKETsO7ieottFh9L1PUD5bmJ8Iy6SH9C", "dev_GGz_4xAu.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:5TdwU0iQKq_BTixw-eqT4o1ECfDbsjKux7NIdczTTKETsO7ieottFh9L1PUD5bmJ8Iy6SH9C", "dev_NeMydSje.", "removed", "dev_GGz_4xAuQuce"], ["s1:5TdwU0iQKq_BTixw-eqT4o1ECfDbsjKux7NIdczTTKETsO7ieottFh9L1PUD5bmJ8Iy6SH9C", "dev_GGz_4xAu.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:fFvxPg_Sj13AuFCn33_UZMAJKkpNI9DpxwHqZLeC3psHHEUb7shKnEwrKoSsXeHqg3xeB0rn", "dev_Ac_ie2yi.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:fFvxPg_Sj13AuFCn33_UZMAJKkpNI9DpxwHqZLeC3psHHEUb7shKnEwrKoSsXeHqg3xeB0rn", "dev_Ac_ie2yi.", "removed", "dev_uB5QkVDNSe87"], ["s1:fFvxPg_Sj13AuFCn33_UZMAJKkpNI9DpxwHqZLeC3psHHEUb7shKnEwrKoSsXeHqg3xeB0rn", "dev_uB5QkVDN.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:fFvxPg_Sj13AuFCn33_UZMAJKkpNI9DpxwHqZLeC3psHHEUb7shKnEwrKoSsXeHqg3xeB0rn", "dev_Ac_ie2yi.", "removed", "dev_uB5QkVDNSe87"], ["s1:fFvxPg_Sj13AuFCn33_UZMAJKkpNI9DpxwHqZLeC3psHHEUb7shKnEwrKoSsXeHqg3xeB0rn", "dev_uB5QkVDN.", "on", null]], "records": {}}
 2 problems
 ```
