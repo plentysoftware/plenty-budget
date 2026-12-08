@@ -1,17 +1,15 @@
 # screens-large-text: success
 
-- commit: 5de5122b15ee8922871351e6c83fdca93529b87d
+- commit: 28639e279a1686092db353cfa622d96f339dc851
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47937216164
-- time: 2026-12-07T23:25:00Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47988122991
+- time: 2026-12-08T05:21:14Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Your data > What's stored: opened a dialog
-- Settings > Your data > About What's stored: opened a dialog
 - Settings > Recycle bin: opened a new screen
 - Settings > Accounts: opened a new screen
 - Settings > Accounts > Add an account: opened a new screen
@@ -31,6 +29,8 @@
 - Settings > Budget > About Month starts on day: opened a dialog
 - Settings > Budget > Roll over what is left: changed something on the page
 - Settings > Budget > About Roll over what is left: opened a dialog
+- Settings > Budget > Keep receipt photos: changed something on the page
+- Settings > Budget > About Keep receipt photos: opened a dialog
 - Settings > Permissions: opened a new screen
 - Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
 - Settings > Permissions > About Camera: opened a dialog
@@ -86,7 +86,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -99,7 +99,7 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.1.0 (1): changed something on the page
+- Settings > About > Version, 0.2.0 (2): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
