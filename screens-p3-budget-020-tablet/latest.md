@@ -1,49 +1,32 @@
 # screens-p3-budget-020-tablet: success
 
-- commit: fb1cf1d8441d59afb1dc4d63a49befed755c0496
+- commit: 28639e279a1686092db353cfa622d96f339dc851
 - ref: p3-budget-020
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47970636810
-- time: 2026-12-08T03:45:22Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47982219895
+- time: 2026-12-08T04:29:00Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:17:45 Redundant creation of Json format. Creating instances for each use can be slow.
-w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:25:50 Redundant creation of Json format. Creating instances for each use can be slow.
-w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:33:46 Redundant creation of Json format. Creating instances for each use can be slow.
-
-> Task :app:compileFossDebugJavaWithJavac
-> Task :app:compressFossDebugJavaRes
-> Task :app:mergeFossDebugJavaResource
-> Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796696730891.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 2m 9s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: tablet, 1600x2560, text 1x
 
 ## light
 
 - Settings > Plenty Connect: opened a new screen
 - Settings > Plenty Connect > Scan the QR code: opened a dialog
+- Settings > Plenty Connect > About Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Paste a join link: opened a dialog
 - Settings > Your data: opened a new screen
 - Settings > Your data > Choose what to export: opened a dialog
+- Settings > Your data > About Choose what to export: opened a dialog
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > About Choose what to import: opened a dialog
+- Settings > Your data > Move to a new phone: opened a new screen
+- Settings > Your data > About Move to a new phone: opened a dialog
+- Settings > Your data > What's stored: opened a dialog
+- Settings > Your data > About What's stored: opened a dialog
 - Settings > Recycle bin: opened a new screen
 - Settings > Accounts: opened a new screen
 - Settings > Accounts > Add an account: opened a new screen
@@ -126,8 +109,25 @@ Screen: tablet, 1600x2560, text 1x
 ## dark (true black)
 
 - Settings > Plenty Connect: opened a new screen
+- Settings > Your data: opened a new screen
+- Settings > Recycle bin: opened a new screen
+- Settings > Accounts: opened a new screen
+- Settings > Categories: opened a new screen
+- Settings > Bills and pay: opened a new screen
+- Settings > Savings goals: opened a new screen
+- Settings > Bring in a statement: opened another app (com.google.android.documentsui)
+- Settings > Export activity as CSV: opened another app (com.google.android.documentsui)
+- Settings > Budget: opened a new screen
+- Settings > Permissions: opened a new screen
+- Settings > Make it yours: opened a new screen
+- Settings > Accessibility: opened a new screen
+- Settings > Language and region: **nothing happened**
+- Settings > Format: opened another app (com.android.chrome)
+- Settings > Privacy and security: opened a new screen
+- Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen
 
 ## The icon on the home screen
 
-3 problems
+4 problems
 ```
