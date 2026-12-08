@@ -108,8 +108,10 @@
     <string name="bd_anchor_info">Pick any day a fortnight started on, like a pay day.</string>
     <string name="bd_rollover">Roll over what is left</string>
     <string name="bd_rollover_info">Unspent money in a category carries into the next period. Overspending does not.</string>
+    <string name="bd_keep_photos">Keep receipt photos</string>
+    <string name="bd_keep_photos_info">Keeps the photo of each receipt you scan, in backups and, with Plenty Connect, on your server (only you can open them there). Off: new scans keep no photo and photos from other phones are not downloaded here.</string>
     <string name="bd_privacy_leaves">What leaves this phone</string>
-    <string name="bd_privacy_leaves_note">Nothing, unless you join Plenty Connect or pair another phone. There is no bank, card or online service in Budget.</string>
+    <string name="bd_privacy_leaves_note">Nothing, unless you join Plenty Connect or pair another phone. Then your records and the photos of your receipts go to your own server, and only you can open the photos. There is no bank, card or online service in Budget.</string>
     <string name="bd_perm_notifications_why">So Budget can remind you about bills coming up.</string>
     <string name="bd_perm_camera_why">To scan receipts. The photo is read on the phone and never sent anywhere.</string>
     <string name="bd_sync_kind">Accounts, transactions, budgets and bills</string>
@@ -210,6 +212,10 @@
     <string name="sc_save_anyway">Save anyway</string>
     <string name="sc_cancel">Cancel</string>
     <string name="sc_recent">Recent receipts</string>
+    <string name="sc_photo_tap">Tap to see the photo</string>
+    <string name="sc_photo_missing">This photo is not on this phone yet. It comes down the next time Budget syncs.</string>
+    <string name="sc_photo_desc">Photo of the receipt from %1$s</string>
+    <string name="sc_close">Close</string>
     <string name="sc_no_recent">No receipts yet.</string>
     <string name="sc_receipt_items">%1$d items</string>
 

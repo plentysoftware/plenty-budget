@@ -173,6 +173,10 @@ data class Goal(
 @Serializable
 data class ReceiptItem(val name: String, val cents: Long, val category: String = "", val account: String = "")
 
+/** A receipt photo: its SHA-256 (base64url, 43 characters), its type and its size in bytes. */
+@Serializable
+data class PhotoRef(val hash: String, val type: String = "image/jpeg", val size: Long = 0)
+
 @Serializable
 data class Receipt(
     override val id: String = newId("x"),
@@ -186,6 +190,8 @@ data class Receipt(
     val hash: String = "",
     /** What the reader read, kept on this phone only (it can hold shop numbers and card digits). */
     val text: String = "",
+    /** The receipt's photos (up to 4), kept on this phone and, with Plenty Connect, on the server. Found by hash. */
+    val files: List<PhotoRef> = emptyList(),
     val updated: Long = System.currentTimeMillis(),
     override val meta: Meta = Meta(),
 ) : Rec

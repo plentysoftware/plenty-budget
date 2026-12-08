@@ -24,8 +24,9 @@ can check it against the code.
   everything between the two phones is encrypted with keys only they have, and only over your own Wi-Fi. A sync
   folder's file is locked with your backup password (or its own). Accounts kept on this phone only never go.
 - **No bank, no card, no open banking**, ever. There is no code in the app that could talk to one.
-- **Receipts are read on the phone.** The text reader runs on the device with no network; a receipt's photo and the
-  text read from it are never sent anywhere unless you turn on Sync receipt images for your own Plenty Connect server.
+- **Receipts are read on the phone.** The text reader runs on the device with no network; the text read
+  from a receipt never leaves the phone. The photo is kept (switch it off with Keep receipt photos in Settings, under Budget). It goes
+  anywhere only in your own backups and, if you join Plenty Connect, to your own server, where it is sealed and only you can open it.
   The raw text (which can hold shop numbers and card digits) never leaves the phone at all.
 - **Nothing personal in logs.** Amounts, shop names and notes are never written to a log or a crash note.
 - **Money screens stay private** when App lock or Hide from screenshots is on: they are kept out of screenshots,

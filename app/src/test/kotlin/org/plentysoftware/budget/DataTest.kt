@@ -95,3 +95,65 @@ class DataTest {
         assertEquals(0, data.processRecurring(d("2026-12-06")))
     }
 }
+
+class ReceiptPhotosTest {
+    @get:Rule val tmp = TemporaryFolder()
+
+    @Test fun hashIsTheNameAndIsChecked() {
+        val bytes = ByteArray(300) { it.toByte() }
+        val h = ReceiptPhotos.sha256(bytes)
+        assertEquals(43, h.length)
+        assertTrue(ReceiptPhotos.isHash(h))
+        assertFalse(ReceiptPhotos.isHash("../../etc/passwd"))
+        assertFalse(ReceiptPhotos.isHash(h + "a"))
+    }
+
+    @Test fun keepsOnePhotoOnceAndRefusesTooBig() {
+        val d = Data(tmp.newFolder())
+        val bytes = ByteArray(500) { (it * 7).toByte() }
+        val a = ReceiptPhotos.put(d, bytes)!!
+        val b = ReceiptPhotos.put(d, bytes)!!
+        assertEquals(a.hash, b.hash)
+        assertEquals(1, d.photoDir.listFiles()!!.size)
+        assertTrue(ReceiptPhotos.has(d, a.hash))
+        assertNull(ReceiptPhotos.put(d, ByteArray((ReceiptPhotos.MAX_BYTES + 1).toInt())))
+    }
+
+    @Test fun adoptRefusesAFileThatIsNotWhatItIsCalled() {
+        val d = Data(tmp.newFolder())
+        val good = ByteArray(100) { it.toByte() }
+        val name = ReceiptPhotos.sha256(good)
+        val bad = File(tmp.newFolder(), "x.part").apply { writeBytes(ByteArray(100) { 9 }) }
+        assertFalse(ReceiptPhotos.adopt(d, bad, name))
+        val ok = File(tmp.newFolder(), "y.part").apply { writeBytes(good) }
+        assertTrue(ReceiptPhotos.adopt(d, ok, name))
+        assertTrue(ReceiptPhotos.has(d, name))
+    }
+
+    @Test fun deletingAReceiptDropsItsPhotoButNotOneAnotherReceiptUses() {
+        val d = Data(tmp.newFolder())
+        val one = ReceiptPhotos.put(d, ByteArray(80) { 1 })!!
+        val two = ReceiptPhotos.put(d, ByteArray(80) { 2 })!!
+        d.receipts.put(Receipt(id = "a", date = "2026-12-01", files = listOf(one, two)))
+        d.receipts.put(Receipt(id = "b", date = "2026-12-01", files = listOf(two)))
+        d.receipts.remove("a")
+        assertFalse(ReceiptPhotos.has(d, one.hash))
+        assertTrue(ReceiptPhotos.has(d, two.hash))
+    }
+
+    @Test fun pruneRemovesPhotosNoReceiptNames() {
+        val d = Data(tmp.newFolder())
+        val kept = ReceiptPhotos.put(d, ByteArray(80) { 3 })!!
+        val loose = ReceiptPhotos.put(d, ByteArray(80) { 4 })!!
+        d.receipts.put(Receipt(id = "a", date = "2026-12-01", files = listOf(kept)))
+        ReceiptPhotos.prune(d)
+        assertTrue(ReceiptPhotos.has(d, kept.hash))
+        assertFalse(ReceiptPhotos.has(d, loose.hash))
+    }
+
+    @Test fun anOldReceiptWithoutFilesStillLoads() {
+        val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        val r = json.decodeFromString(Receipt.serializer(), """{"id":"x1","shop":"IGA","date":"2026-12-01","totalCents":500}""")
+        assertTrue(r.files.isEmpty())
+    }
+}

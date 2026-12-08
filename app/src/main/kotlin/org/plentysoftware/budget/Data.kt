@@ -5,6 +5,8 @@ import java.time.LocalDate
 
 /** Everything the app keeps, one file per kind, in a folder (the app's private storage). */
 class Data(val dir: File) {
+    /** Receipt photos: one file each, named by its hash (see [ReceiptPhotos]). */
+    val photoDir = File(dir, "photos")
     val accounts = Table(File(dir, "accounts.json"), Account.serializer()) { r, m -> r.copy(meta = m) }
     val categories = Table(File(dir, "categories.json"), Category.serializer()) { r, m -> r.copy(meta = m) }
     val txns = Table(File(dir, "transactions.json"), Txn.serializer()) { r, m -> r.copy(meta = m) }
@@ -22,7 +24,14 @@ class Data(val dir: File) {
         plans.onRemove = { tomb(BudgetSync.PLAN, it) }
         recurring.onRemove = { tomb(BudgetSync.BILL, it) }
         goals.onRemove = { tomb(BudgetSync.GOAL, it) }
-        receipts.onRemove = { tomb(BudgetSync.RECEIPT, it) }
+        receipts.onRemove = { tomb(BudgetSync.RECEIPT, it); dropPhotos(it) }
+    }
+
+    /** A deleted receipt's photos go too, unless another receipt still names the same photo. */
+    private fun dropPhotos(r: Rec) {
+        val gone = r as? Receipt ?: return
+        val others = receipts.all().filter { it.id != gone.id }.flatMap { o -> o.files.map { it.hash } }.toHashSet()
+        gone.files.forEach { f -> if (f.hash !in others) ReceiptPhotos.file(this, f.hash)?.delete() }
     }
 
     /** Remembers a deletion for the server, but only when the server has ever heard of the record. */

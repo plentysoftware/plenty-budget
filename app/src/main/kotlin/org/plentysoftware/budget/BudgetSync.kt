@@ -21,7 +21,9 @@ import java.util.concurrent.atomic.AtomicBoolean
 /**
  * Two-way sync with Plenty Connect, one collection ("budget") whose records say what they are in `data._kind`:
  * account, category, txn, plan, bill, goal or receipt. A record's id on the server is "<kind>.<local id>". Money is
- * always whole cents. Receipts go up as the items read off them, never the photo (it is never kept).
+ * always whole cents. Receipts go up as the items read off them and, with a server that has "budget-receipt-photos", their
+ * photos (up to 4, kept by hash on the server and sealed there; only the person who scanned them can fetch them). The text
+ * the reader read off a picture is never sent.
  *
  * The last change wins (the server keeps the copy it replaced). A deletion is kept here as a note until the server
  * has it. If the server doesn't know the "budget" collection yet (an older Plenty Connect) nothing is sent and
@@ -41,6 +43,11 @@ object BudgetSync {
     private val running = AtomicBoolean(false)
     private val again = AtomicBoolean(false)
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private const val PHOTO_FEATURE = "budget-receipt-photos"
+    private const val MAX_DOWNLOADS = 30
+
+    /** This server takes receipt photos (set at each sync from `hello.features`, never from a version number). */
+    @Volatile private var photosOn = false
 
     private fun prefs(c: Context) = c.getSharedPreferences("plenty_budget_sync", Context.MODE_PRIVATE)
     private fun since(c: Context) = prefs(c).getLong("since", 0)
@@ -106,7 +113,7 @@ object BudgetSync {
 
     private class Kind<T : Rec>(val name: String, val table: Table<T>, val ser: KSerializer<T>) {
         fun data(r: T): JsonObject = buildJsonObject {
-            json.encodeToJsonElement(ser, r).jsonObject.forEach { (k, v) -> if (k != "meta" && k != "id" && !(name == RECEIPT && k in PRIVATE_RECEIPT)) put(k, v) }
+            json.encodeToJsonElement(ser, r).jsonObject.forEach { (k, v) -> if (k != "meta" && k != "id" && !(name == RECEIPT && (k in PRIVATE_RECEIPT || (k == "files" && !photosOn)))) put(k, v) }
             put("_kind", name)
         }
 
@@ -119,7 +126,7 @@ object BudgetSync {
         }
     }
 
-    /** What a receipt keeps on this phone only: never sent (the photo is not kept, the text can hold shop and card details). */
+    /** What a receipt keeps on this phone only: never sent (the old picture name and hash, and the text, which can hold shop and card details). */
     private val PRIVATE_RECEIPT = setOf("image", "hash", "text")
 
     private fun kinds(d: Data): List<Kind<*>> = listOf(
@@ -137,12 +144,15 @@ object BudgetSync {
         val data = BudgetStore.get(context)
         val problems = ArrayList<String>()
         val all = kinds(data)
-        client.hello()
+        photosOn = (client.hello()["features"] as? JsonArray)?.any { it.jsonPrimitive.contentOrNull == PHOTO_FEATURE } == true
         // a first sync (a new install, or joining again) looks at the server before sending anything
         if (since(context) == 0L) pull(context, client, data, all)
 
         val out = ArrayList<Out>()
         all.forEach { k -> collect(k, out) }
+        // a receipt whose photo could not go up yet waits (its photo is not on the server for the record to name)
+        val held = uploadPhotos(context, client, data, problems)
+        if (held.isNotEmpty()) out.removeAll { it.kind == RECEIPT && it.id in held }
         data.tombs.dirty().forEach { t -> out.add(Out(t.kind, t.id, t.rev, true, null, "private", t)) }
         out.chunked(200).forEach { batch ->
             val body = buildJsonObject {
@@ -177,6 +187,7 @@ object BudgetSync {
             }
         }
         pull(context, client, data, all)
+        downloadPhotos(context, client, data)
         return when (problems.size) {
             0 -> null
             1 -> problems[0]
@@ -213,7 +224,7 @@ object BudgetSync {
             k.table.removeQuiet(o.id)
             return
         }
-        k.fromData(o.id, d, current["rev"]?.jsonPrimitive?.longOrNull ?: 0, current["share"]?.jsonPrimitive?.contentOrNull ?: "private", "")?.let { k.table.put(it, changed = false) }
+        k.fromData(o.id, d, current["rev"]?.jsonPrimitive?.longOrNull ?: 0, current["share"]?.jsonPrimitive?.contentOrNull ?: "private", "")?.let { k.table.put(checked(it), changed = false) }
     }
 
     // ---------------------------------------------------------------- everyone else's changes
@@ -241,7 +252,7 @@ object BudgetSync {
                 val mine = k.table.get(id)
                 if (mine != null && mine.meta.dirty) return@forEach
                 val owner = ch["owner"]?.jsonPrimitive?.contentOrNull?.takeIf { it != client.personId } ?: ""
-                val r = k.fromData(id, d, ch["rev"]?.jsonPrimitive?.longOrNull ?: 0, ch["share"]?.jsonPrimitive?.contentOrNull ?: "private", owner) ?: return@forEach
+                val r = k.fromData(id, d, ch["rev"]?.jsonPrimitive?.longOrNull ?: 0, ch["share"]?.jsonPrimitive?.contentOrNull ?: "private", owner)?.let { checked(it) } ?: return@forEach
                 if (r is Plan) dropDuplicatePlan(data, r)
                 k.table.put(r, changed = false)
             }
@@ -249,6 +260,60 @@ object BudgetSync {
             more = answer["more"]?.jsonPrimitive?.booleanOrNull == true && until > since
             since = until
             setSince(context, since)
+        }
+    }
+
+    /** A receipt that came from the server keeps only photos with a proper hash, and no more than four. */
+    @Suppress("UNCHECKED_CAST")
+    private fun <T : Rec> checked(r: T): T =
+        if (r is Receipt) r.copy(files = r.files.filter { ReceiptPhotos.isHash(it.hash) && it.size <= ReceiptPhotos.MAX_BYTES }.take(ReceiptPhotos.MAX_PER_RECEIPT)) as T else r
+
+    // ---------------------------------------------------------------- photos
+
+    /**
+     * Sends the photos of receipts waiting to go up (once each: the hash is the name, so the server keeps one copy).
+     * Returns the receipts to hold back this time because a photo did not go.
+     */
+    private fun uploadPhotos(context: Context, client: org.plentysoftware.connect.ConnectClient, data: Data, problems: MutableList<String>): Set<String> {
+        if (!photosOn) return emptySet()
+        val done = HashSet(prefs(context).getStringSet("photos_up", emptySet()) ?: emptySet())
+        val held = HashSet<String>()
+        data.receipts.dirty().forEach { r ->
+            for (p in r.files) {
+                if (p.hash in done) continue
+                val f = ReceiptPhotos.file(data, p.hash)?.takeIf { it.isFile } ?: continue
+                try {
+                    if (client.uploadFile(f, p.type) == p.hash) done.add(p.hash) else { held.add(r.id); break }
+                } catch (e: org.plentysoftware.connect.ConnectClient.ConnectException) {
+                    if (e.code in UNKNOWN) throw e
+                    problems += e.message ?: context.getString(R.string.bd_sync_wait)
+                    held.add(r.id)
+                    break
+                }
+            }
+        }
+        prefs(context).edit().putStringSet("photos_up", done).apply()
+        return held
+    }
+
+    /** Fetches photos of receipts that came from another phone, when "Keep receipt photos" is on. Quiet: what fails is tried next time. */
+    private fun downloadPhotos(context: Context, client: org.plentysoftware.connect.ConnectClient, data: Data) {
+        if (!photosOn || !BudgetPrefs(context).keepPhotos) return
+        var left = MAX_DOWNLOADS
+        for (r in data.receipts.all()) {
+            for (p in r.files) {
+                if (left <= 0) return
+                if (ReceiptPhotos.has(data, p.hash)) continue
+                left--
+                data.photoDir.mkdirs()
+                val tmp = java.io.File(data.photoDir, "${p.hash}.part")
+                try {
+                    tmp.outputStream().use { client.downloadStream("/api/v1/files/${p.hash}", it, p.hash) }
+                    ReceiptPhotos.adopt(data, tmp, p.hash)
+                } catch (_: Exception) {
+                    tmp.delete()
+                }
+            }
         }
     }
 

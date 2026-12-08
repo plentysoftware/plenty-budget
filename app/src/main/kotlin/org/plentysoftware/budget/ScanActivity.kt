@@ -38,6 +38,9 @@ class ScanActivity : BudgetBaseActivity() {
     private lateinit var top: PlentyTopBar
     private lateinit var body: LinearLayout
     private var photo: File? = null
+    /** The picture kept for this receipt (if "Keep receipt photos" is on), until the receipt is saved. */
+    private var kept: PhotoRef? = null
+    private var saved = false
 
     private class Item(var name: String, var cents: String, var category: String)
 
@@ -120,6 +123,8 @@ class ScanActivity : BudgetBaseActivity() {
     override fun onDestroy() {
         super.onDestroy()
         photo?.delete()
+        // a picture kept for a receipt that was never saved goes
+        if (!saved && kept != null) Thread { ReceiptPhotos.prune(data) }.start()
     }
 
     // ---------------------------------------------------------------- bits
@@ -171,14 +176,18 @@ class ScanActivity : BudgetBaseActivity() {
         stage = READING
         draw()
         Thread {
+            val bitmap = try { ReceiptReader.load(this, uri) } catch (_: Throwable) { null }
             val text = try {
-                ReceiptReader.load(this, uri)?.let { ReceiptReader.read(this, it) }
+                bitmap?.let { ReceiptReader.read(this, it) }
             } catch (_: Throwable) {
                 null
             }
+            // the photo is kept only when the receipt could be read and the switch is on; the camera's own copy always goes
+            val keep = if (bitmap != null && text != null && BudgetPrefs(this).keepPhotos) ReceiptPhotos.save(data, bitmap) else null
             photo?.delete(); photo = null
             runOnUiThread {
                 if (isDestroyed) return@runOnUiThread
+                kept = keep
                 if (text == null) {
                     stage = FAILED
                 } else {
@@ -331,8 +340,9 @@ class ScanActivity : BudgetBaseActivity() {
     }
 
     private fun write(lines: List<Triple<String, Long, String>>, sum: Long) {
-        val r = Receipt(shop = shop.trim(), date = date.toString(), totalCents = sum, items = lines.map { ReceiptItem(it.first, it.second, it.third, account) })
+        val r = Receipt(shop = shop.trim(), date = date.toString(), totalCents = sum, items = lines.map { ReceiptItem(it.first, it.second, it.third, account) }, files = listOfNotNull(kept))
         data.receipts.put(r)
+        saved = true
         data.txns.putAll(lines.map { (name, cents, cat) ->
             Txn(type = Txn.EXPENSE, cents = cents, account = account, category = cat, date = date.toString(), note = name.ifEmpty { r.shop }, receipt = r.id, group = r.id)
         })
