@@ -1,9 +1,9 @@
 # household-p3-budget-020-release: success
 
-- commit: fb1cf1d8441d59afb1dc4d63a49befed755c0496
+- commit: 28639e279a1686092db353cfa622d96f339dc851
 - ref: p3-budget-020
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47970637042
-- time: 2026-12-08T02:52:27Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47982219710
+- time: 2026-12-08T04:19:26Z
 
 ## Errors
 ```
@@ -52,7 +52,7 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connec
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796696938074.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796702182342.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -62,7 +62,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 5s
+BUILD SUCCESSFUL in 3m 7s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -78,7 +78,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
 - Settings > Plenty Connect > About Sync in the background: opened a dialog
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
-- Settings > Plenty Connect > Sync now, Problem: changed something on the page
+- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 - Settings > Plenty Connect > Accounts, entries, bills, goals and plans: changed something on the page
 - Settings > Your data: opened a new screen
 - Settings > Your data > Choose what to export: opened a dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:UJArrcBEc9OQPPRmvxyR3FKGnD-wS54XSCNdCnl9EvSmOB-PyG91yAzfvmC7d3eeRn651bHZ", "dev_yNq4d69U.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:UJArrcBEc9OQPPRmvxyR3FKGnD-wS54XSCNdCnl9EvSmOB-PyG91yAzfvmC7d3eeRn651bHZ", "dev_yNq4d69U.", "removed", "dev_82rLY5w7r1WX"], ["s1:UJArrcBEc9OQPPRmvxyR3FKGnD-wS54XSCNdCnl9EvSmOB-PyG91yAzfvmC7d3eeRn651bHZ", "dev_82rLY5w7.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:UJArrcBEc9OQPPRmvxyR3FKGnD-wS54XSCNdCnl9EvSmOB-PyG91yAzfvmC7d3eeRn651bHZ", "dev_yNq4d69U.", "removed", "dev_82rLY5w7r1WX"], ["s1:UJArrcBEc9OQPPRmvxyR3FKGnD-wS54XSCNdCnl9EvSmOB-PyG91yAzfvmC7d3eeRn651bHZ", "dev_82rLY5w7.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:tjiL-9sMtC9DKxDCrVIX5d_5gifjd-sX8F6BFamW9ULvDwb_G51wXKk15Xk87X8oHErxGb5G", "dev_r65qecu6.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:tjiL-9sMtC9DKxDCrVIX5d_5gifjd-sX8F6BFamW9ULvDwb_G51wXKk15Xk87X8oHErxGb5G", "dev_r65qecu6.", "removed", "dev_AMIdYKb_a1xv"], ["s1:tjiL-9sMtC9DKxDCrVIX5d_5gifjd-sX8F6BFamW9ULvDwb_G51wXKk15Xk87X8oHErxGb5G", "dev_AMIdYKb_.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:tjiL-9sMtC9DKxDCrVIX5d_5gifjd-sX8F6BFamW9ULvDwb_G51wXKk15Xk87X8oHErxGb5G", "dev_r65qecu6.", "removed", "dev_AMIdYKb_a1xv"], ["s1:tjiL-9sMtC9DKxDCrVIX5d_5gifjd-sX8F6BFamW9ULvDwb_G51wXKk15Xk87X8oHErxGb5G", "dev_AMIdYKb_.", "on", null]], "records": {}}
 2 problems
 ```
