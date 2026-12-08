@@ -58,6 +58,7 @@ class BudgetApp : org.fossify.commons.FossifyApp() {
             "start_day" to 1,
             "anchor" to BudgetPrefs.DEFAULT_ANCHOR,
             "rollover" to true,
+            "keep_photos" to true,
         ))
         PlentySettingsFile.phoneOnly(BudgetPrefs.FILE, "tab", "welcomed")
         org.plentysoftware.settings.PlentySettingsRules.appTextRules += mapOf(

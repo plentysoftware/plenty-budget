@@ -27,6 +27,7 @@ import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.ask
 import org.plentysoftware.ui.choose
+import org.plentysoftware.ui.showPlenty
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -478,9 +479,33 @@ class MainActivity : BudgetBaseActivity() {
                 names.addView(label(r.date + " · " + getString(R.string.sc_receipt_items, r.items.size), 0.8f, false, soft()))
                 line.addView(names, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                 line.addView(label(Fmt.money(this@MainActivity, r.totalCents), 1f, true))
+                // a receipt with a photo kept opens it
+                if (r.files.isNotEmpty()) {
+                    line.isClickable = true
+                    line.setOnClickListener { showPhotos(r) }
+                    names.addView(label(getString(R.string.sc_photo_tap), 0.8f, false, soft()))
+                }
                 addView(line)
             }
         })
+    }
+
+    /** The photos kept for a receipt, one under the other, in the Plenty look. */
+    private fun showPhotos(r: Receipt) {
+        val here = ReceiptPhotos.here(data, r)
+        if (here.isEmpty()) return toast(R.string.sc_photo_missing)
+        val column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(8), dp(16), dp(8)) }
+        here.forEach { (_, f) ->
+            val bmp = try { android.graphics.BitmapFactory.decodeFile(f.absolutePath) } catch (_: Throwable) { null } ?: return@forEach
+            column.addView(android.widget.ImageView(this).apply {
+                setImageBitmap(bmp); adjustViewBounds = true
+                contentDescription = getString(R.string.sc_photo_desc, r.shop.ifEmpty { getString(R.string.bd_expense) })
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(8) })
+        }
+        androidx.appcompat.app.AlertDialog.Builder(this).setTitle(r.shop.ifEmpty { getString(R.string.bd_expense) })
+            .setView(android.widget.ScrollView(this).apply { addView(column) })
+            .setPositiveButton(R.string.sc_close, null)
+            .showPlenty(this)
     }
 
     // ---- Budget

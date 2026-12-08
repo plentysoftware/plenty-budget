@@ -45,7 +45,7 @@ Plenty Budget is a simple, fully manual income and spending app. You type it in 
 - **Left to spend**: this month (or fortnight) at a glance, with what you can spend each day.
 - **Budget sheet**: plan an amount for each category and account, see Plan, Spent and Left, and tap any number to change it. Monthly or fortnightly, with unspent money rolling over if you like.
 - **Keep track your way**: log every dollar, fill in a budget sheet like a spreadsheet, or both.
-- **Receipts**: scan or pick a receipt photo, and Budget reads it on the phone (nothing is sent anywhere), finds the items and suggests categories. Save it as one expense, or split it by category and account.
+- **Receipts**: scan or pick a receipt photo, and Budget reads it on the phone (nothing is sent anywhere to be read), finds the items and suggests categories. Save it as one expense, or split it by category and account.
 - **Bills and regular payments**: bills and pay that repeat, paid by themselves or as reminders, with what is coming up.
 - **Savings goals**: set a target, and put money aside towards it.
 - **Insights**: week, month or year, where it went, by category and by account.
@@ -94,7 +94,7 @@ On Home, it is what is left of what you planned for your day-to-day account (Spe
 <details>
 <summary><b>How do I scan a receipt?</b></summary>
 
-Open **Scan**, hold the receipt flat and steady, and tap the button (or turn on Auto capture in Settings). Budget reads it on the phone, shows the shop, date, total and items, and checks that they add up. Tap an item's category to change it, then save it as one expense or split by category. The photo never leaves the phone unless you turn on **Sync receipt images** for Plenty Connect.
+Open **Scan**, hold the receipt flat and steady, and tap the button (or turn on Auto capture in Settings). Budget reads it on the phone, shows the shop, date, total and items, and checks that they add up. Tap an item's category to change it, then save it as one expense or split by category. Budget keeps the photo with the receipt (tap a recent receipt to see it). It is in your backups and, if you join Plenty Connect, on your own server, where only you can open it. To keep no photos, turn off **Keep receipt photos** in Settings, under Budget.
 
 </details>
 

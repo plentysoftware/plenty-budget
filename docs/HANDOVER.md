@@ -29,7 +29,7 @@ Budget uses the same `/api/v1/sync` calls as To Do, with one collection named **
 | `plan` | period (the period's first day), account ("" means money coming in), category, cents, typedSpent (int or null), updated |
 | `bill` | title, type, cents, account, toAccount, category, repeat ("weekly", "fortnightly", "monthly", "quarterly", "yearly"), next (date), dayOfMonth (0 to 31), auto (bool), note, updated |
 | `goal` | name, targetCents, account, savedCents, by (date or ""), done (bool), updated |
-| `receipt` | shop, date, totalCents, items[{ name, cents, category, account }], updated. **Never a picture**: Budget does not keep the photo, and `image`, `hash` and `text` are not sent for this kind on purpose; reject them if they ever arrive. |
+| `receipt` | shop, date, totalCents, items[{ name, cents, category, account }], updated. Photos go in `files` ([{ hash, type, size }], up to 4), uploaded first with `PUT /api/v1/files` (server feature `budget-receipt-photos`, Plenty Connect 0.20.3). `image`, `hash` and `text` are never sent; reject them if they ever arrive. |
 
 `category.kind` is a real field of a category and is not the same thing as `_kind`.
 
@@ -43,7 +43,7 @@ Budget uses the same `/api/v1/sync` calls as To Do, with one collection named **
 
 ## 2. Shared code and docs (`plenty-apps`, `plenty-connect` app)
 
-1. `PlentyApps.kt`: add `const val BUDGET = "org.plentysoftware.budget"` (with a doc line: "Plenty Budget: Plenty Connect keeps accounts, entries, plans, bills, goals and the items read off receipts (the `budget` collection), never a receipt photo"), and add `BUDGET` to `SYNCING`, after `TODO` (the order the Connect app lists apps).
+1. `PlentyApps.kt`: add `const val BUDGET = "org.plentysoftware.budget"` (with a doc line: "Plenty Budget: Plenty Connect keeps accounts, entries, plans, bills, goals and the items read off receipts (the `budget` collection), and receipt photos (by hash)"), and add `BUDGET` to `SYNCING`, after `TODO` (the order the Connect app lists apps).
 2. `commons/src/main/AndroidManifest.xml`: add `<package android:name="org.plentysoftware.budget" />` and `org.plentysoftware.budget.debug` to the `<queries>` list, so Plenty apps can see Budget on the phone (join codes, "other Plenty apps on this phone").
 3. The Plenty Connect app: add Budget to the app list with its name "Budget", icon `docs/icon.svg` (braided money tree in a pot with a coin, Shiraz `#6E1F33` and Gold `#F2B33D`), and the line "Accounts, entries, bills, goals".
 4. `docs/PLENTY-STANDARD.md`: §3 table gets the row **Budget | plenty-budget | budget | accounts, entries, categories, plans, bills, goals, receipt items**. §1 and the "In design" line (§3): this app is named **Budget** now (was Plenty Money), and it is built.
@@ -66,7 +66,7 @@ Budget has no ads, no tracking, no bank connection and no Google services. The o
 
 - A Budget page on `apps.plentysoftware.org/budget/` like the other apps: name, one-line summary, the icon, the download badges (`docs/badge-download-apk.svg`, `docs/badge-fdroid.svg`), and the shots Declan picks from the screens report on the `ci-results` branch.
 - The apps list on the Plenty Apps site and the Plenty Software site: add Budget.
-- Say plainly on the page: no bank or card connection, ever; receipts are read on the phone and the photo is not kept; Plenty Connect only if you join it.
+- Say plainly on the page: no bank or card connection, ever; receipts are read on the phone, the photo is kept (backups, and your server if you join Plenty Connect); Plenty Connect only if you join it.
 
 ## 5. Decisions only Declan can make (nothing is blocking 0.1.0)
 

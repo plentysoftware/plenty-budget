@@ -28,6 +28,11 @@ class BudgetPrefs(context: Context) {
         get() = p.getBoolean("rollover", true)
         set(v) = p.edit().putBoolean("rollover", v).apply()
 
+    /** Keep the photo of each receipt that is scanned (on this phone, in backups and on the server). A new scan only. */
+    var keepPhotos: Boolean
+        get() = p.getBoolean("keep_photos", true)
+        set(v) = p.edit().putBoolean("keep_photos", v).apply()
+
     var welcomed: Boolean
         get() = p.getBoolean("welcomed", false)
         set(v) = p.edit().putBoolean("welcomed", v).apply()

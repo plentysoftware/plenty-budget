@@ -187,6 +187,7 @@ class BudgetSettingsActivity : BudgetBaseActivity() {
                             },
                         ),
                         SettingsRow.Toggle(s(R.string.bd_rollover), s(R.string.bd_rollover_info), { p.rollover }, { p.rollover = it }),
+                        SettingsRow.Toggle(s(R.string.bd_keep_photos), s(R.string.bd_keep_photos_info), { p.keepPhotos }, { p.keepPhotos = it }),
                     )
                 ),
             )
