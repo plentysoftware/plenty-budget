@@ -1,6 +1,6 @@
 # Plenty Budget: status
 
-**Now:** 0.2.0 (beta) in progress on `p3-budget-020`: receipt photos kept (phone, backups, server). Needs Plenty Connect 0.20.3. 0.1.0 is released.
+**Now:** 0.2.1 (beta) in progress on `p3-budget-020`: receipt photos kept (phone, backups, server). Needs Plenty Connect 0.20.3. 0.1.0 is released.
 
 ## Done
 - Logic (tested): whole cents, periods, repeats, ledger, sheet, rollover, receipt parser, statement parser.

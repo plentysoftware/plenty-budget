@@ -11,6 +11,9 @@ class BudgetApp : org.fossify.commons.FossifyApp() {
         settingsFiles()
         // Settings > Your data > Choose what to export / import
         org.plentysoftware.share.PlentyData.app = BudgetData
+        org.plentysoftware.share.PlentyBackups.schedule(this)
+        // your other phone, or a folder (Other ways to sync): no server needed
+        org.plentysoftware.sync.PlentySync.register(this, BudgetPhoneSync)
         // Settings > Recycle bin: put back
         PlentyBin.restorers[BIN_TXN] = { c, e ->
             try {

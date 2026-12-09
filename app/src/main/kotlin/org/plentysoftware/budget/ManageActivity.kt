@@ -320,11 +320,12 @@ class ManageActivity : BudgetBaseActivity() {
     private fun colours(key: String) {
         body.addView(heading(getString(R.string.bm_colour)))
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        PALETTE.forEach { c ->
+        PALETTE.forEachIndexed { i, c ->
             val on = form[key] == c.toString()
             row.addView(View(this).apply {
                 background = PlentyUi.rounded(this@ManageActivity, c, 24, stroke = if (on) getProperTextColor() else 0)
-                contentDescription = if (on) getString(R.string.bm_colour) else null
+                // every swatch has a name a screen reader can say, and the chosen one says so
+                contentDescription = getString(R.string.bm_colour_n, i + 1, PALETTE.size) + if (on) ", " + getString(R.string.bd_selected) else ""
                 isClickable = true
                 setOnClickListener { readBoxes(); form[key] = c.toString(); draw() }
                 layoutParams = LinearLayout.LayoutParams(dp(48), dp(48)).apply { marginEnd = dp(8) }

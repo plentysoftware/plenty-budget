@@ -142,6 +142,7 @@
     <string name="bm_name">Name</string>
     <string name="bm_title">Title</string>
     <string name="bm_colour">Colour</string>
+    <string name="bm_colour_n">Colour %1$d of %2$d</string>
     <string name="bm_start_balance">Balance when you started</string>
     <string name="bm_purpose">What it is for</string>
     <string name="bm_daily">Counts towards Left to spend</string>

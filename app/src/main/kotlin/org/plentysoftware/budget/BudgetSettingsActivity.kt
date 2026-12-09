@@ -129,15 +129,16 @@ class BudgetSettingsActivity : BudgetBaseActivity() {
             context = this,
             icon = org.fossify.commons.R.drawable.plenty_ic_home,
             description = s(R.string.bd_desc),
+            backupRows = org.plentysoftware.share.PlentyBackups.rows(this) { screen.draw() },
             appSections = listOf(
                 SettingsSection(
                     s(R.string.bm_manage), listOf(
-                        SettingsRow.Action(s(R.string.bm_accounts), onClick = { ManageActivity.open(it, ManageActivity.ACCOUNTS) }),
-                        SettingsRow.Action(s(R.string.bm_categories), onClick = { ManageActivity.open(it, ManageActivity.CATEGORIES) }),
-                        SettingsRow.Action(s(R.string.bm_bills), onClick = { ManageActivity.open(it, ManageActivity.BILLS) }),
-                        SettingsRow.Action(s(R.string.bm_goals), onClick = { ManageActivity.open(it, ManageActivity.GOALS) }),
-                        SettingsRow.Action(s(R.string.im_import), s(R.string.im_import_info), onClick = { pickStatement.launch(arrayOf("*/*")) }),
-                        SettingsRow.Action(s(R.string.im_export), s(R.string.im_export_info), onClick = { saveCsv.launch("plenty-budget-activity.csv") }),
+                        SettingsRow.Action(s(R.string.bm_accounts), icon = R.drawable.bd_ic_home, onClick = { ManageActivity.open(it, ManageActivity.ACCOUNTS) }),
+                        SettingsRow.Action(s(R.string.bm_categories), icon = org.fossify.commons.R.drawable.plenty_ic_filter, onClick = { ManageActivity.open(it, ManageActivity.CATEGORIES) }),
+                        SettingsRow.Action(s(R.string.bm_bills), icon = org.fossify.commons.R.drawable.plenty_ic_bell, onClick = { ManageActivity.open(it, ManageActivity.BILLS) }),
+                        SettingsRow.Action(s(R.string.bm_goals), icon = R.drawable.bd_ic_budget, onClick = { ManageActivity.open(it, ManageActivity.GOALS) }),
+                        SettingsRow.Action(s(R.string.im_import), s(R.string.im_import_info), icon = org.fossify.commons.R.drawable.plenty_ic_import, onClick = { pickStatement.launch(arrayOf("*/*")) }),
+                        SettingsRow.Action(s(R.string.im_export), s(R.string.im_export_info), icon = org.fossify.commons.R.drawable.plenty_ic_send, onClick = { saveCsv.launch("plenty-budget-activity.csv") }),
                     )
                 ),
                 SettingsSection(
