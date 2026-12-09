@@ -118,7 +118,7 @@ object BudgetSync {
         }
 
         fun fromData(id: String, d: JsonObject, rev: Long, share: String, owner: String): T? = try {
-            val body = JsonObject(d.filterKeys { it != "_kind" } + ("id" to JsonPrimitive(id)))
+            val body = JsonObject(d.filterKeys { it != "_kind" && it != "_id" } + ("id" to JsonPrimitive(id)))
             val r = json.decodeFromJsonElement(ser, body)
             table.withMeta(r, Meta(remote = serverId(name, id), rev = rev, dirty = false, ownerId = owner, share = share))
         } catch (_: Exception) {
@@ -261,6 +261,44 @@ object BudgetSync {
             since = until
             setSince(context, since)
         }
+    }
+
+    // ---------------------------------------------------------------- your other phone (no server)
+
+    /** Every record here for Other ways to sync: "kind.id" -> its data, the same as goes to Plenty Connect (photos named). */
+    fun phoneRecords(context: Context): Map<String, JsonObject> {
+        val data = BudgetStore.get(context)
+        val was = photosOn
+        photosOn = true
+        try {
+            val out = LinkedHashMap<String, JsonObject>()
+            @Suppress("UNCHECKED_CAST")
+            kinds(data).forEach { k -> (k as Kind<Rec>).table.all().forEach { r -> out[serverId(k.name, r.id)] = JsonObject(k.data(r) + ("_id" to JsonPrimitive(r.id))) } }
+            return out
+        } finally {
+            photosOn = was
+        }
+    }
+
+    /** A record from your other phone: kept under the same id it has there. Returns the id, or null if it isn't understood. */
+    @Suppress("UNCHECKED_CAST")
+    fun phoneWrite(context: Context, localId: String?, d: JsonObject): String? {
+        val data = BudgetStore.get(context)
+        val kindName = d["_kind"]?.jsonPrimitive?.contentOrNull ?: return null
+        val id = localId?.substringAfter('.', "")?.takeIf { it.isNotEmpty() } ?: d["_id"]?.jsonPrimitive?.contentOrNull ?: return null
+        val k = kinds(data).firstOrNull { it.name == kindName } as Kind<Rec>? ?: return null
+        val r = k.fromData(id, d, 0, "private", "")?.let { checked(it) } ?: return null
+        if (r is Plan) dropDuplicatePlan(data, r)
+        k.table.put(r)
+        return serverId(kindName, id)
+    }
+
+    /** Deleted on your other phone: deleted here too (receipts' photos go with them, the same as deleting here). */
+    fun phoneDelete(context: Context, localId: String) {
+        val data = BudgetStore.get(context)
+        val kindName = localId.substringBefore('.', "")
+        val id = localId.substringAfter('.', "")
+        kinds(data).firstOrNull { it.name == kindName }?.table?.remove(id)
     }
 
     /** A receipt that came from the server keeps only photos with a proper hash, and no more than four. */
