@@ -1,9 +1,9 @@
 # screens-tablet: success
 
-- commit: 28639e279a1686092db353cfa622d96f339dc851
+- commit: 541625a8ac722b32f27014f81216b15bbdc41f15
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47988122991
-- time: 2026-12-08T05:12:50Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/48304526640
+- time: 2026-12-09T15:50:06Z
 
 ## Errors
 ```
@@ -18,6 +18,11 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Plenty Connect > Scan the QR code: opened a dialog
 - Settings > Plenty Connect > About Scan the QR code: opened a dialog
 - Settings > Plenty Connect > Paste a join link: opened a dialog
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
 - Settings > Your data: opened a new screen
 - Settings > Your data > Choose what to export: opened a dialog
 - Settings > Your data > About Choose what to export: opened a dialog
@@ -27,6 +32,15 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Your data > About Move to a new phone: opened a dialog
 - Settings > Your data > What's stored: opened a dialog
 - Settings > Your data > About What's stored: opened a dialog
+- Settings > Backups: opened a new screen
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+- Settings > Backups > About Backup folder: opened a dialog
+- Settings > Backups > Back up, Off: opened a dialog
+- Settings > Backups > About Back up: opened a dialog
+- Settings > Backups > Password for backups: opened a dialog
+- Settings > Backups > About Password for backups: opened a dialog
+- Settings > Backups > Back up now, Never: changed something on the page
+- Settings > Backups > About Back up now: opened a dialog
 - Settings > Recycle bin: opened a new screen
 - Settings > Accounts: opened a new screen
 - Settings > Accounts > Add an account: opened a new screen
@@ -53,45 +67,27 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Permissions > About Camera: opened a dialog
 - Settings > Permissions > App permissions: opened another app (com.android.settings)
 - Settings > Permissions > About App permissions: opened a dialog
-- Settings > Make it yours: opened a new screen
-- Settings > Make it yours > Light or dark, Follow phone: opened a dialog
-- Settings > Make it yours > About Light or dark: opened a dialog
-- Settings > Make it yours > Style, Plenty: opened a dialog
-- Settings > Make it yours > About Style: opened a dialog
-- Settings > Make it yours > True black in dark mode: changed something on the page
-- Settings > Make it yours > About True black in dark mode: opened a dialog
-- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
-- Settings > Make it yours > About Use the Plenty Apps colours: opened a dialog
-- Settings > Make it yours > Accent colour, Orange #F2B33D: opened a dialog
-- Settings > Make it yours > About Accent colour: opened a dialog
-- Settings > Make it yours > Theme colour, Pink #6E1F33: opened a dialog
-- Settings > Make it yours > About Theme colour: opened a dialog
-- Settings > Make it yours > Corners, Round: opened a dialog
-- Settings > Make it yours > About Corners: opened a dialog
-- Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
-- Settings > Make it yours > About Spacing: **nothing happened**
-- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
-- Settings > Make it yours > About Names under the tabs: opened a dialog
-- Settings > Accessibility: opened a new screen
-- Settings > Accessibility > Bold text: changed something on the page
-- Settings > Accessibility > About Bold text: opened a dialog
-- Settings > Accessibility > High contrast: changed something on the page
-- Settings > Accessibility > About High contrast: opened a dialog
-- Settings > Accessibility > Easier reading spacing: changed something on the page
-- Settings > Accessibility > About Easier reading spacing: opened a dialog
-- Settings > Accessibility > Show ticks on switches: changed something on the page
-- Settings > Accessibility > About Show ticks on switches: opened a dialog
-- Settings > Accessibility > Bigger buttons: changed something on the page
-- Settings > Accessibility > About Bigger buttons: opened a dialog
-- Settings > Accessibility > No swiping: changed something on the page
-- Settings > Accessibility > About No swiping: opened a dialog
-- Settings > Accessibility > Less motion: changed something on the page
-- Settings > Accessibility > About Less motion: opened a dialog
-- Settings > Accessibility > Messages stay longer: changed something on the page
-- Settings > Accessibility > About Messages stay longer: opened a dialog
-- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
-- Settings > Language and region: **nothing happened**
-- Settings > Format: opened another app (com.android.chrome)
+- Settings > Make it yours: **nothing happened**
+- Settings > Accessibility: opened another app (com.android.chrome)
+- Settings > Language and region: opened a new screen
+- Settings > Language and region > Language, English: opened a dialog
+- Settings > Language and region > About Language: opened a dialog
+- Settings > Language and region > Region, As the phone: United States: opened a dialog
+- Settings > Language and region > About Region: opened a dialog
+- Settings > Language and region > Format: opened a new screen
+- Settings > Format: opened a new screen
+- Settings > Format > Units, Region default: Imperial: opened a dialog
+- Settings > Format > About Units: opened a dialog
+- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a dialog
+- Settings > Format > About Temperature: opened a dialog
+- Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
+- Settings > Format > About Currency: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > About Date format: opened a dialog
+- Settings > Format > Time format, Region default: 12-hour: opened a dialog
+- Settings > Format > About Time format: opened a dialog
+- Settings > Format > First day of the week, Region default: Sunday: opened a dialog
+- Settings > Format > About First day of the week: opened a dialog
 - Settings > Privacy and security: opened a new screen
 - Settings > Privacy and security > App lock, Off: opened a dialog
 - Settings > Privacy and security > About App lock: opened a dialog
@@ -99,9 +95,11 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.2.0 (2): changed something on the page
+- Settings > About > Version, 0.2.1 (3): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
@@ -109,7 +107,9 @@ Screen: tablet, 1600x2560, text 1x
 ## dark (true black)
 
 - Settings > Plenty Connect: opened a new screen
+- Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Accounts: opened a new screen
 - Settings > Categories: opened a new screen
@@ -119,15 +119,15 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Export activity as CSV: opened another app (com.google.android.documentsui)
 - Settings > Budget: opened a new screen
 - Settings > Permissions: opened a new screen
-- Settings > Make it yours: opened a new screen
-- Settings > Accessibility: opened a new screen
-- Settings > Language and region: **nothing happened**
-- Settings > Format: opened another app (com.android.chrome)
+- Settings > Make it yours: **nothing happened**
+- Settings > Accessibility: opened another app (com.android.chrome)
+- Settings > Language and region: opened a new screen
+- Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
 
 ## The icon on the home screen
 
-4 problems
+2 problems
 ```
