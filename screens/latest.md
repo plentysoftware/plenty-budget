@@ -1,26 +1,22 @@
 # screens: success
 
-- commit: 28639e279a1686092db353cfa622d96f339dc851
+- commit: 541625a8ac722b32f27014f81216b15bbdc41f15
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47988122991
-- time: 2026-12-08T05:20:05Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/48304526640
+- time: 2026-12-09T16:40:50Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Recycle bin: opened a new screen
-- Settings > Accounts: opened a new screen
-- Settings > Accounts > Add an account: opened a new screen
-- Settings > Categories: opened a new screen
 - Settings > Categories > Add a category: opened a new screen
 - Settings > Bills and pay: opened a new screen
 - Settings > Bills and pay > Add a bill or pay: opened a new screen
 - Settings > Savings goals: opened a new screen
 - Settings > Savings goals > Add a goal: opened a new screen
 - Settings > Bring in a statement: opened another app (com.google.android.documentsui)
-- Settings > Export activity as CSV: opened another app (com.google.android.documentsui)
+- Settings > Export activity as CSV: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Budget: opened a new screen
 - Settings > Budget > Ways of keeping track, Both: opened a dialog
 - Settings > Budget > About Ways of keeping track: opened a dialog
@@ -86,7 +82,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -99,9 +95,11 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.2.0 (2): changed something on the page
+- Settings > About > Version, 0.2.1 (3): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
@@ -109,7 +107,9 @@
 ## dark (true black)
 
 - Settings > Plenty Connect: opened a new screen
+- Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Accounts: opened a new screen
 - Settings > Categories: opened a new screen
