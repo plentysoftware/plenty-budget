@@ -1,17 +1,15 @@
 # screens-dim-dark: success
 
-- commit: 28639e279a1686092db353cfa622d96f339dc851
+- commit: 541625a8ac722b32f27014f81216b15bbdc41f15
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47988122991
-- time: 2026-12-08T04:52:10Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/48304526640
+- time: 2026-12-09T16:08:51Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
-w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
@@ -57,7 +55,7 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -78,9 +76,9 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/plenty-apps/commons/src/
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
 > Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:17:45 Redundant creation of Json format. Creating instances for each use can be slow.
-w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:25:50 Redundant creation of Json format. Creating instances for each use can be slow.
-w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:33:46 Redundant creation of Json format. Creating instances for each use can be slow.
+w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:20:45 Redundant creation of Json format. Creating instances for each use can be slow.
+w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:28:50 Redundant creation of Json format. Creating instances for each use can be slow.
+w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/plentysoftware/budget/BudgetApp.kt:36:46 Redundant creation of Json format. Creating instances for each use can be slow.
 
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
@@ -91,7 +89,7 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/app/src/main/kotlin/org/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796704740821.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796823202777.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/build/reports/problems/problems-report.html
 
@@ -101,7 +99,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 31s
+BUILD SUCCESSFUL in 1m 54s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
@@ -109,7 +107,9 @@ Screen: dim-dark, 1080x2400, text 1x
 ## dark (not true black)
 
 - Settings > Plenty Connect: opened a new screen
+- Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Accounts: opened a new screen
 - Settings > Categories: opened a new screen

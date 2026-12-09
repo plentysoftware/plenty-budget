@@ -50,32 +50,42 @@ Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Your data](shots/014-settings-your-data.png)  
+![Settings > Other ways to sync](shots/014-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
+
+- Settings > Other ways to sync: opened a new screen
+
+![Settings > Your data](shots/015-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Recycle bin](shots/015-settings-recycle-bin.png)  
+![Settings > Backups](shots/016-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+![Settings > Recycle bin](shots/017-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Accounts](shots/016-settings-accounts.png)  
+![Settings > Accounts](shots/018-settings-accounts.png)  
 Settings > Accounts
 
 - Settings > Accounts: opened a new screen
 
-![Settings > Categories](shots/017-settings-categories.png)  
+![Settings > Categories](shots/019-settings-categories.png)  
 Settings > Categories
 
 - Settings > Categories: opened a new screen
 
-![Settings > Bills and pay](shots/018-settings-bills-and-pay.png)  
+![Settings > Bills and pay](shots/020-settings-bills-and-pay.png)  
 Settings > Bills and pay
 
 - Settings > Bills and pay: opened a new screen
 
-![Settings > Savings goals](shots/019-settings-savings-goals.png)  
+![Settings > Savings goals](shots/021-settings-savings-goals.png)  
 Settings > Savings goals
 
 - Settings > Savings goals: opened a new screen
@@ -84,44 +94,44 @@ Settings > Savings goals
 
 - Settings > Export activity as CSV: opened another app (com.google.android.documentsui)
 
-![Settings > Budget](shots/020-settings-budget.png)  
+![Settings > Budget](shots/022-settings-budget.png)  
 Settings > Budget
 
 - Settings > Budget: opened a new screen
 
-![Settings > Permissions](shots/021-settings-permissions.png)  
+![Settings > Permissions](shots/023-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/022-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/024-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/023-settings-accessibility.png)  
+![Settings > Accessibility](shots/025-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/024-settings-language-and-region.png)  
+![Settings > Language and region](shots/026-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/025-settings-format.png)  
+![Settings > Format](shots/027-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/026-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/028-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/027-settings-about.png)  
+![Settings > About](shots/029-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -130,5 +140,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/028-app-drawer.png)  
+![app drawer](shots/030-app-drawer.png)  
 app drawer
