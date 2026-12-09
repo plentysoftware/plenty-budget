@@ -1,43 +1,15 @@
 # household-release: success
 
-- commit: 28639e279a1686092db353cfa622d96f339dc851
+- commit: 541625a8ac722b32f27014f81216b15bbdc41f15
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47988122996
-- time: 2026-12-08T05:08:25Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/48304526739
+- time: 2026-12-09T14:18:03Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :plenty-apps:commons:compileReleaseJavaWithJavac
-> Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
-> Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
-> Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
-
-> Task :app:compileFossReleaseKotlin
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
 > Task :app:compileFossReleaseJavaWithJavac
 > Task :app:mergeFossReleaseGeneratedProguardFiles
@@ -51,7 +23,7 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connec
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796705003131.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796824076409.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -61,7 +33,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 16s
+BUILD SUCCESSFUL in 3m 21s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -79,6 +51,17 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
 - Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 - Settings > Plenty Connect > Accounts, entries, bills, goals and plans: changed something on the page
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
+- Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone: opened a new screen
+- Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone: opened a dialog
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
+- Settings > Other ways to sync > Sync through a folder, Off > About Choose folder: opened a dialog
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: opened a dialog
+- Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files: opened a dialog
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
 - Settings > Your data: opened a new screen
 - Settings > Your data > Choose what to export: opened a dialog
 - Settings > Your data > About Choose what to export: opened a dialog
@@ -98,10 +81,27 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Your data > About Move to a new phone: opened a dialog
 - Settings > Your data > What's stored: opened a dialog
 - Settings > Your data > About What's stored: opened a dialog
+- Settings > Backups: opened a new screen
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+- Settings > Backups > About Backup folder: opened a dialog
+- Settings > Backups > Back up, Off: opened a dialog
+- Settings > Backups > About Back up: opened a dialog
+- Settings > Backups > Password for backups: opened a dialog
+- Settings > Backups > About Password for backups: opened a dialog
+- Settings > Backups > Also keep a copy on Plenty Connect: changed something on the page
+- Settings > Backups > About Also keep a copy on Plenty Connect: opened a dialog
+- Settings > Backups > Back up now, Never: changed something on the page
+- Settings > Backups > About Back up now: opened a dialog
 - Settings > Recycle bin: opened a new screen
 - Settings > Accounts: opened a new screen
 - Settings > Accounts > Add an account: opened a new screen
-- Settings > Accounts > Add an account > Colour: **nothing happened**
+- Settings > Accounts > Add an account > Colour 1 of 8, selected: **nothing happened**
+- Settings > Accounts > Add an account > Colour 2 of 8: changed something on the page
+- Settings > Accounts > Add an account > Colour 3 of 8: changed something on the page
+- Settings > Accounts > Add an account > Colour 4 of 8: changed something on the page
+- Settings > Accounts > Add an account > Colour 5 of 8: changed something on the page
+- Settings > Accounts > Add an account > Colour 6 of 8: changed something on the page
+- Settings > Accounts > Add an account > Colour 7 of 8: changed something on the page
 - Settings > Accounts > Add an account > Yes: changed something on the page
 - Settings > Accounts > Add an account > Save: changed something on the page
 - Settings > Categories: opened a new screen
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_rsJugg7e.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_rsJugg7e.", "removed", "dev_PVSC3lGw46dT"], ["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_PVSC3lGw.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_rsJugg7e.", "removed", "dev_PVSC3lGw46dT"], ["s1:mNDskcDCMdML4-8HHQe4F5oxUtVVIGKFvKCQNiTnDnoG6A-fqm56HSYI-1weoiIzTvJ4IuWi", "dev_PVSC3lGw.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:ZTQy_GvOnQnhrZQD1b2z4J00pJCVAHD1ASrGTmy3JOxtu9Ur269k4_s2ZxmNv0p30inWl61T", "dev_qo4zKXv2.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:ZTQy_GvOnQnhrZQD1b2z4J00pJCVAHD1ASrGTmy3JOxtu9Ur269k4_s2ZxmNv0p30inWl61T", "dev_qo4zKXv2.", "removed", "dev_L3AfNP3z5aPh"], ["s1:ZTQy_GvOnQnhrZQD1b2z4J00pJCVAHD1ASrGTmy3JOxtu9Ur269k4_s2ZxmNv0p30inWl61T", "dev_L3AfNP3z.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:ZTQy_GvOnQnhrZQD1b2z4J00pJCVAHD1ASrGTmy3JOxtu9Ur269k4_s2ZxmNv0p30inWl61T", "dev_qo4zKXv2.", "removed", "dev_L3AfNP3z5aPh"], ["s1:ZTQy_GvOnQnhrZQD1b2z4J00pJCVAHD1ASrGTmy3JOxtu9Ur269k4_s2ZxmNv0p30inWl61T", "dev_L3AfNP3z.", "on", null]], "records": {}}
 2 problems
 ```
