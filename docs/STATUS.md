@@ -45,7 +45,7 @@ Released: **0.2.1 (beta), Kotlin** (`main`). In progress: **0.21.0 (beta), rewri
 
 - `plenty_backup::csv` (the formula guard) is new on `budget-core`; Warranty's `csv.rs` should use it with its next update.
 - `budget-core` (aa69605) is ready to release as Plenty Core 0.17.0 once Budget's part 2 has used it; Recipes and Camera can read text with `plenty-ocr` from then.
-- The Check job's `two_phones_pair_sync_and_unpair` (plenty-sync's LAN test) failed on `budget-core`'s first pushes; nothing there was changed by Budget's pieces.
+- The Check job's `two_phones_pair_sync_and_unpair` (plenty-sync's LAN test) failed on two of `budget-core`'s pushes and passed on aa69605 with nothing changed there: it looks timing-dependent on GitHub's machines.
 
 ## For the Plenty Connect chat
 
