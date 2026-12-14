@@ -1,20 +1,16 @@
 # household-p3-budget-020-release: success
 
-- commit: 28639e279a1686092db353cfa622d96f339dc851
+- commit: f2c4637a8af36f205499e698a9d217ca8228c6fa
 - ref: p3-budget-020
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47982219710
-- time: 2026-12-08T04:19:26Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/49176414784
+- time: 2026-12-14T02:56:46Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -33,10 +29,14 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connec
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossReleaseKotlin
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:116:112 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:124:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:127:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
@@ -52,7 +52,7 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connec
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796702182342.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797215525388.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -62,7 +62,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 7s
+BUILD SUCCESSFUL in 4m 10s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:tjiL-9sMtC9DKxDCrVIX5d_5gifjd-sX8F6BFamW9ULvDwb_G51wXKk15Xk87X8oHErxGb5G", "dev_r65qecu6.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:tjiL-9sMtC9DKxDCrVIX5d_5gifjd-sX8F6BFamW9ULvDwb_G51wXKk15Xk87X8oHErxGb5G", "dev_r65qecu6.", "removed", "dev_AMIdYKb_a1xv"], ["s1:tjiL-9sMtC9DKxDCrVIX5d_5gifjd-sX8F6BFamW9ULvDwb_G51wXKk15Xk87X8oHErxGb5G", "dev_AMIdYKb_.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:tjiL-9sMtC9DKxDCrVIX5d_5gifjd-sX8F6BFamW9ULvDwb_G51wXKk15Xk87X8oHErxGb5G", "dev_r65qecu6.", "removed", "dev_AMIdYKb_a1xv"], ["s1:tjiL-9sMtC9DKxDCrVIX5d_5gifjd-sX8F6BFamW9ULvDwb_G51wXKk15Xk87X8oHErxGb5G", "dev_AMIdYKb_.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:alxcRyeLxRKDCwuRxCTX18ki5GlqEnygg-OyRAuzFML6PZfCrhBn4gWmoeu30S5y0_Dc31dA", "dev_WG4f4xFz.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:alxcRyeLxRKDCwuRxCTX18ki5GlqEnygg-OyRAuzFML6PZfCrhBn4gWmoeu30S5y0_Dc31dA", "dev_WG4f4xFz.", "removed", "dev_ejW8QOVCZDhf"], ["s1:alxcRyeLxRKDCwuRxCTX18ki5GlqEnygg-OyRAuzFML6PZfCrhBn4gWmoeu30S5y0_Dc31dA", "dev_ejW8QOVC.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:alxcRyeLxRKDCwuRxCTX18ki5GlqEnygg-OyRAuzFML6PZfCrhBn4gWmoeu30S5y0_Dc31dA", "dev_WG4f4xFz.", "removed", "dev_ejW8QOVCZDhf"], ["s1:alxcRyeLxRKDCwuRxCTX18ki5GlqEnygg-OyRAuzFML6PZfCrhBn4gWmoeu30S5y0_Dc31dA", "dev_ejW8QOVC.", "on", null]], "records": {}}
 2 problems
 ```
