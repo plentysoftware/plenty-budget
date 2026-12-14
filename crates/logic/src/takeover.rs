@@ -8,9 +8,11 @@
 use std::fs;
 use std::path::Path;
 
+use budget::record::Record;
 use budget::settings::{Settings, FILE};
+use budget::sync::{server_id, COLLECTION};
 use budget::takeover as old;
-use plenty_store::takeover::read_prefs;
+use plenty_store::takeover::{read_bin, read_prefs, BIN_FILE, MAIN_PREFS};
 use serde_json::{Map, Value};
 
 use crate::keep::{Kept, Problem};
@@ -29,10 +31,16 @@ pub struct Report {
     pub left_out: usize,
     /// Whether 0.2.1's settings were there.
     pub settings: bool,
+    /// Entries, bills and goals 0.2.1 had in the bin.
+    pub bin: usize,
 }
 
 fn prefs(dir: &Path) -> Option<Map<String, Value>> {
-    fs::read_to_string(dir.join("shared_prefs").join(format!("{FILE}.xml")))
+    named_prefs(dir, FILE)
+}
+
+fn named_prefs(dir: &Path, name: &str) -> Option<Map<String, Value>> {
+    fs::read_to_string(dir.join("shared_prefs").join(format!("{name}.xml")))
         .ok()
         .and_then(|x| read_prefs(&x).ok())
         .map(|m| m.into_iter().map(|(k, v)| (k, v.plain())).collect())
@@ -75,11 +83,40 @@ pub fn run(k: &mut Kept, phone: &dyn Phone) -> Result<Report, Problem> {
         k.state.settings = Settings::read(&p);
         report.settings = true;
     }
+    // the shared settings (look, region, screenshots, the bin) and App lock, as Plenty Core reads them for every app
+    if let Some(main) = named_prefs(&dir, MAIN_PREFS).filter(|m| !m.is_empty()) {
+        k.state.shared = plenty_ui::shared::Shared::from_prefs(&main);
+        k.state.lock = plenty_ui::lock::Lock::from_prefs(&main);
+    }
     k.state.took_over = true;
     k.save_all(phone.now())?;
+    // 0.2.1's bin entries of Budget's kinds, back in the bin with their dates
+    if let Ok(text) = fs::read_to_string(dir.join("files").join(BIN_FILE)) {
+        for e in read_bin(&text).unwrap_or_default() {
+            let (sid, data) = match old::from_bin(&e.kind, &e.data) {
+                Some(old::Binned::Txn(t)) => {
+                    (server_id(budget::record::Txn::KIND, &t.id), t.stored())
+                }
+                Some(old::Binned::Bill(r)) => (
+                    server_id(budget::record::Recurring::KIND, &r.id),
+                    r.stored(),
+                ),
+                Some(old::Binned::Goal(g)) => {
+                    (server_id(budget::record::Goal::KIND, &g.id), g.stored())
+                }
+                None => continue,
+            };
+            if k.store.get(COLLECTION, &sid)?.is_some() {
+                continue;
+            }
+            k.store.put(COLLECTION, &sid, Value::Object(data), e.at)?;
+            k.store.delete(COLLECTION, &sid, e.at)?;
+            report.bin += 1;
+        }
+    }
     phone.log(&format!(
-        "takeover: {} records, {} photos, {} missing, {} left out",
-        report.records, report.photos, report.missing, report.left_out
+        "takeover: {} records, {} photos, {} missing, {} left out, {} in the bin",
+        report.records, report.photos, report.missing, report.left_out, report.bin
     ));
     Ok(report)
 }
