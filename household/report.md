@@ -200,94 +200,91 @@ Settings > Your data > Move to a new phone > About From a file
 
 - Settings > Your data > Move to a new phone > About From a file: opened a dialog
 
-![Settings > Your data > Move to a new phone > Scan another phone's code](shots/041-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
-Settings > Your data > Move to a new phone > Scan another phone's code
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened another app (com.google.android.apps.nexuslauncher)
 
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
-
-![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/042-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
+![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/041-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
 Settings > Your data > Move to a new phone > About Scan another phone's code
 
 - Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
 
-![Settings > Your data > About Move to a new phone](shots/043-settings-your-data-about-move-to-a-new-phone.png)  
+![Settings > Your data > About Move to a new phone](shots/042-settings-your-data-about-move-to-a-new-phone.png)  
 Settings > Your data > About Move to a new phone
 
 - Settings > Your data > About Move to a new phone: opened a dialog
 
-![Settings > Your data > What's stored](shots/044-settings-your-data-what-s-stored.png)  
+![Settings > Your data > What's stored](shots/043-settings-your-data-what-s-stored.png)  
 Settings > Your data > What's stored
 
 - Settings > Your data > What's stored: opened a dialog
 
-![Settings > Your data > About What's stored](shots/045-settings-your-data-about-what-s-stored.png)  
+![Settings > Your data > About What's stored](shots/044-settings-your-data-about-what-s-stored.png)  
 Settings > Your data > About What's stored
 
 - Settings > Your data > About What's stored: opened a dialog
 
-![Settings > Backups](shots/046-settings-backups.png)  
+![Settings > Backups](shots/045-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
 - Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
 
-![Settings > Backups > About Backup folder](shots/047-settings-backups-about-backup-folder.png)  
+![Settings > Backups > About Backup folder](shots/046-settings-backups-about-backup-folder.png)  
 Settings > Backups > About Backup folder
 
 - Settings > Backups > About Backup folder: opened a dialog
 
-![Settings > Backups > Back up, Off](shots/048-settings-backups-back-up-off.png)  
+![Settings > Backups > Back up, Off](shots/047-settings-backups-back-up-off.png)  
 Settings > Backups > Back up, Off
 
 - Settings > Backups > Back up, Off: opened a dialog
 
-![Settings > Backups > About Back up](shots/049-settings-backups-about-back-up.png)  
+![Settings > Backups > About Back up](shots/048-settings-backups-about-back-up.png)  
 Settings > Backups > About Back up
 
 - Settings > Backups > About Back up: opened a dialog
 
-![Settings > Backups > Password for backups](shots/050-settings-backups-password-for-backups.png)  
+![Settings > Backups > Password for backups](shots/049-settings-backups-password-for-backups.png)  
 Settings > Backups > Password for backups
 
 - Settings > Backups > Password for backups: opened a dialog
 
-![Settings > Backups > About Password for backups](shots/051-settings-backups-about-password-for-backups.png)  
+![Settings > Backups > About Password for backups](shots/050-settings-backups-about-password-for-backups.png)  
 Settings > Backups > About Password for backups
 
 - Settings > Backups > About Password for backups: opened a dialog
 
 - Settings > Backups > Also keep a copy on Plenty Connect: changed something on the page
 
-![Settings > Backups > Also keep a copy on Plenty Connect (changed)](shots/052-settings-backups-also-keep-a-copy-on-plenty-connect-changed.png)  
+![Settings > Backups > Also keep a copy on Plenty Connect (changed)](shots/051-settings-backups-also-keep-a-copy-on-plenty-connect-changed.png)  
 Settings > Backups > Also keep a copy on Plenty Connect (changed)
 
-![Settings > Backups > About Also keep a copy on Plenty Connect](shots/053-settings-backups-about-also-keep-a-copy-on-plenty-connect.png)  
+![Settings > Backups > About Also keep a copy on Plenty Connect](shots/052-settings-backups-about-also-keep-a-copy-on-plenty-connect.png)  
 Settings > Backups > About Also keep a copy on Plenty Connect
 
 - Settings > Backups > About Also keep a copy on Plenty Connect: opened a dialog
 
 - Settings > Backups > Back up now, Never: changed something on the page
 
-![Settings > Backups > Back up now, Never (changed)](shots/054-settings-backups-back-up-now-never-changed.png)  
+![Settings > Backups > Back up now, Never (changed)](shots/053-settings-backups-back-up-now-never-changed.png)  
 Settings > Backups > Back up now, Never (changed)
 
-![Settings > Backups > About Back up now](shots/055-settings-backups-about-back-up-now.png)  
+![Settings > Backups > About Back up now](shots/054-settings-backups-about-back-up-now.png)  
 Settings > Backups > About Back up now
 
 - Settings > Backups > About Back up now: opened a dialog
 
-![Settings > Recycle bin](shots/056-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/055-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Accounts](shots/057-settings-accounts.png)  
+![Settings > Accounts](shots/056-settings-accounts.png)  
 Settings > Accounts
 
 - Settings > Accounts: opened a new screen
 
-![Settings > Accounts > Add an account](shots/058-settings-accounts-add-an-account.png)  
+![Settings > Accounts > Add an account](shots/057-settings-accounts-add-an-account.png)  
 Settings > Accounts > Add an account
 
 - Settings > Accounts > Add an account: opened a new screen
@@ -296,82 +293,77 @@ Settings > Accounts > Add an account
 
 - Settings > Accounts > Add an account > Colour 2 of 8: changed something on the page
 
-![Settings > Accounts > Add an account > Colour 2 of 8 (changed)](shots/059-settings-accounts-add-an-account-colour-2-of-8-changed.png)  
+![Settings > Accounts > Add an account > Colour 2 of 8 (changed)](shots/058-settings-accounts-add-an-account-colour-2-of-8-changed.png)  
 Settings > Accounts > Add an account > Colour 2 of 8 (changed)
 
 - Settings > Accounts > Add an account > Colour 3 of 8: changed something on the page
 
-![Settings > Accounts > Add an account > Colour 3 of 8 (changed)](shots/060-settings-accounts-add-an-account-colour-3-of-8-changed.png)  
+![Settings > Accounts > Add an account > Colour 3 of 8 (changed)](shots/059-settings-accounts-add-an-account-colour-3-of-8-changed.png)  
 Settings > Accounts > Add an account > Colour 3 of 8 (changed)
 
 - Settings > Accounts > Add an account > Colour 4 of 8: changed something on the page
 
-![Settings > Accounts > Add an account > Colour 4 of 8 (changed)](shots/061-settings-accounts-add-an-account-colour-4-of-8-changed.png)  
+![Settings > Accounts > Add an account > Colour 4 of 8 (changed)](shots/060-settings-accounts-add-an-account-colour-4-of-8-changed.png)  
 Settings > Accounts > Add an account > Colour 4 of 8 (changed)
 
 - Settings > Accounts > Add an account > Colour 5 of 8: changed something on the page
 
-![Settings > Accounts > Add an account > Colour 5 of 8 (changed)](shots/062-settings-accounts-add-an-account-colour-5-of-8-changed.png)  
+![Settings > Accounts > Add an account > Colour 5 of 8 (changed)](shots/061-settings-accounts-add-an-account-colour-5-of-8-changed.png)  
 Settings > Accounts > Add an account > Colour 5 of 8 (changed)
 
 - Settings > Accounts > Add an account > Colour 6 of 8: changed something on the page
 
-![Settings > Accounts > Add an account > Colour 6 of 8 (changed)](shots/063-settings-accounts-add-an-account-colour-6-of-8-changed.png)  
+![Settings > Accounts > Add an account > Colour 6 of 8 (changed)](shots/062-settings-accounts-add-an-account-colour-6-of-8-changed.png)  
 Settings > Accounts > Add an account > Colour 6 of 8 (changed)
 
 - Settings > Accounts > Add an account > Colour 7 of 8: changed something on the page
 
-![Settings > Accounts > Add an account > Colour 7 of 8 (changed)](shots/064-settings-accounts-add-an-account-colour-7-of-8-changed.png)  
+![Settings > Accounts > Add an account > Colour 7 of 8 (changed)](shots/063-settings-accounts-add-an-account-colour-7-of-8-changed.png)  
 Settings > Accounts > Add an account > Colour 7 of 8 (changed)
 
 - Settings > Accounts > Add an account > Yes: changed something on the page
 
-![Settings > Accounts > Add an account > Yes (changed)](shots/065-settings-accounts-add-an-account-yes-changed.png)  
+![Settings > Accounts > Add an account > Yes (changed)](shots/064-settings-accounts-add-an-account-yes-changed.png)  
 Settings > Accounts > Add an account > Yes (changed)
 
 - Settings > Accounts > Add an account > Save: changed something on the page
 
-![Settings > Accounts > Add an account > Save (changed)](shots/066-settings-accounts-add-an-account-save-changed.png)  
+![Settings > Accounts > Add an account > Save (changed)](shots/065-settings-accounts-add-an-account-save-changed.png)  
 Settings > Accounts > Add an account > Save (changed)
 
-![Settings > Categories](shots/067-settings-categories.png)  
+![Settings > Categories](shots/066-settings-categories.png)  
 Settings > Categories
 
 - Settings > Categories: opened a new screen
 
-![Settings > Categories > Add a category](shots/068-settings-categories-add-a-category.png)  
+![Settings > Categories > Add a category](shots/067-settings-categories-add-a-category.png)  
 Settings > Categories > Add a category
 
 - Settings > Categories > Add a category: opened a new screen
 
 - Settings > Categories > Add a category > ✓ Spending: **nothing happened**
 
-![Settings > Categories > Add a category > Money in](shots/069-settings-categories-add-a-category-money-in.png)  
+![Settings > Categories > Add a category > Money in](shots/068-settings-categories-add-a-category-money-in.png)  
 Settings > Categories > Add a category > Money in
 
 - Settings > Categories > Add a category > Money in: opened a new screen
 
-![Settings > Categories > Add a category > Recycle bin](shots/070-settings-categories-add-a-category-recycle-bin.png)  
-Settings > Categories > Add a category > Recycle bin
-
-- Settings > Categories > Add a category > Recycle bin: opened a new screen
-
-![Settings > Categories > Add a category > Accounts](shots/071-settings-categories-add-a-category-accounts.png)  
+![Settings > Categories > Add a category > Accounts](shots/069-settings-categories-add-a-category-accounts.png)  
 Settings > Categories > Add a category > Accounts
 
 - Settings > Categories > Add a category > Accounts: opened a new screen
 
-![Settings > Categories > Add a category > Categories](shots/072-settings-categories-add-a-category-categories.png)  
+![Settings > Categories > Add a category > Categories](shots/070-settings-categories-add-a-category-categories.png)  
 Settings > Categories > Add a category > Categories
 
 - Settings > Categories > Add a category > Categories: opened a new screen
 
-![Settings > Categories > Add a category > Bills and pay](shots/073-settings-categories-add-a-category-bills-and-pay.png)  
+![Settings > Categories > Add a category > Bills and pay](shots/071-settings-categories-add-a-category-bills-and-pay.png)  
 Settings > Categories > Add a category > Bills and pay
 
 - Settings > Categories > Add a category > Bills and pay: opened a new screen
 
-![Settings > Categories > Add a category > Savings goals](shots/074-settings-categories-add-a-category-savings-goals.png)  
+![Settings > Categories > Add a category > Savings goals](shots/072-settings-categories-add-a-category-savings-goals.png)  
 Settings > Categories > Add a category > Savings goals
 
 - Settings > Categories > Add a category > Savings goals: opened a new screen
@@ -380,44 +372,44 @@ Settings > Categories > Add a category > Savings goals
 
 - Settings > Categories > Add a category > Export activity as CSV: opened another app (com.google.android.documentsui)
 
-![Settings > Categories > Add a category > Budget](shots/075-settings-categories-add-a-category-budget.png)  
+![Settings > Categories > Add a category > Budget](shots/073-settings-categories-add-a-category-budget.png)  
 Settings > Categories > Add a category > Budget
 
 - Settings > Categories > Add a category > Budget: opened a new screen
 
-![Settings > Categories > Add a category > Permissions](shots/076-settings-categories-add-a-category-permissions.png)  
+![Settings > Categories > Add a category > Permissions](shots/074-settings-categories-add-a-category-permissions.png)  
 Settings > Categories > Add a category > Permissions
 
 - Settings > Categories > Add a category > Permissions: opened a new screen
 
-![Settings > Categories > Add a category > Make it yours](shots/077-settings-categories-add-a-category-make-it-yours.png)  
+![Settings > Categories > Add a category > Make it yours](shots/075-settings-categories-add-a-category-make-it-yours.png)  
 Settings > Categories > Add a category > Make it yours
 
 - Settings > Categories > Add a category > Make it yours: opened a new screen
 
-![Settings > Categories > Add a category > Accessibility](shots/078-settings-categories-add-a-category-accessibility.png)  
+![Settings > Categories > Add a category > Accessibility](shots/076-settings-categories-add-a-category-accessibility.png)  
 Settings > Categories > Add a category > Accessibility
 
 - Settings > Categories > Add a category > Accessibility: opened a new screen
 
-![Settings > Categories > Add a category > Language and region](shots/079-settings-categories-add-a-category-language-and-region.png)  
+![Settings > Categories > Add a category > Language and region](shots/077-settings-categories-add-a-category-language-and-region.png)  
 Settings > Categories > Add a category > Language and region
 
 - Settings > Categories > Add a category > Language and region: opened a new screen
 
-![Settings > Categories > Add a category > Format](shots/080-settings-categories-add-a-category-format.png)  
+![Settings > Categories > Add a category > Format](shots/078-settings-categories-add-a-category-format.png)  
 Settings > Categories > Add a category > Format
 
 - Settings > Categories > Add a category > Format: opened a new screen
 
-![Settings > Categories > Add a category > Privacy and security](shots/081-settings-categories-add-a-category-privacy-and-security.png)  
+![Settings > Categories > Add a category > Privacy and security](shots/079-settings-categories-add-a-category-privacy-and-security.png)  
 Settings > Categories > Add a category > Privacy and security
 
 - Settings > Categories > Add a category > Privacy and security: opened a new screen
 
 - Settings > Categories > Add a category > Help: opened another app (com.android.chrome)
 
-![Settings > Categories > Add a category > About](shots/082-settings-categories-add-a-category-about.png)  
+![Settings > Categories > Add a category > About](shots/080-settings-categories-add-a-category-about.png)  
 Settings > Categories > Add a category > About
 
 - Settings > Categories > Add a category > About: opened a new screen
@@ -426,35 +418,35 @@ Settings > Categories > Add a category > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:8uXxl9AK3wYyXo9aFa1qLZ2Xu8sEkjfvA_1i-zVy1EZ4xKMtsAi-9EheB2_yUK2ymiLRLZNg", "dev_kTJhMe7-.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:wWJWI9BvzJ0v_EIgyx51q-2ID4P6olpBFx51l7Tqy2r9X8t67jHFrc2pU6aCcSNxjWGXzx8Q", "dev_2umEeVH-.", "on", null]], "records": {}}
 
-![reinstalled: first open 1](shots/083-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/081-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/084-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/082-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/085-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/083-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/086-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/084-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:8uXxl9AK3wYyXo9aFa1qLZ2Xu8sEkjfvA_1i-zVy1EZ4xKMtsAi-9EheB2_yUK2ymiLRLZNg", "dev_kTJhMe7-.", "removed", "dev_Y0hpZ7rNdXzG"], ["s1:8uXxl9AK3wYyXo9aFa1qLZ2Xu8sEkjfvA_1i-zVy1EZ4xKMtsAi-9EheB2_yUK2ymiLRLZNg", "dev_Y0hpZ7rN.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:wWJWI9BvzJ0v_EIgyx51q-2ID4P6olpBFx51l7Tqy2r9X8t67jHFrc2pU6aCcSNxjWGXzx8Q", "dev_2umEeVH-.", "removed", "dev_8Oa8Zrj601PJ"], ["s1:wWJWI9BvzJ0v_EIgyx51q-2ID4P6olpBFx51l7Tqy2r9X8t67jHFrc2pU6aCcSNxjWGXzx8Q", "dev_8Oa8Zrj6.", "on", null]], "records": {}}
 
-![reinstalled: main screen](shots/087-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/085-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/088-plenty-connect-page.png)  
+![Plenty Connect page](shots/086-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/089-left-plenty-connect.png)  
+![left Plenty Connect](shots/087-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/090-join-screen.png)  
+![join screen](shots/088-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:8uXxl9AK3wYyXo9aFa1qLZ2Xu8sEkjfvA_1i-zVy1EZ4xKMtsAi-9EheB2_yUK2ymiLRLZNg", "dev_kTJhMe7-.", "removed", "dev_Y0hpZ7rNdXzG"], ["s1:8uXxl9AK3wYyXo9aFa1qLZ2Xu8sEkjfvA_1i-zVy1EZ4xKMtsAi-9EheB2_yUK2ymiLRLZNg", "dev_Y0hpZ7rN.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:wWJWI9BvzJ0v_EIgyx51q-2ID4P6olpBFx51l7Tqy2r9X8t67jHFrc2pU6aCcSNxjWGXzx8Q", "dev_2umEeVH-.", "removed", "dev_8Oa8Zrj601PJ"], ["s1:wWJWI9BvzJ0v_EIgyx51q-2ID4P6olpBFx51l7Tqy2r9X8t67jHFrc2pU6aCcSNxjWGXzx8Q", "dev_8Oa8Zrj6.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -472,5 +464,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.21.3 on port 8787, data in /tmp/household-hyIVtR
+Plenty Connect 0.30.2 on port 8787, data in /tmp/household-KLdj08
 ```
