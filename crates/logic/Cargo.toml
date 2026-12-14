@@ -1,6 +1,6 @@
 [package]
 name = "budget-logic"
-description = "Plenty Budget's app logic without screens: what's kept in Plenty Core's store, the takeover of 0.2.1, the changes people make (with the bin and Undo), bills put down when due, all testable on a computer through the Phone trait"
+description = "Plenty Budget's app logic without screens: what's kept in Plenty Core's store, the takeover of 0.2.1, the changes people make (with the bin and Undo), Check receipt, what each screen shows, bill reminders and Mark paid, Plenty Connect's round with photos, Your data, Backups, Other ways to sync, Budget's Settings pages, the widget and shortcuts, all testable on a computer through the Phone trait"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,6 +11,10 @@ jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bun
 serde_json = { version = "1", features = ["preserve_order"] }
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
 plenty-model = { path = "../../plenty-core/crates/plenty-model" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync" }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
 
 [dev-dependencies]
 tempfile = "3"
