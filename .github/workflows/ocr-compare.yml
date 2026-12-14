@@ -37,10 +37,14 @@ jobs:
           (cd plenty-core && cargo build -q -p plenty-ocr --example read)
           plenty-core/target/debug/examples/read models work/*.jpg
           python3 tools/tess_prepare.py work/*.jpg
-          for f in work/*.jpg; do tesseract "$f.tess.png" "$f.tesseract" -l eng --tessdata-dir tessdata --psm 3 2>/dev/null; done
+          # 0.2.1's own setting (PSM auto), and Tesseract's best for a receipt (one block of text) for fairness
+          for f in work/*.jpg; do
+            tesseract "$f.tess.png" "$f.tesseract" -l eng --tessdata-dir tessdata --psm 3 2>/dev/null
+            tesseract "$f.tess.png" "$f.tesseract-psm6" -l eng --tessdata-dir tessdata --psm 6 2>/dev/null
+          done
       - name: Score both through Budget's receipt reader
         run: |
-          cargo run -q -p budget --example ocr_score -- work ocrs tesseract > ocr-compare.md
+          cargo run -q -p budget --example ocr_score -- work ocrs tesseract tesseract-psm6 > ocr-compare.md
           cat ocr-compare.md >> "$GITHUB_STEP_SUMMARY"
           tail -4 ocr-compare.md
       - uses: actions/upload-artifact@v4

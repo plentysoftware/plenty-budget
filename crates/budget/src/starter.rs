@@ -1,8 +1,8 @@
-//! First open's accounts and the starting categories (handover §5.1 C1, §9.6, §5.12): the tick-box list (Bills,
-//! Spending and Savings ticked, Investments not, then any written in), the accounts it makes with their fixed ids so
+//! First open's accounts and the starting categories (handover §5.1 C1, §9.6, §5.12): the tick-box list's own rows
+//! (Bills, Spending and Savings ticked, Investments not; Write your own and its rules are Plenty Core's
+//! `plenty_ui::setup::TickList`, whose rows come back here as [`Choice`]s), the accounts it makes with their fixed ids so
 //! two phones never make two of each, and the categories added once after them, ids and names exactly as 0.2.1.
 
-use crate::ids::Ids;
 use crate::record::{Account, Category, MONEY_IN};
 
 /// The colours new accounts take, in order (ARGB).
@@ -51,28 +51,6 @@ pub fn choices() -> Vec<Choice> {
         c("a_savings", "fo_savings", "fo_saving", true),
         c("a_investments", "fo_investments", "fo_saving", false),
     ]
-}
-
-/// Write your own: adds `name` ticked, or says why not ("You've already got one called Lexi.").
-pub fn add_own(list: &mut Vec<Choice>, name: &str, ids: &mut Ids) -> Result<(), String> {
-    let n = name.trim();
-    if n.is_empty() {
-        return Err(crate::words::w("fo_type_name"));
-    }
-    if list
-        .iter()
-        .any(|c| c.name.to_lowercase() == n.to_lowercase())
-    {
-        return Err(crate::words::fill("fo_already", &[n]));
-    }
-    list.push(Choice {
-        id: ids.next("a"),
-        name: crate::json::take(n, 100),
-        line: crate::words::w("fo_your_own"),
-        ticked: true,
-        own: true,
-    });
-    Ok(())
 }
 
 /// The colour for an account made now: the palette's next one not yet in use (else round again).
@@ -183,6 +161,7 @@ pub fn categories(accounts: &[Account], now_ms: i64) -> Vec<Category> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ids::Ids;
 
     #[test]
     fn the_list_starts_with_three_ticked() {
@@ -195,18 +174,14 @@ mod tests {
         assert_eq!(l[1].line, "Counts towards Left to spend");
     }
 
-    #[test]
-    fn write_your_own_once_each() {
-        let mut l = choices();
-        let mut ids = Ids::new(b"x");
-        assert!(add_own(&mut l, "Lexi", &mut ids).is_ok());
-        assert_eq!(
-            add_own(&mut l, " lexi ", &mut ids),
-            Err("You've already got one called lexi.".into())
-        );
-        assert!(add_own(&mut l, "  ", &mut ids).is_err());
-        assert!(l[4].ticked && l[4].own && l[4].id.starts_with("a_"));
-        assert_eq!(l[4].line, "Your own");
+    fn own(name: &str, ids: &mut Ids) -> Choice {
+        Choice {
+            id: ids.next("a"),
+            name: name.into(),
+            line: crate::words::w("fo_your_own"),
+            ticked: true,
+            own: true,
+        }
     }
 
     // DataTest.starterBudgetStyle, with C1's list
@@ -214,7 +189,7 @@ mod tests {
     fn accounts_and_categories_as_0_2_1() {
         let mut l = choices();
         let mut ids = Ids::new(b"x");
-        add_own(&mut l, "Lexi", &mut ids).unwrap();
+        l.push(own("Lexi", &mut ids));
         let a = accounts(&l, 5).unwrap();
         assert_eq!(
             a.iter().map(|a| a.name.as_str()).collect::<Vec<_>>(),
