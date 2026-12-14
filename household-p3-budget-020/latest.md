@@ -1,25 +1,21 @@
 # household-p3-budget-020: success
 
-- commit: 28639e279a1686092db353cfa622d96f339dc851
+- commit: f2c4637a8af36f205499e698a9d217ca8228c6fa
 - ref: p3-budget-020
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47982219710
-- time: 2026-12-08T04:17:41Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/49176414784
+- time: 2026-12-14T04:40:58Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -40,6 +36,10 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connec
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
 > Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:116:112 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:124:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:127:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
@@ -52,7 +52,7 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connec
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796702118164.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797221810528.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -62,7 +62,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 55s
+BUILD SUCCESSFUL in 2m 16s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:SKr5nWp_WFl6gXzEA2jUJaLAFrth7xEfilakSKTBSFV1CntFUdDFPjWBT_tNf6fhVoGmPiAD", "dev_K545LXvU.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:SKr5nWp_WFl6gXzEA2jUJaLAFrth7xEfilakSKTBSFV1CntFUdDFPjWBT_tNf6fhVoGmPiAD", "dev_K545LXvU.", "removed", "dev_dpgVmS71hJCy"], ["s1:SKr5nWp_WFl6gXzEA2jUJaLAFrth7xEfilakSKTBSFV1CntFUdDFPjWBT_tNf6fhVoGmPiAD", "dev_dpgVmS71.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:SKr5nWp_WFl6gXzEA2jUJaLAFrth7xEfilakSKTBSFV1CntFUdDFPjWBT_tNf6fhVoGmPiAD", "dev_K545LXvU.", "removed", "dev_dpgVmS71hJCy"], ["s1:SKr5nWp_WFl6gXzEA2jUJaLAFrth7xEfilakSKTBSFV1CntFUdDFPjWBT_tNf6fhVoGmPiAD", "dev_dpgVmS71.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:WDDykiEHDxzruj11qZoB6Ehi6GAFInoS8J5eXTHGS4KvyuNTaFGnqSRlNKMG31bcn4QodPuR", "dev_DB0YoJ9s.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:WDDykiEHDxzruj11qZoB6Ehi6GAFInoS8J5eXTHGS4KvyuNTaFGnqSRlNKMG31bcn4QodPuR", "dev_DB0YoJ9s.", "removed", "dev_p15GCcGsFPKn"], ["s1:WDDykiEHDxzruj11qZoB6Ehi6GAFInoS8J5eXTHGS4KvyuNTaFGnqSRlNKMG31bcn4QodPuR", "dev_p15GCcGs.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:WDDykiEHDxzruj11qZoB6Ehi6GAFInoS8J5eXTHGS4KvyuNTaFGnqSRlNKMG31bcn4QodPuR", "dev_DB0YoJ9s.", "removed", "dev_p15GCcGsFPKn"], ["s1:WDDykiEHDxzruj11qZoB6Ehi6GAFInoS8J5eXTHGS4KvyuNTaFGnqSRlNKMG31bcn4QodPuR", "dev_p15GCcGs.", "on", null]], "records": {}}
 2 problems
 ```
