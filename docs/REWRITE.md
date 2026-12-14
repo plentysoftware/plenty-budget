@@ -1,7 +1,7 @@
 # Plenty Budget in Rust: the inventory
 
 The definition of done (design handover 1.1.0 §10), ticked against the new app. **E** = the engine has the rule
-(`crates/budget`, tested); a full tick waits for the screen (part 2) and the Pixel check (part 3).
+(`crates/budget`, tested); **L** = the app logic has it (`crates/logic`, tested through a fake phone); a full tick waits for the screen (part 2) and the Pixel check (part 3).
 
 ## Screens
 
@@ -29,13 +29,13 @@ The definition of done (design handover 1.1.0 §10), ticked against the new app.
 - [ ] Ways of keeping track: Every dollar, Budget sheet, Both · E
 - [ ] Monthly (start day 1 to 28) or fortnightly periods; rollover · E
 - [ ] Receipts: take or pick a photo, read on the phone, items and suggested categories, check the total, duplicate check, one grouped entry set, the photo kept (switch), in backups and on the server · E (rules); the reader is Plenty Core's `ocr`
-- [ ] Bills and pay: repeats, puts itself down or waits under Coming up, transfers too · E
+- [ ] Bills and pay: repeats, puts itself down or waits under Coming up, transfers too · E · L (put down on open)
 - [ ] Savings goals: target, saving account, saved so far, a date, done · E
 - [ ] Insights: week, month or year; in, out, put aside; by category (donut and list) and by account · E
 - [ ] Bring in CSV, QIF, OFX; export CSV · E (OFX 1 and 2; Plenty Core's formula guard)
 - [ ] Your data: choose what to export and import, Transfer between devices, Budget's own backup file · E (the file both ways)
 - [ ] Backups (scheduled, password, copy on Plenty Connect)
-- [ ] Recycle bin for entries, bills and goals
+- [ ] Recycle bin for entries, bills and goals · L (the store's bin, Undo, brought back whole and sent again)
 - [ ] Plenty Connect sync (collection `budget`, photos by hash, settings copy); Other ways to sync · E (record shapes, laying changes over, deletes, plans' duplicates)
 - [ ] Left to spend widget
 - [ ] App lock, Hide from screenshots, What leaves this phone
@@ -58,10 +58,10 @@ The definition of done (design handover 1.1.0 §10), ticked against the new app.
 
 ## The takeover (§9.1)
 
-- [ ] `files/budget/*.json` read once with their `meta` · E (vector: 0.2.1's shapes, written back byte for byte)
+- [ ] `files/budget/*.json` read once with their `meta` · E (vector: 0.2.1's shapes, written back byte for byte) · L (into the store, once; old files only read)
 - [ ] `*.unreadable` left and named in What's stored · E (unreadable files listed)
-- [ ] `plenty_budget` settings · E (0.2.1's reading rules)
+- [ ] `plenty_budget` settings · E (0.2.1's reading rules) · L (from `shared_prefs/plenty_budget.xml`)
 - [ ] Bin kinds `budget_txn`, `budget_bill`, `budget_goal` · E
-- [ ] Photos checked against their names · E
+- [ ] Photos checked against their names · E · L (moved into the store by hash)
 
 **Permissions:** camera, post notifications, internet (Plenty Connect only), the shared ones. **Notifications:** bill reminders. **Widgets:** Left to spend. **Shortcuts:** `add`, `scan`.

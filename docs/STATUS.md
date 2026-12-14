@@ -7,7 +7,7 @@ Released: **0.2.1 (beta), Kotlin** (`main`). In progress: **0.21.0 (beta), rewri
 ## The Rust rewrite (branch `rust`)
 
 - **15 Dec:** the outline (`docs/20261215 Plenty Budget Rust outline 1.0.0.md`, also in the inbox) was written, and work went straight ahead on the family's earlier answers (Declan asleep, "keep flowing when the answers exist").
-- **Part 1 (15 Dec):** the engine (`crates/budget`), Plenty Core's pieces (branch `budget-core`), then `crates/logic`.
+- **Part 1 (15 Dec, done):** the engine (`crates/budget`, 116 tests: 0.2.1's 80 as vectors plus the handover's new rules); Plenty Core's pieces on `budget-core` (`plenty-ocr`, setup steps, period switcher, donut and bars, palette and colours, swatches, time row, two icons, CSV guard, `files::asset`; sample screens); `crates/logic` started (what's kept, the takeover, the bin with Undo, bills on open; 6 tests through a fake phone); the OCR comparison (workflow OCR compare).
 - **Part 2:** the app (`crates/app`), `android/`, workflows, GitHub's APK. **Part 3:** the Pixel 9a check, then the release.
 - `docs/REWRITE.md` is the inventory (handover §10) with ticks.
 
@@ -24,13 +24,28 @@ Released: **0.2.1 (beta), Kotlin** (`main`). In progress: **0.21.0 (beta), rewri
 - 15 Dec: S3's line compares a week with "the week before" and a year with the year before by its number ("$38 less than 2025").
 - 15 Dec: a written-in account at first open takes the first palette colour no ticked account has (with Bills, Spending and Savings ticked: #D2566B).
 
+- 15 Dec: text reading is Plenty Core's `plenty-ocr` (`ocrs`, pure Rust), not Tesseract. On 15 made-up receipts through Budget's receipt reader: totals 14 of 15 and items 53 of 60 (`ocrs`), against 0 of 15 and 9 of 60 for Tesseract as 0.2.1 runs it, and 10 of 15 and 52 of 60 for Tesseract on one block. Real receipts are part 3's first check. Reason: Standard §4.4, and it reads better.
+- 15 Dec: the receipt reader mends two text-reader slips at a price before reading (a price stuck to its word, "TOTAL51.47"; a point read as a space, "24 00", only on a line with letters and no other price). Every 0.2.1 vector still passes.
+- 15 Dec: what's kept lives in Plenty Core's store, collection `budget`, each record under its server id with 0.2.1's fields and `meta`; entries, bills and goals in the bin are the store's bin (30 days); photos are the store's files by hash; `budget-app.json` beside it. Reason: as Warranty; 0.2.1's shapes unchanged on the server.
+- 15 Dec: the takeover keeps each record's sync details and the deletes still to send, moves photos in only when they match their names (one that doesn't is fetched by the next sync), and reads `plenty_budget.xml` with Plenty Core's reader; 0.2.1's files are only read.
+- 15 Dec (people may notice): the first delete explains the bin once in a Plenty dialog, then "Moved to the bin · Undo" (handover §4 #9, Standard §6.5); no "Delete …?" question anywhere (answer 36).
+- 15 Dec (as every Rust app, people may notice): About follows Plenty Core's family order (Privacy is not last), and the Recycle bin row has a › (family review, the bin is a page).
+- 15 Dec: Investments' colour #7A5CA8 and the reminder time 6:00 pm are built as the handover suggests (§15).
+
 ## Held (waiting for Declan's go)
 
-- None yet.
+- Choose what to export and import's **Settings** and **Plenty Connect details** ticks (handover §7.5): suggested and to be built as Warranty's (held there too): Budget's exports and Transfer carry the records and photos, and settings travel through Plenty Core's settings copy. A settings file inside Budget's own export would be new.
+
+## Before release
+
+- `cargo deny` over the new crates (`ocrs`, `rten` and their parts) and credit them in About and the README; credit the text reader's models (robertknight/ocrs-models) with their licence, checked then.
+- Part 3 first: real receipts (Woolworths, Coles, Bunnings, a petrol station) photographed on the Pixel 9a and read by the debug build; reading time and memory there.
 
 ## For the Plenty Core chat
 
 - `plenty_backup::csv` (the formula guard) is new on `budget-core`; Warranty's `csv.rs` should use it with its next update.
+- `budget-core` (aa69605) is ready to release as Plenty Core 0.17.0 once Budget's part 2 has used it; Recipes and Camera can read text with `plenty-ocr` from then.
+- The Check job's `two_phones_pair_sync_and_unpair` (plenty-sync's LAN test) failed on `budget-core`'s first pushes; nothing there was changed by Budget's pieces.
 
 ## For the Plenty Connect chat
 
