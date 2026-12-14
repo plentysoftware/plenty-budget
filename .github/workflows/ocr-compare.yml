@@ -1,0 +1,51 @@
+name: OCR compare
+# Plenty Core's text reader (ocrs, pure Rust) against 0.2.1's (Tesseract 5 with tessdata_fast 4.1.0, PSM auto, after
+# 0.2.1's grey and contrast step), on the made-up receipts in plenty-core/crates/plenty-ocr/tests/receipts, each
+# reader's text put through Budget's own receipt reader and scored (crates/budget/examples/ocr_score.rs). The table
+# is in the run's summary and its "ocr-compare" file.
+on:
+  workflow_dispatch:
+  push:
+    branches: [rust]
+    paths: ['plenty-core', 'crates/budget/src/receipt.rs', 'crates/budget/examples/ocr_score.rs', 'tools/tess_prepare.py', '.github/workflows/ocr-compare.yml']
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            plenty-core -> target
+      - name: Tesseract 5 and 0.2.1's language file (tessdata_fast 4.1.0, checked against 0.2.1's pin)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr python3-pil > /dev/null
+          tesseract --version | head -1
+          mkdir -p tessdata
+          curl -sSfL -o tessdata/eng.traineddata https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/eng.traineddata
+          echo "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2  tessdata/eng.traineddata" | sha256sum -c -
+      - name: ocrs's models (pinned in plenty-ocr)
+        run: plenty-core/tools/ocr-models.sh models
+      - name: Read every picture with both
+        run: |
+          rustup toolchain install stable --profile minimal
+          mkdir -p work && cp plenty-core/crates/plenty-ocr/tests/receipts/* work/
+          (cd plenty-core && cargo build -q -p plenty-ocr --example read)
+          plenty-core/target/debug/examples/read models work/*.jpg
+          python3 tools/tess_prepare.py work/*.jpg
+          for f in work/*.jpg; do tesseract "$f.tess.png" "$f.tesseract" -l eng --tessdata-dir tessdata --psm 3 2>/dev/null; done
+      - name: Score both through Budget's receipt reader
+        run: |
+          cargo run -q -p budget --example ocr_score -- work ocrs tesseract > ocr-compare.md
+          cat ocr-compare.md >> "$GITHUB_STEP_SUMMARY"
+          tail -4 ocr-compare.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr-compare
+          path: |
+            ocr-compare.md
+            work/*.txt
