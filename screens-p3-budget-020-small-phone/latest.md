@@ -1,9 +1,9 @@
 # screens-p3-budget-020-small-phone: success
 
-- commit: 28639e279a1686092db353cfa622d96f339dc851
+- commit: f2c4637a8af36f205499e698a9d217ca8228c6fa
 - ref: p3-budget-020
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47982219895
-- time: 2026-12-08T04:34:26Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/49176414902
+- time: 2026-12-14T06:27:04Z
 
 ## Errors
 ```
@@ -86,7 +86,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
