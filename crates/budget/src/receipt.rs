@@ -58,6 +58,8 @@ struct Patterns {
     named: Regex,
     code: Regex,
     times: Regex,
+    stuck: Regex,
+    spaced: Regex,
 }
 
 // every pattern here is fixed and built by the tests, so it can't fail on a phone
@@ -80,6 +82,8 @@ fn p() -> &'static Patterns {
         named: re(r"(?i)\b(\d{1,2})\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s*(\d{4}|\d{2})\b"),
         code: re(r"^\s*\d{4,}\s+"),
         times: re(r"^\s*\d+\s*[xX@]\s*\$?[\d.,]*\s*"),
+        stuck: re(r"([A-Za-z])(-?\$?\d{1,5}[.,]\d{2}\s*-?\s*[A-Za-z]{0,2})$"),
+        spaced: re(r"^(.*[A-Za-z].*\s\$?\d{1,5}) (\d{2}\s*-?\s*[A-Za-z]{0,2})$"),
     })
 }
 
@@ -87,7 +91,7 @@ fn p() -> &'static Patterns {
 pub fn parse(text: &str, today: Date) -> Parsed {
     let lines: Vec<String> = text
         .lines()
-        .map(|l| l.split_whitespace().collect::<Vec<_>>().join(" "))
+        .map(|l| mend(&l.split_whitespace().collect::<Vec<_>>().join(" ")))
         .filter(|l| !l.is_empty())
         .collect();
     Parsed {
@@ -96,6 +100,17 @@ pub fn parse(text: &str, today: Date) -> Parsed {
         total: total(&lines),
         items: items(&lines),
     }
+}
+
+/// Two slips a phone's text reader makes at a price, mended before reading: a price stuck to the word before it
+/// ("TOTAL51.47") and a point read as a space ("GARDEN HOSE 24 00"), the second only on a line with letters and no
+/// other price.
+pub fn mend(line: &str) -> String {
+    let a = p().stuck.replace(line, "$1 $2").to_string();
+    if p().price.is_match(&a) {
+        return a;
+    }
+    p().spaced.replace(&a, "$1.$2").to_string()
 }
 
 fn shop(lines: &[String]) -> String {
@@ -558,6 +573,22 @@ CHANGE                  0.00";
         let r = parse("Hello\nThank you for shopping", today());
         assert!(r.items.is_empty());
         assert_eq!(r.total, None);
+    }
+
+    #[test]
+    fn a_text_reader_s_slips_are_mended() {
+        assert_eq!(mend("TOTAL51.47"), "TOTAL 51.47");
+        assert_eq!(mend("APPLES PINK LADY5.50"), "APPLES PINK LADY 5.50");
+        assert_eq!(mend("GARDEN HOSE 20M 24 00"), "GARDEN HOSE 20M 24.00");
+        assert_eq!(mend("BANANAS 1 2KG 4 20"), "BANANAS 1 2KG 4.20");
+        assert_eq!(mend("ABN 88 000 014 675"), "ABN 88 000 014 675");
+        assert_eq!(mend("07/12/2026 10 41"), "07/12/2026 10 41");
+        assert_eq!(mend("MILK 2L 3.40"), "MILK 2L 3.40");
+        let r = parse(
+            "BUNNINGS\nHOSE 24 00\nTOTAL24.00",
+            jiff::civil::date(2026, 12, 7),
+        );
+        assert_eq!((r.items.len(), r.total), (1, Some(2400)));
     }
 
     #[test]
