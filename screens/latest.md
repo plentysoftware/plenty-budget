@@ -1,9 +1,9 @@
 # screens: success
 
-- commit: 541625a8ac722b32f27014f81216b15bbdc41f15
+- commit: 5a5eb2c1de836a052a0b7fdb2cc64374969cc4a7
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/48304526640
-- time: 2026-12-09T16:40:50Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/49176127760
+- time: 2026-12-14T05:38:29Z
 
 ## Errors
 ```
@@ -16,7 +16,7 @@
 - Settings > Savings goals: opened a new screen
 - Settings > Savings goals > Add a goal: opened a new screen
 - Settings > Bring in a statement: opened another app (com.google.android.documentsui)
-- Settings > Export activity as CSV: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Export activity as CSV: opened another app (com.google.android.documentsui)
 - Settings > Budget: opened a new screen
 - Settings > Budget > Ways of keeping track, Both: opened a dialog
 - Settings > Budget > About Ways of keeping track: opened a dialog
@@ -82,7 +82,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog

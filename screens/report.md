@@ -221,7 +221,7 @@ Settings > Savings goals > Add a goal
 
 - Settings > Bring in a statement: opened another app (com.google.android.documentsui)
 
-- Settings > Export activity as CSV: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Export activity as CSV: opened another app (com.google.android.documentsui)
 
 ![Settings > Budget](shots/047-settings-budget.png)  
 Settings > Budget
@@ -539,10 +539,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/09/2026](shots/109-settings-format-date-format-region-default-12-09-2026.png)  
-Settings > Format > Date format, Region default: 12/09/2026
+![Settings > Format > Date format, Region default: 12/14/2026](shots/109-settings-format-date-format-region-default-12-14-2026.png)  
+Settings > Format > Date format, Region default: 12/14/2026
 
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/110-settings-format-about-date-format.png)  
 Settings > Format > About Date format
