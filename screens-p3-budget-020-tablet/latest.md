@@ -1,9 +1,9 @@
 # screens-p3-budget-020-tablet: success
 
-- commit: 28639e279a1686092db353cfa622d96f339dc851
+- commit: f2c4637a8af36f205499e698a9d217ca8228c6fa
 - ref: p3-budget-020
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/47982219895
-- time: 2026-12-08T04:29:00Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/49176414902
+- time: 2026-12-14T06:05:58Z
 
 ## Errors
 ```
