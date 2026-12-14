@@ -1,0 +1,9 @@
+{
+  "about": "0.2.1's words the design handover rewords on purpose (§4 #10, §7.5), each under its 0.2.1 name.",
+  "words": {
+    "sc_intro": "Take a photo of the receipt or pick one from your photos. Budget reads it on this phone, finds the items and suggests categories.",
+    "im_import_info": "CSV, QIF or OFX, from your bank or another app. Adds only what isn't here yet.",
+    "im_export_info": "A spreadsheet of every entry. It has no password, so keep it safe.",
+    "bd_carried": "%1$s includes %2$s carried over"
+  }
+}

@@ -1,0 +1,20 @@
+[package]
+name = "budget"
+description = "Plenty Budget's engine: money in whole cents, periods, repeats, the ledger and the sheet, statements (CSV, QIF, OFX 1 and 2), the receipt reader's rules, the records and their takeover, Plenty Connect's record shapes, import and export, and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+regex = { version = "1", default-features = false, features = ["std", "unicode-perl", "unicode-case"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# the pure-Rust deflate for zip (as Plenty Core's plenty-crypto)
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+sha2 = "0.10"
+base64 = "0.22"
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+
+[lints]
+workspace = true
