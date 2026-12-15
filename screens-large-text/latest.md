@@ -1,9 +1,9 @@
 # screens-large-text: success
 
-- commit: 5a5eb2c1de836a052a0b7fdb2cc64374969cc4a7
+- commit: 8f9c39f84817772279d307c9d058bf1320fdf9bf
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/49176127760
-- time: 2026-12-14T02:31:09Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/49455067441
+- time: 2026-12-15T04:11:47Z
 
 ## Errors
 ```
@@ -82,7 +82,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -95,7 +95,7 @@
 - Settings > Privacy and security > About Hide from screenshots: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.2.1 (3): changed something on the page
+- Settings > About > Version, 0.21.0 (4): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
