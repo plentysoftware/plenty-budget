@@ -232,7 +232,7 @@ pub fn whats_stored(k: &Kept) -> String {
             "ws_photos",
             b.named_photos().iter().filter(|h| k.has_photo(h)).count() as i64,
         ),
-        format!("{} · {binned}", w("plenty_bin_title")),
+        format!("{} · {binned}", w("plenty_bin")),
     ];
     for f in &k.state.unreadable {
         lines.push(fill("ws_unreadable", &[f]));

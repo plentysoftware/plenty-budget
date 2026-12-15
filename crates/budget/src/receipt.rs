@@ -221,18 +221,32 @@ fn total(lines: &[String]) -> Option<i64> {
 
 fn items(lines: &[String]) -> Vec<Line> {
     let mut out: Vec<Line> = Vec::new();
+    // a line with a name and no price, for a priced line under it that has no name of its own: a petrol receipt's
+    // "PUMP 3 UNLEADED 91" over "38.52L @ 189.9  73.15" (the Pixel check, 15 Dec 2026)
+    let mut above: Option<String> = None;
     for l in lines {
-        let Some(cents) = price_of(l) else { continue };
+        let Some(cents) = price_of(l) else {
+            let letters = l.chars().filter(|c| c.is_alphabetic()).count();
+            above = (letters >= 3 && !p().skip.is_match(l) && !p().header_skip.is_match(l))
+                .then(|| l.clone());
+            continue;
+        };
+        let named_above = above.take();
         if p().skip.is_match(l) && !p().discount.is_match(l) {
             continue;
         }
         let raw = name_of(l);
         let a = p().code.replace(raw, "");
         let b = p().times.replace(&a, "");
-        let name = b.trim_matches(|c| matches!(c, ' ' | '-' | '*' | '.' | ':' | '$'));
-        if name.chars().filter(|c| c.is_alphabetic()).count() < 2 {
-            continue;
-        }
+        let own = b.trim_matches(|c| matches!(c, ' ' | '-' | '*' | '.' | ':' | '$'));
+        let name: &str = if own.chars().filter(|c| c.is_alphabetic()).count() < 2 {
+            match named_above.as_deref() {
+                Some(n) if cents > 0 => n.trim(),
+                _ => continue,
+            }
+        } else {
+            own
+        };
         if cents < 0 {
             // a discount takes money off the item above it
             if let Some(last) = out.last_mut() {
@@ -272,7 +286,7 @@ pub fn category_for(shop: &str) -> &'static str {
         "c_groceries"
     } else if has(&[
         "bp ", "shell", "ampol", "caltex", "7-eleven", "7 eleven", "united", "liberty", "puma",
-        "petrol",
+        "petrol", "fuel", "servo",
     ]) {
         "c_petrol"
     } else if has(&[
@@ -494,6 +508,27 @@ pub fn row_line(txns: &[&Txn], account_name: impl Fn(&str) -> String) -> String 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_line_named_above() {
+        let text = "SERVO FUEL\n12/12/2026 07:48\nPUMP 3 UNLEADED 91\n38.52L @ 189.9 73.15\nCOFFEE LARGE 5.50\nTOTAL 78.65\n";
+        let r = parse(text, jiff::civil::date(2026, 12, 15));
+        assert_eq!(
+            r.items
+                .iter()
+                .map(|l| (l.name.as_str(), l.cents))
+                .collect::<Vec<_>>(),
+            vec![("Pump 3 Unleaded 91", 7315), ("Coffee Large", 550)]
+        );
+        // a heading over a priced line that has its own name stays a heading
+        let r = parse(
+            "MILK 2L 3.40\nFRUIT AND VEG\nBANANAS 1.1KG 4.18\n",
+            jiff::civil::date(2026, 12, 15),
+        );
+        assert_eq!(r.items.len(), 2);
+        let r = parse("DOG BISCUITS 3KG 18.00\n", jiff::civil::date(2026, 12, 15));
+        assert_eq!(r.items.first().map(|l| l.cents), Some(1800));
+    }
     use jiff::civil::date as day;
 
     const SAMPLE: &str = "WOOLWORTHS CANBERRA

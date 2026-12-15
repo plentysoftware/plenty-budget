@@ -194,6 +194,7 @@ pub(crate) fn open_entry(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone, 
     });
     show_entry(win, st, phone);
     win.set_screen(6);
+    st.form_print = form_print(win, st);
 }
 
 fn show_entry(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone) {
@@ -271,9 +272,10 @@ fn show_entry(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone) {
         w("bd_category").into()
     });
     win.set_e_categories(strings(cat_names));
+    // More… (its id is "") is never the chosen one, even with no category yet
     win.set_e_category(
         cats.iter()
-            .position(|c| *c == e.t.category)
+            .position(|c| !c.is_empty() && *c == e.t.category)
             .map_or(-1, |i| i as i32),
     );
     win.set_e_date(
@@ -288,6 +290,8 @@ fn show_entry(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone) {
         .into(),
     );
     let e = st.entry.as_ref();
+    win.set_e_new(e.is_some_and(|e| e.new));
+    win.set_w_sign(st.style(phone).symbol.clone().into());
     win.set_e_save(
         w(
             match (e.is_some_and(|e| e.new), e.map(|e| e.t.kind.as_str())) {
@@ -426,6 +430,7 @@ pub(crate) fn open_account(
     swatches(win, a.colour);
     st.edit = Some(Edit::Account(a));
     win.set_screen(14);
+    st.form_print = form_print(win, st);
 }
 
 fn open_category(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone, id: Option<String>) {
@@ -472,6 +477,7 @@ fn open_category(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone, id: Opti
     );
     st.edit = Some(Edit::Category(c, ids_));
     win.set_screen(15);
+    st.form_print = form_print(win, st);
 }
 
 fn open_bill(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone, id: Option<String>) {
@@ -513,9 +519,24 @@ fn open_bill(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone, id: Option<S
     st.edit = Some(Edit::Bill(r, Vec::new()));
     show_bill(win, st, phone);
     win.set_screen(16);
+    st.form_print = form_print(win, st);
 }
 
 fn show_bill(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    // the account chips and the switch live on the screen until Save: carry them into the bill before it's drawn
+    // again (picking a category, a repeat or a day put the account back as it was; the Pixel check)
+    if let Some(Edit::Bill(r, ids_)) = st.edit.as_mut() {
+        if !ids_.is_empty() {
+            let chip = |i: i32| usize::try_from(i).ok().and_then(|i| ids_.get(i)).cloned();
+            if let Some(a) = chip(win.get_bi_from()) {
+                r.account = a;
+            }
+            if let Some(a) = chip(win.get_bi_to()) {
+                r.to_account = a;
+            }
+            r.auto = win.get_bi_auto();
+        }
+    }
     let accounts: Vec<(String, String)> = st
         .t()
         .book
@@ -618,6 +639,61 @@ fn open_goal(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone, id: Option<S
     });
     st.edit = Some(Edit::Goal(g, ids_));
     win.set_screen(17);
+    st.form_print = form_print(win, st);
+}
+
+/// What the open form holds now: its record as chosen so far and every box's words. Back compares it with what it
+/// held when it opened and asks "Save your changes?" when they differ (Standard §6.4).
+pub(crate) fn form_print(win: &BudgetWindow, st: &Ui) -> String {
+    match win.get_screen() {
+        6 => {
+            let Some(e) = st.entry.as_ref() else {
+                return String::new();
+            };
+            format!(
+                "{}|{}|{}|{}|{}|{}|{}",
+                e.t.kind,
+                e.t.account,
+                e.t.to_account,
+                e.t.category,
+                e.t.date,
+                win.get_e_amount().trim(),
+                win.get_e_note().trim()
+            )
+        }
+        14..=17 => {
+            format!(
+                "{:?}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}",
+                st.edit,
+                win.get_ac_name().trim(),
+                win.get_ac_start().trim(),
+                win.get_ac_purpose().trim(),
+                win.get_ac_daily(),
+                win.get_ac_saving(),
+                win.get_ac_colour(),
+                win.get_ca_name().trim(),
+                win.get_ca_kind(),
+                win.get_ca_account(),
+                win.get_bi_title().trim(),
+                win.get_bi_amount().trim(),
+                win.get_bi_from(),
+                win.get_bi_to(),
+                win.get_bi_auto(),
+                win.get_bi_note().trim(),
+                win.get_go_name().trim(),
+                win.get_go_target().trim(),
+                win.get_go_saved().trim(),
+                win.get_go_done(),
+            ) + &format!("|{}", win.get_go_account())
+        }
+        _ => String::new(),
+    }
+}
+
+fn leave_entry(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    st.entry = None;
+    crate::screens::show_main(win, st, phone);
+    win.set_screen(0);
 }
 
 fn back_to_list(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone) {
@@ -1000,9 +1076,19 @@ pub(crate) fn wire(win: &BudgetWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
     });
     on!(win, st, phone, on_e_back, || {
         let mut s = st.borrow_mut();
-        s.entry = None;
-        crate::screens::show_main(&win, &mut s, phone.as_ref());
-        win.set_screen(0);
+        if form_print(&win, &s) != s.form_print {
+            win.set_f_asking(true);
+            return;
+        }
+        leave_entry(&win, &mut s, phone.as_ref());
+    });
+    on!(win, st, phone, on_form_thrown, || {
+        let mut s = st.borrow_mut();
+        match win.get_screen() {
+            6 => leave_entry(&win, &mut s, phone.as_ref()),
+            12 => crate::receipts::leave_check(&win, &mut s, phone.as_ref()),
+            _ => back_to_list(&win, &mut s, phone.as_ref()),
+        }
     });
     on!(win, st, phone, on_e_kind_chosen, |i| {
         let mut s = st.borrow_mut();
@@ -1094,6 +1180,10 @@ pub(crate) fn wire(win: &BudgetWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
     });
     on!(win, st, phone, on_f_back, || {
         let mut s = st.borrow_mut();
+        if form_print(&win, &s) != s.form_print {
+            win.set_f_asking(true);
+            return;
+        }
         back_to_list(&win, &mut s, phone.as_ref());
     });
     on!(win, st, phone, on_f_save, || {
