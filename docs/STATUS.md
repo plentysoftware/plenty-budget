@@ -7,7 +7,7 @@ Released: **0.2.1 (beta), Kotlin** (`main`). In progress: **0.21.0 (beta), rewri
 ## The Rust rewrite (branch `rust`)
 
 - **Part 1 (15 Dec, done):** the outline (`docs/20261215 Plenty Budget Rust outline 1.0.0.md`), the engine (`crates/budget`, 116 tests), Plenty Core's pieces on `budget-core`, the OCR comparison.
-- **Part 2 (15 Dec, done):** `crates/logic` finished (21 tests: Plenty Connect's round with photos, Your data, Backups, Other ways to sync, Settings pages, Check receipt, the screens in words, reminders and Mark paid, the widget and shortcuts); `crates/app` (every screen of handover §5 and §7, built for Android); `android/` (0.2.1's names kept); Build (fmt, clippy, tests, licences, Android clippy, three debug APKs with the text reader's models) and Release as Warranty's. `docs/REWRITE.md` has the ticks (**A** = in the app).
+- **Part 2 (15 Dec, done):** `crates/logic` finished (15 tests: Plenty Connect's round with photos, Your data, Backups, Other ways to sync, Settings pages, Check receipt, the screens in words, reminders and Mark paid, the widget and shortcuts); `crates/app` (every screen of handover §5 and §7, built for Android); `android/` (0.2.1's names kept); Build (fmt, clippy, tests, licences, Android clippy, three debug APKs with the text reader's models) and Release as Warranty's. `docs/REWRITE.md` has the ticks (**A** = in the app).
 - **Part 3:** the Pixel 9a check (real receipts first), fixes, Plenty Core released with Budget's pieces, then 0.21.0 (beta).
 
 ## Decisions made for Declan
