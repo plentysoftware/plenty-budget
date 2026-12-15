@@ -2,14 +2,15 @@
 
 ## Version
 
-Released: **0.2.1 (beta), Kotlin** (`main`). In progress: **0.21.0 (beta), rewritten in Rust** on branch `rust`, VERSION_CODE 4 (APKs 41, 42, 43). Plenty Core at `budget-core` 6fc784a (0.16.1 merged in; Budget's pieces not merged to main, not released).
+Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), on `main` and `rust`, VERSION_CODE 4 (APKs 41, 42, 43), on **Plenty Core 0.17.0** (8fb511d, Budget's pieces released). Before it: 0.2.1 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
 - **Part 1 (15 Dec, done):** the outline (`docs/20261215 Plenty Budget Rust outline 1.0.0.md`), the engine (`crates/budget`, 116 tests), Plenty Core's pieces on `budget-core`, the OCR comparison.
 - **Part 2 (15 Dec, done):** `crates/logic` finished (15 tests: Plenty Connect's round with photos, Your data, Backups, Other ways to sync, Settings pages, Check receipt, the screens in words, reminders and Mark paid, the widget and shortcuts); `crates/app` (every screen of handover §5 and §7, built for Android); `android/` (0.2.1's names kept); Build (fmt, clippy, tests, licences, Android clippy, three debug APKs with the text reader's models) and Release as Warranty's. `docs/REWRITE.md` has the ticks (**A** = in the app).
 - **Part 3 (15 Dec, the Pixel 9a check, done):** GitHub's debug APK checked on the Pixel with made-up data (below); 19 things fixed on `rust` and 5 on Plenty Core's `budget-core` (Check green). Screenshots in `the inbox/4-Apps/Budget/20261215 Budget 0.21.0 Pixel screenshots/`.
-- **Next:** Declan tries real receipts (Woolworths, Coles, Bunnings, a petrol station); Plenty Core released with Budget's pieces and the submodule moved to it; then 0.21.0 (beta).
+- **Released (15 Dec):** Plenty Core 0.17.0 with Budget's pieces, the submodule moved to it, then 0.21.0 (beta) to GitHub, F-Droid and the website.
+- **Next:** Declan tries real receipts (Woolworths, Coles, Bunnings, a petrol station) and the click-tests on the card; anything they find goes in 0.21.1.
 
 ## Checked on the Pixel 9a (15 Dec, part 3)
 
@@ -20,6 +21,7 @@ Released: **0.2.1 (beta), Kotlin** (`main`). In progress: **0.21.0 (beta), rewri
 
 ## Decisions made for Declan
 
+- 15 Dec: **released 0.21.0 before real shop receipts were tried**, as a beta, because made-up receipts read 54 of 60 items and Check receipt flags any that don't add up; Declan keeps flowing through the apps. People may notice: an odd item on a real receipt missing until 0.21.1.
 - Part 1's (15 Dec): version 0.21.0 (answer 73); workspace as Warranty's; Core's CSV guard; our own OFX, CSV and QIF readers; records laid over and unknown fields kept; Where it went's five and Other; S3's "week before"; colours for written-in accounts; `ocrs` not Tesseract; the store's `budget` collection and bin; the takeover; the bin explained once; About's family order; Investments #7A5CA8, reminders 6:00 pm.
 - Declan's yes, 15 Dec: part 1's decisions (`ocrs` as the receipt reader, version 0.21.0), and Choose what to export and import's **Settings** and **Plenty Connect details** ticks built as suggested: Budget's file and Transfer carry the records and photos, settings travel through Plenty Core's settings copy (as Warranty).
 - **The text reader's models are CC BY-SA 4.0** (they inherit Google Research's HierText dataset's licence; part 1 said MIT or Apache-2.0, which is only their code's). CC BY-SA 4.0 goes one way into GPL-3.0, so they ship in the APK, credited in About and the README in the words their author asks for. Plenty Core's note is fixed on `budget-core`.
