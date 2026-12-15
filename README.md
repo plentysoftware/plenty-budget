@@ -41,17 +41,18 @@ Plenty Budget is a simple, fully manual income and spending app. You type it in 
 ## What it does
 
 - **Five tabs**: Home, Activity, Scan, Budget and Insights, in a coloured bar at the bottom. Settings is the cog at the top right.
-- **Several accounts**: split your money the way you do (Bills, Spending, Savings, a pet, anything). Every expense belongs to an account, and everything is broken down by account and by category.
-- **Left to spend**: this month (or fortnight) at a glance, with what you can spend each day.
+- **Several accounts**: split your money the way you do. Pick Bills, Spending, Savings or Investments when you start, and write in as many of your own as you like. Every expense belongs to an account, and everything is broken down by account and by category.
+- **Left to spend**: this month (or fortnight) at a glance, with what you can spend each day and a bar showing how much of the plan is used. Also a home-screen widget.
 - **Budget sheet**: plan an amount for each category and account, see Plan, Spent and Left, and tap any number to change it. Monthly or fortnightly, with unspent money rolling over if you like.
 - **Keep track your way**: log every dollar, fill in a budget sheet like a spreadsheet, or both.
-- **Receipts**: scan or pick a receipt photo, and Budget reads it on the phone (nothing is sent anywhere to be read), finds the items and suggests categories. Save it as one expense, or split it by category and account.
-- **Bills and regular payments**: bills and pay that repeat, paid by themselves or as reminders, with what is coming up.
+- **Receipts**: scan or pick a receipt photo (up to four for a long one), and Budget reads it on the phone (nothing is sent anywhere to be read), finds the items and suggests categories. Each item can go to its own category and account.
+- **Bills and regular payments**: bills and pay that repeat, put down by themselves or waiting for you, with a reminder the evening before and Mark paid right on the notification.
 - **Savings goals**: set a target, and put money aside towards it.
-- **Insights**: week, month or year, where it went, by category and by account.
-- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link, and share an account (a joint bills account, say) with the people you choose.
+- **Insights**: week, month or year, where it went, by category and by account, with a one-line summary.
+- **Several at once**: hold an entry in Activity to select more, then delete them, change their category or move them to another account.
+- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link: your budget, your receipts and their photos, and your settings. Only you can see them there.
 - **Your other phone**: keep Budget in step with your other phone without a server, or through a folder.
-- **Your data** and **Backups**: export and import with tick boxes (the full backup, CSV, QIF and OFX, and bring in files from other apps), move to a new phone over Wi-Fi, and automatic backups to a folder.
+- **Your data** and **Backups**: Budget's own backup file both ways, bring in CSV, QIF and OFX statements from your bank or another app (only what isn't there yet), export a CSV, transfer to a new phone over Wi-Fi, and automatic backups to a folder.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern), and Hide from screenshots, which also keeps your money out of the recent-apps preview.
 
@@ -94,7 +95,7 @@ On Home, it is what is left of what you planned for your day-to-day account (Spe
 <details>
 <summary><b>How do I scan a receipt?</b></summary>
 
-Open **Scan**, hold the receipt flat and steady, and tap the button (or turn on Auto capture in Settings). Budget reads it on the phone, shows the shop, date, total and items, and checks that they add up. Tap an item's category to change it, then save it as one expense or split by category. Budget keeps the photo with the receipt (tap a recent receipt to see it). It is in your backups and, if you join Plenty Connect, on your own server, where only you can open it. To keep no photos, turn off **Keep receipt photos** in Settings, under Budget.
+Open **Scan** and tap **Take a photo** (or **Choose a photo**). Lay the receipt flat on a dark table in good light. Budget finds the receipt's edges (drag a corner if it needs it), reads it on the phone, shows the shop, date, total and items, and checks that they add up. Tap an item's category or account to change it; a long receipt can take up to four photos. Save puts down one expense per item, together as one receipt. Budget keeps the photo with the receipt (tap a recent receipt to see it). It is in your backups and, if you join Plenty Connect, on your own server, where only you can open it. To keep no photos, turn off **Keep receipt photos** in Settings › Keeping track.
 
 </details>
 
@@ -314,17 +315,28 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-budget/iss
 
 ## Build
 
+Plenty Budget is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core), with Slint for its screens. The Build workflow (`.github/workflows/build.yml`) is the recipe:
+
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-budget
 cd plenty-budget
-./gradlew :app:assembleFossDebug
+cargo test --workspace
+sh plenty-core/tools/ocr-models.sh android/app/src/main/assets
+cd crates/app && cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release && cd ../..
+./gradlew -p android assembleDebug
 ```
+
+The text reader's two models are fetched by `ocr-models.sh` and checked against their pinned SHA-256; they're never kept in the repo.
 
 ## Credits
 
-Built on Plenty To Do's structure and [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0). The budget ideas (envelope and tracking budgets, rollover, goals) come from [Actual Budget](https://actualbudget.org/), [Ivy Wallet](https://github.com/Ivy-Apps/ivy-wallet) and [Cashew](https://github.com/jameskokoska/Cashew); Budget uses their ideas, not their code. Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
+Built in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) (GPL-3.0). The budget ideas (envelope and tracking budgets, rollover, goals) come from [Actual Budget](https://actualbudget.org/), [Ivy Wallet](https://github.com/Ivy-Apps/ivy-wallet) and [Cashew](https://github.com/jameskokoska/Cashew); Budget uses their ideas, not their code.
 
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
+With thanks to [Slint](https://slint.dev/) (GPL-3.0), [jiff](https://github.com/BurntSushi/jiff) (MIT or Unlicense), serde_json, regex, zip, flate2, sha2, base64, image, ureq and rustls (each MIT or Apache-2.0), zxing-android-embedded (Apache-2.0), and [ocrs and rten](https://github.com/robertknight/ocrs) by Robert Knight (MIT or Apache-2.0), which read receipts on the phone.
+
+Ocrs models (https://github.com/robertknight/ocrs-models), trained on the HierText dataset by Google Research. Licensed under CC BY-SA 4.0.
+
+And the libraries in every Plenty app: [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
 ## Privacy
 
