@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names, icon colour and widget words Android shows, the only words Android needs outside Rust -->
+<resources>
+    <string name="app_name">Plenty Budget</string>
+    <string name="app_home_name">Budget</string>
+    <string name="settings">Settings</string>
+    <string name="bd_left_to_spend">Left to spend</string>
+    <string name="bd_widget_desc">What is left to spend this period.</string>
+    <string name="bd_widget_open">Open Budget to start</string>
+    <color name="budget_icon_background">#FF6E1F33</color>
+</resources>

@@ -1,0 +1,173 @@
+//! What's kept, once for the whole process: the screens, the bill reminders and Mark paid, the widget, files handed
+//! in and the background jobs all share one copy behind a lock, so a change in one is never lost to another. A hook
+//! that changes something asks the open screen (if any) to show it again.
+
+use std::cell::RefCell;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
+
+use budget_logic::connect::{self, Server};
+use budget_logic::keep::Kept;
+use budget_logic::phone::Phone;
+use plenty_sync::Client;
+use serde_json::Value;
+
+static KEPT: OnceLock<Arc<Mutex<Kept>>> = OnceLock::new();
+
+/// Where it's kept: `files/budget-rs` (beside 0.2.1's `files/budget`, which stays untouched), or a folder of its own
+/// on a computer.
+fn dir_of(files: Option<&Path>) -> PathBuf {
+    match files {
+        Some(f) => f.join("budget-rs"),
+        None => std::env::temp_dir().join("plenty-budget-computer"),
+    }
+}
+
+/// The process's copy of what's kept, opened (and taken over from 0.2.1) the first time.
+pub fn kept(files: Option<&Path>, phone: &dyn Phone) -> Arc<Mutex<Kept>> {
+    KEPT.get_or_init(|| {
+        let dir = dir_of(files);
+        let mut k = match Kept::open(&dir) {
+            Ok(k) => k,
+            Err(_) => {
+                // a store that can't be opened (a full phone): a fresh one beside it, the old one left alone
+                let spare = dir.with_extension("spare");
+                match Kept::open(&spare) {
+                    Ok(k) => k,
+                    Err(_) => {
+                        phone.log("kept: nothing could be opened");
+                        std::process::abort();
+                    }
+                }
+            }
+        };
+        if let Err(p) = budget_logic::takeover::run(&mut k, phone) {
+            phone.log(&format!("takeover: stopped ({} words)", p.0.len()));
+        }
+        Arc::new(Mutex::new(k))
+    })
+    .clone()
+}
+
+/// Locks it (a lock poisoned by a crash elsewhere is still used: what's in it is whole).
+pub fn lock(k: &Mutex<Kept>) -> MutexGuard<'_, Kept> {
+    k.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+thread_local! {
+    static HOOKED: RefCell<Option<Box<dyn Fn()>>> = const { RefCell::new(None) };
+}
+
+/// The open screen's way of showing what a hook changed (set by `run`).
+pub fn on_hooked(f: Box<dyn Fn()>) {
+    HOOKED.with(|h| *h.borrow_mut() = Some(f));
+}
+
+/// Something changed away from the screen: show it again, if the app is open.
+pub fn refresh_ui() {
+    let _ = slint::invoke_from_event_loop(|| {
+        HOOKED.with(|h| {
+            if let Some(f) = h.borrow().as_ref() {
+                f();
+            }
+        });
+    });
+}
+
+/// A phone for work away from the screen that needs only the time (leaving the server).
+pub struct Quiet {
+    /// The phone's zone.
+    pub zone: String,
+    /// Now (ms).
+    pub now: i64,
+}
+
+impl Phone for Quiet {
+    fn now(&self) -> i64 {
+        self.now
+    }
+    fn zone(&self) -> String {
+        self.zone.clone()
+    }
+    fn seed(&self) -> Vec<u8> {
+        self.now.to_le_bytes().to_vec()
+    }
+    fn app_dir(&self) -> Option<PathBuf> {
+        None
+    }
+}
+
+/// plenty-sync's client as a round's server. A server's refusal keeps its code in front (`unknown-collection: …`),
+/// so the round can tell an older server from a problem.
+pub struct ClientServer<'a>(pub &'a Client);
+
+fn said(e: plenty_sync::error::SyncError) -> String {
+    if budget::sync::UNKNOWN.contains(&e.code.as_str()) {
+        format!("{}: {}", e.code, e.message)
+    } else {
+        e.message
+    }
+}
+
+impl Server for ClientServer<'_> {
+    fn call(&self, method: &str, path: &str, body: Option<&Value>) -> Result<Value, String> {
+        self.0.call(method, path, body).map_err(said)
+    }
+    fn upload(&self, bytes: &[u8], mime: &str) -> Result<String, String> {
+        let v = self.0.upload("/api/v1/files", bytes, mime).map_err(said)?;
+        Ok(v.get("hash")
+            .and_then(Value::as_str)
+            .map(str::to_string)
+            .unwrap_or_else(|| budget::photos::hash(bytes)))
+    }
+    fn download(&self, path: &str) -> Result<Vec<u8>, String> {
+        self.0.download(path).map_err(said)
+    }
+    fn person(&self) -> Option<String> {
+        self.0.person_id()
+    }
+    fn hello(&self) -> Option<Value> {
+        self.0.hello().ok()
+    }
+}
+
+/// Budget's settings as the settings copy on Plenty Connect sees them.
+struct SettingsCopy(Arc<Mutex<Kept>>);
+
+impl plenty_sync::settings_copy::SettingsFile for SettingsCopy {
+    fn settings_json(&self) -> Value {
+        budget_logic::data::settings_json(&lock(&self.0))
+    }
+    fn take_copy(&self, settings: &Value) {
+        let mut t = lock(&self.0);
+        budget_logic::data::take_settings(&mut t, settings);
+    }
+}
+
+/// One whole sync with Plenty Connect: the round, the settings copy, then the widget. Returns the problem in
+/// words, if any.
+pub fn sync(
+    phone: &dyn Phone,
+    client: &Client,
+    k: &Arc<Mutex<Kept>>,
+    forced: bool,
+) -> Option<String> {
+    if !client.is_joined() {
+        return None;
+    }
+    let result = {
+        let mut t = lock(k);
+        connect::round(&mut t, phone, &ClientServer(client), forced)
+    };
+    if result.is_ok() && lock(k).state.own.send_settings {
+        let copy = SettingsCopy(k.clone());
+        let _ = client.settings_copy(&copy);
+    }
+    let mut t = lock(k);
+    let problem = result.unwrap_or_else(Some);
+    t.state.own.last_problem = problem.clone();
+    let _ = t.save_state();
+    drop(t);
+    budget_logic::widgets::changed(phone);
+    problem
+}

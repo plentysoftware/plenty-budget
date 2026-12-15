@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- only to sync with your own Plenty Connect server, once you join it, and with your other phone (Wi-Fi, on your
+         own network); no other address, ever -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Sync with another device: finding your paired phone on the Wi-Fi -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- bill reminders the evening before (S1), asked for when first needed -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- a photo of a receipt (asked for when you first scan one, with its reason); the shell declares CAMERA -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- App lock with a fingerprint -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true"
+        android:appCategory="productivity">
+        <!-- the Rust library plenty-shell loads when the app isn't open (reminders, Mark paid, the widget, the door,
+             sync) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_budget" />
+        <!-- plenty-shell's PlentyActivity: Android's NativeActivity, which also takes a shortcut while the app is
+             already open (plain NativeActivity drops it); the app asks took_new_intent when it comes back -->
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_budget" />
+        </activity>
+        <!-- 0.2.1's main activity's name, kept so home-screen icons keep working -->
+        <activity-alias android:name="org.plentysoftware.budget.MainActivity" android:exported="true"
+            android:label="@string/app_home_name" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_budget" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Plenty Connect: the server's QR code holds a plentyconnect://join link, which the phone's camera opens
+             here; plenty-shell's PlentyOpen opens Budget afresh with the link -->
+        <activity android:name="org.plentysoftware.connect.ConnectJoinActivity" android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="plentyconnect" android:host="join" />
+            </intent-filter>
+        </activity>
+        <!-- Android's app-settings button: 0.2.1's name (`.activities.SettingsEntry`); PlentyOpen opens Budget at
+             Settings -->
+        <activity android:name="org.plentysoftware.budget.activities.SettingsEntry" android:exported="true"
+            android:label="@string/settings" android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true" android:noHistory="true">
+            <meta-data android:name="org.plentysoftware.open_place" android:value="settings" />
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- the Left to spend widget: 0.2.1's provider class name, so placed widgets keep working; plenty-shell's
+             PlentyWidget -->
+        <receiver android:name="org.plentysoftware.budget.BudgetWidget" android:exported="true" android:label="@string/bd_left_to_spend">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/budget_widget_info" />
+        </receiver>
+    </application>
+</manifest>
