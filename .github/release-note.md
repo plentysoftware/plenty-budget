@@ -8,7 +8,7 @@ Rewritten in Rust on Plenty Core. Everything is where it was, and the update kee
 
 - **Pick your accounts when you start:** tick Bills, Spending, Savings or Investments, and write in as many of your own as you like.
 - **Split a receipt across accounts:** each item has its own category and its own account.
-- **Up to 4 photos a receipt** for a long one, each read and added under the others.
+- **Up to 4 photos a receipt** for a long one, each read and added under the others: take another, or choose one you already took.
 - **Reminders the evening before a bill** that doesn't put itself down, with **Mark paid** right on the notification. Set the time in Settings › Notifications.
 - **A bar under Left to spend** on Home and on the widget, showing how much of the plan is used.
 - **A one-line summary on Insights:** where most of the money went, and how that compares with the time before.
@@ -25,5 +25,6 @@ Rewritten in Rust on Plenty Core. Everything is where it was, and the update kee
 - Overspending shows in its own colour with ⚠ and the word "over", never red alone; the charts' colours are easy to tell apart in every theme, and a screen reader reads every slice and bar.
 - Accounts, Categories, Bills and pay and Savings goals open from Settings and from ⋮ on Budget, each with a back arrow; Categories has a search.
 - Settings look like every other Plenty app's, with Help, Send feedback and About at the end; Bring in a statement and Export activity as CSV are in Your data.
-- Receipts are read by a new reader, built into the app (no Tesseract).
+- Receipts are read by a new reader, built into the app (no Tesseract), in about 3 seconds a photo on a recent phone. A petrol receipt's fuel line is read with its name, and Check receipt says when the items don't add up to the total.
+- Leaving a form with changes asks "Save your changes?".
 - One download per kind of phone processor, so it's smaller.
