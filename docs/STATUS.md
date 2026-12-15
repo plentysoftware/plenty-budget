@@ -13,6 +13,7 @@ Released: **0.2.1 (beta), Kotlin** (`main`). In progress: **0.21.0 (beta), rewri
 ## Decisions made for Declan
 
 - Part 1's (15 Dec): version 0.21.0 (answer 73); workspace as Warranty's; Core's CSV guard; our own OFX, CSV and QIF readers; records laid over and unknown fields kept; Where it went's five and Other; S3's "week before"; colours for written-in accounts; `ocrs` not Tesseract; the store's `budget` collection and bin; the takeover; the bin explained once; About's family order; Investments #7A5CA8, reminders 6:00 pm.
+- Declan's yes, 15 Dec: part 1's decisions (`ocrs` as the receipt reader, version 0.21.0), and Choose what to export and import's **Settings** and **Plenty Connect details** ticks built as suggested: Budget's file and Transfer carry the records and photos, settings travel through Plenty Core's settings copy (as Warranty).
 - **The text reader's models are CC BY-SA 4.0** (they inherit Google Research's HierText dataset's licence; part 1 said MIT or Apache-2.0, which is only their code's). CC BY-SA 4.0 goes one way into GPL-3.0, so they ship in the APK, credited in About and the README in the words their author asks for. Plenty Core's note is fixed on `budget-core`.
 - `cargo deny check licenses` runs in Build for the engine and the app (`deny.toml`, found by cargo-deny above each manifest); the release build makes the text reader (`ocrs`, `rten`) fast (opt-level 3), the rest small.
 - Camera: declared through Plenty Core's shell (as Warranty) and asked for, with its reason, the first time you scan. 0.2.1 borrowed the camera app without it. Choose a photo also goes through the scanner's corners before reading.
@@ -28,7 +29,7 @@ Released: **0.2.1 (beta), Kotlin** (`main`). In progress: **0.21.0 (beta), rewri
 
 ## Held (waiting for Declan's go)
 
-- Choose what to export and import's **Settings** and **Plenty Connect details** ticks (handover §7.5): built as Warranty's (held there too): Budget's file and Transfer carry the records and photos, settings travel through Plenty Core's settings copy.
+- Nothing.
 
 ## Before release (part 3)
 

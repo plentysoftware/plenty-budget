@@ -303,6 +303,8 @@ pub(crate) struct Ui {
     pub(crate) setup: Option<forms::Setup>,
     /// The list screen open (pages::ACCOUNTS…), its search and its rows' ids.
     pub(crate) list: String,
+    /// Where the list (or a form opened straight from Home) goes back to: 0 the tabs, 1 Settings, 13 the list.
+    pub(crate) list_back: i32,
     pub(crate) list_query: String,
     pub(crate) list_ids: Vec<String>,
     pub(crate) checking: Option<receipts::Checking>,
@@ -1178,6 +1180,7 @@ pub fn run(
         edit: None,
         setup: None,
         list: String::new(),
+        list_back: 0,
         list_query: String::new(),
         list_ids: Vec::new(),
         checking: None,

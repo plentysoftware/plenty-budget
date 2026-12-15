@@ -394,6 +394,7 @@ pub(crate) fn open_account(
 ) {
     if back == 0 {
         st.list = pages::ACCOUNTS.into();
+        st.list_back = -1;
     }
     let new = a.is_none();
     let a = a.unwrap_or_else(|| {
@@ -621,7 +622,9 @@ fn open_goal(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone, id: Option<S
 
 fn back_to_list(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone) {
     st.edit = None;
-    if st.list.is_empty() {
+    if st.list.is_empty() || st.list_back == -1 {
+        st.list.clear();
+        st.list_back = 0;
         crate::screens::show_main(win, st, phone);
         win.set_screen(0);
     } else {
