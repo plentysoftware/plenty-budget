@@ -1,29 +1,28 @@
 # household-release: success
 
-- commit: 5a5eb2c1de836a052a0b7fdb2cc64374969cc4a7
+- commit: 8f9c39f84817772279d307c9d058bf1320fdf9bf
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/49176127773
-- time: 2026-12-14T00:09:46Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/49455067434
+- time: 2026-12-15T04:00:41Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-
 > Task :app:compileFossReleaseJavaWithJavac
 > Task :app:mergeFossReleaseGeneratedProguardFiles
 > Task :app:compressFossReleaseJavaRes
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797205285008.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797305450762.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -33,7 +32,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 27s
+BUILD SUCCESSFUL in 3m
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -108,6 +107,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Categories > Add a category: opened a new screen
 - Settings > Categories > Add a category > ✓ Spending: **nothing happened**
 - Settings > Categories > Add a category > Money in: opened a new screen
+- Settings > Categories > Add a category > Recycle bin: opened a new screen
 - Settings > Categories > Add a category > Accounts: opened a new screen
 - Settings > Categories > Add a category > Categories: opened a new screen
 - Settings > Categories > Add a category > Bills and pay: opened a new screen
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:tyaWMDVAtC3p48zhhRDuQkojvABqTTWUV5ZWmPf8SHLMY0n9M7Dl1-B76IJPyCsxbB2bGfJM", "dev_HRkrUtDQ.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:tyaWMDVAtC3p48zhhRDuQkojvABqTTWUV5ZWmPf8SHLMY0n9M7Dl1-B76IJPyCsxbB2bGfJM", "dev_HRkrUtDQ.", "removed", "dev_CGG9Epjt9t6c"], ["s1:tyaWMDVAtC3p48zhhRDuQkojvABqTTWUV5ZWmPf8SHLMY0n9M7Dl1-B76IJPyCsxbB2bGfJM", "dev_CGG9Epjt.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:tyaWMDVAtC3p48zhhRDuQkojvABqTTWUV5ZWmPf8SHLMY0n9M7Dl1-B76IJPyCsxbB2bGfJM", "dev_HRkrUtDQ.", "removed", "dev_CGG9Epjt9t6c"], ["s1:tyaWMDVAtC3p48zhhRDuQkojvABqTTWUV5ZWmPf8SHLMY0n9M7Dl1-B76IJPyCsxbB2bGfJM", "dev_CGG9Epjt.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:P-aNUIluShZTcCDvm_r2nss5TJcHJdnN-0-n9j0YRXEqQPEtY6DPSc-8dpEtnKxFCAL3tOHR", "dev_yUkWNPiH.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:P-aNUIluShZTcCDvm_r2nss5TJcHJdnN-0-n9j0YRXEqQPEtY6DPSc-8dpEtnKxFCAL3tOHR", "dev_yUkWNPiH.", "removed", "dev_rNburwFvDOqV"], ["s1:P-aNUIluShZTcCDvm_r2nss5TJcHJdnN-0-n9j0YRXEqQPEtY6DPSc-8dpEtnKxFCAL3tOHR", "dev_rNburwFv.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:P-aNUIluShZTcCDvm_r2nss5TJcHJdnN-0-n9j0YRXEqQPEtY6DPSc-8dpEtnKxFCAL3tOHR", "dev_yUkWNPiH.", "removed", "dev_rNburwFvDOqV"], ["s1:P-aNUIluShZTcCDvm_r2nss5TJcHJdnN-0-n9j0YRXEqQPEtY6DPSc-8dpEtnKxFCAL3tOHR", "dev_rNburwFv.", "on", null]], "records": {}}
 2 problems
 ```
