@@ -250,12 +250,17 @@ pub fn privacy(k: &Kept, online: &[Row]) -> Page {
         k.state.shared.hide_screens,
         online,
     );
+    // Budget's own Our promise (handover §7.7) in place of Plenty Core's, after What leaves this phone (the page
+    // showed Our promise twice; the Pixel check)
+    let promise = w("pv_promise");
+    p.sections
+        .retain(|s| s.label.as_deref() != Some(promise.as_str()));
     p.sections.push(Section {
         label: Some(w("bd_privacy_leaves")),
         rows: vec![make::note(&w("bd_privacy_leaves_note"))],
     });
     p.sections.push(Section {
-        label: Some(w("pv_promise")),
+        label: Some(promise),
         rows: vec![make::note(&w("pv_promise_note"))],
     });
     p
