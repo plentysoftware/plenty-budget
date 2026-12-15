@@ -74,6 +74,7 @@
     "sc_items_tap": "Items: tap a category or account to change it",
     "sc_account_for": "Account for %1$s",
     "sc_no_category": "No category",
+    "sc_account_word": "Account",
     "ins_other": "Other",
     "ins_out_spoken": "Out %1$s.",
     "ins_slice_spoken": "%1$s %2$s, %3$s percent.",
@@ -152,11 +153,6 @@
     "sc_photo_not_kept": "Photo not kept",
     "pv_of": "of",
     "pv_earlier": "Earlier photo",
-    "pv_later": "Later photo",
-    "plenty_allow_notifications": "Allow notifications",
-    "plenty_permission_camera": "Camera",
-    "plenty_permission_notifications": "Notifications",
-    "plenty_bin_title": "Recycle bin",
-    "plenty_core_back": "Back"
+    "pv_later": "Later photo"
   }
 }

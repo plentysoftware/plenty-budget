@@ -165,7 +165,7 @@ fn notifications(k: &Kept, a: Allowed, h24: bool) -> Page {
     let mut rows = Vec::new();
     if !a.notifications {
         rows.push(make::action(
-            &w("plenty_allow_notifications"),
+            &w("plenty_core_allow_notifications"),
             Some(&w("nt_permission_reason")),
             "notifications",
             None,
@@ -208,13 +208,13 @@ pub fn page(k: &Kept, id: &str, a: Allowed, h24: bool) -> Option<Page> {
                 needs: vec![
                     Need {
                         id: "camera",
-                        title: w("plenty_permission_camera"),
+                        title: w("plenty_perm_camera"),
                         why: w("st_camera_reason"),
                         allowed: a.camera,
                     },
                     Need {
                         id: "notifications",
-                        title: w("plenty_permission_notifications"),
+                        title: w("plenty_perm_notifications"),
                         why: w("nt_permission_reason"),
                         allowed: a.notifications,
                     },

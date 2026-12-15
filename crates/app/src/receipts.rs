@@ -608,7 +608,9 @@ pub(crate) fn file_in(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone, tag
                     st.statement = Some(rows);
                     let items = account_items(st);
                     pick(win, st, "receipt_statement", &w("im_pick_account"), items);
-                    win.set_pk_title(format!("{} {ask}", w("im_pick_account")).into());
+                    // the question as the title, "Found 7 lines from … to …." above the accounts (it made the title three
+                    // lines long; the Pixel check)
+                    win.set_pk_label(ask.into());
                 }
                 Err(e) => say(win, Some(e)),
             }
@@ -658,12 +660,21 @@ pub(crate) fn confirmed(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone, w
 
 /// A menu's item picked (a receipt item's ⋮).
 pub(crate) fn menu_picked(
-    _win: &BudgetWindow,
-    _st: &mut Ui,
-    _phone: &dyn AppPhone,
-    _what: &str,
-    _v: &str,
+    win: &BudgetWindow,
+    st: &mut Ui,
+    phone: &dyn AppPhone,
+    what: &str,
+    v: &str,
 ) {
+    if what == "receipt_add_photo" {
+        if v == "take" {
+            take(win, st, phone, true);
+        } else {
+            *scan_lock() = None;
+            win.set_s_failed(SharedString::new());
+            choose_photo(win, phone, true);
+        }
+    }
 }
 
 /// The statement's account picked: only what isn't here yet goes in.
@@ -715,6 +726,8 @@ pub(crate) fn words(win: &BudgetWindow) {
         .collect(),
     ));
     win.set_cr_title(w("sc_check_title").into());
+    win.set_cr_category_word(w("bd_category").into());
+    win.set_cr_account_word(w("sc_account_word").into());
     win.set_cr_add_photo(w("sc_add_photo").into());
     win.set_cr_most(w("sc_most_photos").into());
     win.set_cr_shop_label(w("sc_shop").into());
@@ -815,8 +828,13 @@ pub(crate) fn wire(win: &BudgetWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
     });
     on!(win, st, phone, on_cr_back, || {
         let mut s = st.borrow_mut();
-        s.checking = None;
-        crate::screens::go_tab(&win, &mut s, phone.as_ref(), 2);
+        // a receipt read but not saved yet: "Save your changes?" (Standard §6.4)
+        if s.checking.is_some() {
+            take_boxes(&win, &mut s);
+            win.set_f_asking(true);
+            return;
+        }
+        leave_check(&win, &mut s, phone.as_ref());
     });
     on!(win, st, phone, on_cr_photo_tapped, |i| {
         let mut s = st.borrow_mut();
@@ -833,7 +851,17 @@ pub(crate) fn wire(win: &BudgetWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
     on!(win, st, phone, on_cr_add_photo_tapped, || {
         let mut s = st.borrow_mut();
         take_boxes(&win, &mut s);
-        take(&win, &mut s, phone.as_ref(), true);
+        // a photo from the camera or one already taken (it only opened the camera: a receipt brought in with Choose a
+        // photo, or a phone without the camera allowed, couldn't add its next part; the Pixel check)
+        crate::menu(
+            &win,
+            &mut s,
+            "receipt_add_photo",
+            vec![
+                (w("sc_take"), "take".into(), false),
+                (w("sc_pick"), "choose".into(), false),
+            ],
+        );
     });
     on!(win, st, phone, on_cr_date_tapped, || {
         let mut s = st.borrow_mut();
@@ -978,3 +1006,9 @@ pub(crate) fn wire(win: &BudgetWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
 }
 
 use crate::ui::BReceiptItem;
+
+/// Leaves Check receipt without saving: back to Scan.
+pub(crate) fn leave_check(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    st.checking = None;
+    crate::screens::go_tab(win, st, phone, 2);
+}

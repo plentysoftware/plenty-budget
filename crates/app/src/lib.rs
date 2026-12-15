@@ -298,6 +298,8 @@ pub(crate) struct Ui {
     pub(crate) sheet: Vec<(String, Vec<String>)>,
     pub(crate) sheet_key: String,
     pub(crate) undo: Option<Undo>,
+    /// The Undo message waiting for the bin's first explanation to be closed.
+    pub(crate) undo_words: String,
     pub(crate) entry: Option<forms::Entry>,
     pub(crate) edit: Option<forms::Edit>,
     pub(crate) setup: Option<forms::Setup>,
@@ -328,6 +330,8 @@ pub(crate) struct Ui {
     /// What the date picker is for.
     pub(crate) date_for: String,
     pub(crate) join_link: Option<plenty_sync::link::JoinLink>,
+    /// What the open form held when it opened, to know whether Back should ask "Save your changes?".
+    pub(crate) form_print: String,
     pub(crate) pass_for: String,
     pub(crate) sync_now: SyncNow,
     pub(crate) welcome: Option<(String, plenty_sync::family::Status)>,
@@ -1198,6 +1202,8 @@ pub fn run(
         ptime: plenty_ui::pick::Time::new(18, 0),
         date_for: String::new(),
         join_link: None,
+        form_print: String::new(),
+        undo_words: String::new(),
         pass_for: String::new(),
         sync_now: SyncNow::Idle,
         welcome: None,
@@ -1334,6 +1340,10 @@ fn words(win: &BudgetWindow) {
     win.set_w_close(w("plenty_core_close").into());
     win.set_w_use(w("plenty_sync_offer_use").into());
     win.set_w_save(w("bm_save").into());
+    let (save_title, _, _, dont) = plenty_ui::form::save_changes();
+    win.set_w_save_title(save_title.into());
+    win.set_w_dont_save(dont.into());
+    win.set_w_cancel(w("cancel").into());
     win.set_w_delete(w("bd_delete").into());
     win.set_w_add(w("bd_add").into());
     win.set_w_earlier(w("bd_earlier_period").into());

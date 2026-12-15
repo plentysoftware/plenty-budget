@@ -337,6 +337,7 @@ fn show_budget(
             &w("bm_add_account"),
         );
     } else if none {
+        win.set_empty_title(w("bd_empty_budget_title").into());
         win.set_empty_line(w("bd_empty_budget_body").into());
     }
 }
@@ -527,6 +528,7 @@ pub(crate) fn pick(
         back: win.get_screen(),
     });
     win.set_pk_title(title.into());
+    win.set_pk_label(SharedString::new());
     win.set_pk_hint(w("bd_search").into());
     win.set_pk_search(SharedString::new());
     show_picker(win, st, "");
@@ -756,7 +758,8 @@ pub(crate) fn text_done(
     if !["plan", "spent", "money_in"].contains(&kind) {
         return false;
     }
-    let cents = match amount_of(text, true) {
+    // an empty box asks for an amount (it saved a 0.00 line; handover §5.5); a typed 0 clears a plan
+    let cents = match amount_of(text, !text.trim().is_empty()) {
         Ok(c) => c,
         Err(e) => {
             win.set_text_problem(e.into());
@@ -831,9 +834,14 @@ pub(crate) fn chose(
 /// A confirm dialog's yes; false when it isn't one of these.
 pub(crate) fn confirmed(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) -> bool {
     if what == "bin_explained" {
+        // then "2 moved to the bin · Undo", as every later time (the explanation says Undo brings it back)
+        if let Some(u) = st.undo.take() {
+            let words = std::mem::take(&mut st.undo_words);
+            say_undo(win, st, &words, u);
+        }
         return true;
     }
-    let _ = (win, st, phone);
+    let _ = phone;
     false
 }
 
@@ -844,11 +852,12 @@ pub(crate) fn binned(win: &BudgetWindow, st: &mut Ui, m: act::Moved) {
     }
     if m.explain {
         st.undo = Some(Undo::Deleted(m.ids));
+        st.undo_words = m.message.clone();
         confirm(
             win,
             st,
             "bin_explained",
-            &w("plenty_bin_title"),
+            &w("plenty_bin"),
             &w("bd_bin_explained"),
             &w("plenty_got_it"),
             "",

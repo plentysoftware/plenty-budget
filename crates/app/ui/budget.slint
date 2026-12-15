@@ -35,17 +35,62 @@ component ChipWrap inherits VerticalLayout {
     in property <int> per: 3;
     callback picked(int);
     spacing: 6px;
+    // every line holds every chip, only its own shown: the others are 0 wide with no gap (a layout's spacing would
+    // still count them and push each wrapped line further right; the Pixel check, 15 Dec 2026)
     for ln in ceil(root.labels.length / root.per): HorizontalLayout {
-        spacing: 6px;
         alignment: start;
-        for l[i] in root.labels: Chip {
-            visible: i >= ln * root.per && i < (ln + 1) * root.per;
-            width: self.visible ? self.preferred-width : 0px;
-            label: l;
-            chosen: root.chosen == i;
-            clicked => { root.picked(i); }
+        for l[i] in root.labels: HorizontalLayout {
+            property <bool> here: i >= ln * root.per && i < (ln + 1) * root.per;
+            visible: self.here;
+            width: self.here ? self.preferred-width : 0px;
+            padding-left: self.here && i > ln * root.per ? 6px : 0px;
+            Chip {
+                label: root.chosen == i ? "✓ " + l : l;
+                spoken: l;
+                chosen: root.chosen == i;
+                clicked => { root.picked(i); }
+            }
         }
     }
+}
+
+// The amount on Add or change an entry (handover §5.7): big, the money sign before it, the decimal keyboard, and
+// focused when the form opens.
+component AmountBox inherits VerticalLayout {
+    in property <string> label;
+    in property <string> sign: "$";
+    in property <string> problem;
+    in property <bool> focus-first;
+    in-out property <string> text;
+    property <bool> focused;
+    spacing: 6px;
+    init => { if root.focus-first { box.focus(); } }
+    Text { text: root.label; color: PlentyTheme.quiet; font-size: 1.0rem; accessible-role: none; }
+    Rectangle {
+        min-height: 72px;
+        border-radius: 12px * PlentyTheme.corner;
+        border-width: 1.5px;
+        border-color: root.problem != "" ? PlentyTheme.danger : root.focused ? PlentyTheme.text-accent : PlentyTheme.quiet;
+        HorizontalLayout {
+            padding-left: 18px;
+            padding-right: 18px;
+            spacing: 8px;
+            Text { text: root.sign; color: PlentyTheme.text; font-size: 2.0rem; font-weight: 700; vertical-alignment: center; accessible-role: none; }
+            box := TextInput {
+                horizontal-stretch: 1;
+                text <=> root.text;
+                input-type: InputType.decimal;
+                color: PlentyTheme.text;
+                font-size: 2.0rem;
+                font-weight: 700;
+                vertical-alignment: TextVerticalAlignment.center;
+                single-line: true;
+                accessible-label: root.label;
+                changed has-focus => { root.focused = self.has-focus; }
+            }
+        }
+    }
+    if root.problem != "": Text { text: root.problem; color: PlentyTheme.danger; font-size: 1.0rem; wrap: word-wrap; accessible-role: AccessibleRole.text; accessible-live-region: assertive; }
 }
 
 // A label and its value, small and grey above (the Budget summary's columns).
@@ -143,6 +188,9 @@ component AccountCard inherits Rectangle {
     in property <BAccount> a;
     callback tapped();
     horizontal-stretch: 1;
+    // two cards a row share it equally, whatever their words (they took their words' widths; the Pixel check)
+    preferred-width: 0px;
+    min-width: 0px;
     background: PlentyTheme.card;
     border-radius: PlentyTheme.card-corner;
     accessible-role: button;
@@ -208,6 +256,34 @@ component ItemRow inherits VerticalLayout {
 
 // A form screen of Budget's: the top bar (back, the name, chips in it when there are any), what's in it, and the
 // pinned Save (with a red button under it when changing).
+// A small outlined chip on a receipt's item (its category, its account): gold when the item's account isn't the one
+// Paid from.
+component ItemChip inherits Rectangle {
+    in property <string> label;
+    in property <string> spoken: root.label;
+    in property <bool> gold;
+    callback clicked;
+    min-height: PlentyTheme.touch;
+    accessible-role: button;
+    accessible-label: root.spoken;
+    accessible-action-default => { root.clicked(); }
+    HorizontalLayout {
+        padding-top: (PlentyTheme.touch - 30px) / 2;
+        padding-bottom: (PlentyTheme.touch - 30px) / 2;
+        Rectangle {
+            border-radius: 15px;
+            border-width: 1.5px;
+            border-color: root.gold ? PlentyTheme.accent : PlentyTheme.quiet.with-alpha(0.6);
+            HorizontalLayout {
+                padding-left: 12px;
+                padding-right: 12px;
+                Text { text: root.label; color: root.gold ? PlentyTheme.text-accent : PlentyTheme.text; font-size: 0.929rem; vertical-alignment: center; accessible-role: none; }
+            }
+        }
+    }
+    TouchArea { clicked => { root.clicked(); } }
+}
+
 component BudgetForm inherits Rectangle {
     in property <string> title;
     in property <string> back-label: "Back";
@@ -217,10 +293,18 @@ component BudgetForm inherits Rectangle {
     in property <string> red-label;
     in-out property <string> message;
     in property <duration> stays: 4s;
+    // "Save your changes?" · Save · Cancel, Don't save on the left (Standard §6.4, plenty_ui::form::save_changes):
+    // the app sets `asking` when Back finds changes
+    in-out property <bool> asking;
+    in property <string> ask-title: "Save your changes?";
+    in property <string> ask-save-label: "Save";
+    in property <string> dont-label: "Don't save";
+    in property <string> cancel-label: "Cancel";
     callback go-back();
     callback chip-chosen(int);
     callback save();
     callback red();
+    callback throw-away();
     background: PlentyTheme.page;
     VerticalLayout {
         TopBar {
@@ -256,24 +340,38 @@ component BudgetForm inherits Rectangle {
         y: parent.height - self.height - 150px - PlentyTheme.inset-bottom;
         gone => { root.message = ""; }
     }
+    if root.asking: Dialog {
+        title: root.ask-title;
+        main-label: root.ask-save-label;
+        cancel-label: root.cancel-label;
+        other-label: root.dont-label;
+        main => { root.asking = false; root.save(); }
+        other => { root.asking = false; root.throw-away(); }
+        cancel => { root.asking = false; }
+    }
 }
 
 export component BudgetWindow inherits PlentyWindow {
     title: "Plenty Budget";
     // Back: the lock, the menu or a dialog first, then selecting, then the screen
     depth: root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
-        : (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0)
+        : (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0) + (root.f-asking ? 1 : 0)
         + (root.screen == 0 && root.selecting ? 1 : 0)
         + (root.screen == 0 && root.tab != 0 && !root.selecting ? 1 : 0)
         + (root.screen != 0 && root.screen != 2 && root.screen != 9 ? 1 : 0);
     go-back => {
         if (root.lock-shown) { root.lock-cancel(); }
         else if (root.menu != 0) { root.menu = 0; }
+        else if (root.f-asking) { root.f-asking = false; }
         else if (root.dialog != 0) { root.dialog-back(); }
         else if (root.screen == 0 && root.selecting) { root.select-close(); }
         else if (root.screen == 0 && root.tab != 0) { root.tab = 0; root.tab-chosen(0); }
         else { root.screen-back(); }
     }
+    // a new screen takes Back's focus (a form's text box that had it is gone), except a new entry, whose amount box
+    // takes the focus as it opens (Back still reaches the window through it)
+    changed screen => { if (!(root.screen == 6 && root.e-new)) { self.take-back-focus(); } }
+    changed tab => { self.take-back-focus(); }
     // 0 the tabs, 1 settings, 2 first open, 3 step 1 (keeping track), 4 step 2 (accounts), 5 the bin, 6 an entry,
     // 7 joining, 8 use Plenty Connect?, 9 blocked for privacy, 10 the photo viewer, 11 the scanner, 12 Check receipt,
     // 13 a list (Accounts, Categories, Bills and pay, Savings goals), 14 an account, 15 a category, 16 a bill or pay,
@@ -296,6 +394,13 @@ export component BudgetWindow inherits PlentyWindow {
     in property <string> w-settings: "Settings";
     in property <string> w-more: "More options";
     in property <string> w-back: "Back";
+    in property <string> w-save-title: "Save your changes?";
+    in property <string> w-dont-save: "Don't save";
+    in property <string> w-cancel: "Cancel";
+    in property <string> w-sign: "$";
+    // a form's "Save your changes?" is up
+    in-out property <bool> f-asking;
+    callback form-thrown();
     in property <string> w-close: "Close";
     in property <string> w-use: "Use";
     in property <string> w-save: "Save";
@@ -439,6 +544,8 @@ export component BudgetWindow inherits PlentyWindow {
     in-out property <string> e-note;
     in property <string> e-save;
     in property <string> e-delete;
+    // a new entry: the amount box takes the focus when the form opens
+    in property <bool> e-new;
     callback e-back();
     callback e-kind-chosen(int);
     callback e-from-picked(int);
@@ -593,6 +700,9 @@ export component BudgetWindow inherits PlentyWindow {
     callback pv-step(int);
 
     // ---------------------------------------------------------------- a picker
+    in property <string> cr-category-word: "Category";
+    in property <string> cr-account-word: "Account";
+    in property <string> pk-label;
     in property <string> pk-title;
     in property <string> pk-hint;
     in-out property <string> pk-search;
@@ -897,6 +1007,7 @@ export component BudgetWindow inherits PlentyWindow {
                         spacing: 8px;
                         for p in root.h-accounts: HorizontalLayout {
                             spacing: 8px;
+                            // two equal halves whatever the names and amounts (AccountCard's preferred width is 0)
                             AccountCard { a: p.left; tapped => { root.account-tapped(p.left.id); } }
                             if p.two: AccountCard { a: p.right; tapped => { root.account-tapped(p.right.id); } }
                             if !p.two: Rectangle { horizontal-stretch: 1; }
@@ -1016,15 +1127,22 @@ export component BudgetWindow inherits PlentyWindow {
                                     spacing: 2px;
                                     HorizontalLayout {
                                         spacing: 6px;
-                                        Rectangle { width: 12px; height: 12px; y: (parent.height - self.height) / 2; border-radius: 6px; background: c.colour; }
-                                        Text { text: c.name; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 700; horizontal-stretch: 1; wrap: word-wrap; vertical-alignment: center; accessible-role: AccessibleRole.text; }
+                                        // the name (with its dot) gives way, so Plan, Spent and Left sit in the same place on every
+                                        // row and every card (the Pixel check: each row's name pushed its columns differently)
+                                        HorizontalLayout {
+                                            horizontal-stretch: 1;
+                                            min-width: 0px;
+                                            spacing: 6px;
+                                            Rectangle { width: 12px; height: 12px; y: (parent.height - self.height) / 2; border-radius: 6px; background: c.colour; }
+                                            Text { text: c.name; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 700; horizontal-stretch: 1; min-width: 0px; wrap: word-wrap; vertical-alignment: center; accessible-role: AccessibleRole.text; }
+                                        }
                                         Text { text: root.b-plan-word; color: PlentyTheme.quiet; font-size: 0.786rem; width: 26%; horizontal-alignment: right; vertical-alignment: center; accessible-role: none; }
                                         Text { text: root.b-spent-word; color: PlentyTheme.quiet; font-size: 0.786rem; width: 26%; horizontal-alignment: right; vertical-alignment: center; accessible-role: none; }
                                         Text { text: root.b-left-word; color: PlentyTheme.quiet; font-size: 0.786rem; width: 26%; horizontal-alignment: right; vertical-alignment: center; accessible-role: none; }
                                     }
                                     HorizontalLayout {
                                         spacing: 6px;
-                                        Text { text: root.b-total-label; color: PlentyTheme.text; font-size: 1.0rem; font-weight: 700; horizontal-stretch: 1; overflow: elide; vertical-alignment: center; accessible-role: none; }
+                                        Text { text: root.b-total-label; color: PlentyTheme.text; font-size: 1.0rem; font-weight: 700; horizontal-stretch: 1; min-width: 0px; overflow: elide; vertical-alignment: center; accessible-role: none; }
                                         Cell { text: c.plan; bold: true; spoken: root.b-plan-word + " " + c.plan; }
                                         Cell { text: c.spent; bold: true; spoken: root.b-spent-word + " " + c.spent; }
                                         Cell { text: c.left; bold: true; over: c.over; spoken: root.b-left-word + " " + c.left; }
@@ -1033,7 +1151,7 @@ export component BudgetWindow inherits PlentyWindow {
                                     for l[li] in c.lines: VerticalLayout {
                                         HorizontalLayout {
                                             spacing: 6px;
-                                            Text { text: l.name; color: PlentyTheme.text; font-size: 1.0rem; horizontal-stretch: 1; wrap: word-wrap; vertical-alignment: center; accessible-role: AccessibleRole.text; }
+                                            Text { text: l.name; color: PlentyTheme.text; font-size: 1.0rem; horizontal-stretch: 1; min-width: 0px; wrap: word-wrap; vertical-alignment: center; accessible-role: AccessibleRole.text; }
                                             Cell { text: l.plan; taps: l.plan-taps; spoken: l.name + ", " + root.b-plan-word + " " + l.plan; tapped => { root.b-plan(ci, li); } }
                                             Cell { text: l.spent; taps: l.spent-taps; spoken: l.name + ", " + root.b-spent-word + " " + l.spent; tapped => { root.b-spent(ci, li); } }
                                             Cell { text: l.left; over: l.over; spoken: l.name + ", " + root.b-left-word + " " + l.left; }
@@ -1047,12 +1165,14 @@ export component BudgetWindow inherits PlentyWindow {
                         HorizontalLayout {
                             padding: 12px;
                             spacing: 6px;
-                            Text { text: root.b-total-label; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 700; horizontal-stretch: 1; vertical-alignment: center; accessible-role: AccessibleRole.text; }
+                            Text { text: root.b-total-label; color: PlentyTheme.text; font-size: 1.071rem; font-weight: 700; horizontal-stretch: 1; min-width: 0px; vertical-alignment: center; accessible-role: AccessibleRole.text; }
                             Cell { text: root.b-total-plan; bold: true; spoken: root.b-plan-word + " " + root.b-total-plan; }
                             Cell { text: root.b-total-spent; bold: true; spoken: root.b-spent-word + " " + root.b-total-spent; }
                             Cell { text: root.b-total-left; bold: true; over: root.b-total-over; spoken: root.b-left-word + " " + root.b-total-left; }
                         }
                     }
+                    // with accounts but nothing planned: the title and its line, then Add a line (handover §5.5)
+                    if root.tab == 3 && root.b-cards.length == 0: Text { text: root.empty-title; color: PlentyTheme.text; font-size: 1.286rem; font-weight: 700; horizontal-alignment: center; wrap: word-wrap; accessible-role: AccessibleRole.text; }
                     if root.tab == 3 && root.b-cards.length == 0: Text { text: root.empty-line; color: PlentyTheme.quiet; font-size: 1.071rem; horizontal-alignment: center; wrap: word-wrap; accessible-role: AccessibleRole.text; }
                     if root.tab == 3 && root.b-has-accounts: HorizontalLayout { alignment: center; Button { label: root.b-add-line; clicked => { root.b-add-line-tapped(); } } }
                     // Insights
@@ -1111,6 +1231,12 @@ export component BudgetWindow inherits PlentyWindow {
 
     // ---------------------------------------------------------------- an entry
     if root.screen == 6: BudgetForm {
+        asking <=> root.f-asking;
+        ask-title: root.w-save-title;
+        ask-save-label: root.w-save;
+        dont-label: root.w-dont-save;
+        cancel-label: root.w-cancel;
+        throw-away => { root.form-thrown(); }
         title: root.e-title;
         back-label: root.w-back;
         chips: root.e-kinds;
@@ -1123,7 +1249,7 @@ export component BudgetWindow inherits PlentyWindow {
         chip-chosen(i) => { root.e-kind-chosen(i); }
         save => { root.e-save-tapped(); }
         red => { root.e-delete-tapped(); }
-        TextBox { label: root.e-amount-label; input-type: InputType.decimal; text <=> root.e-amount; problem: root.e-amount-problem; }
+        AmountBox { label: root.e-amount-label; sign: root.w-sign; focus-first: root.e-new; text <=> root.e-amount; problem: root.e-amount-problem; }
         SectionTitle { text: root.e-from-label; }
         ChipWrap { labels: root.e-accounts; chosen: root.e-from; picked(i) => { root.e-from = i; root.e-from-picked(i); } }
         if root.e-to-label != "": SectionTitle { text: root.e-to-label; }
@@ -1181,6 +1307,12 @@ export component BudgetWindow inherits PlentyWindow {
 
     // ---------------------------------------------------------------- an account
     if root.screen == 14: BudgetForm {
+        asking <=> root.f-asking;
+        ask-title: root.w-save-title;
+        ask-save-label: root.w-save;
+        dont-label: root.w-dont-save;
+        cancel-label: root.w-cancel;
+        throw-away => { root.form-thrown(); }
         title: root.f-title;
         save-label: root.w-save;
         red-label: root.f-red;
@@ -1203,6 +1335,12 @@ export component BudgetWindow inherits PlentyWindow {
 
     // ---------------------------------------------------------------- a category
     if root.screen == 15: BudgetForm {
+        asking <=> root.f-asking;
+        ask-title: root.w-save-title;
+        ask-save-label: root.w-save;
+        dont-label: root.w-dont-save;
+        cancel-label: root.w-cancel;
+        throw-away => { root.form-thrown(); }
         title: root.f-title;
         save-label: root.w-save;
         red-label: root.f-red;
@@ -1219,6 +1357,12 @@ export component BudgetWindow inherits PlentyWindow {
 
     // ---------------------------------------------------------------- a bill or pay
     if root.screen == 16: BudgetForm {
+        asking <=> root.f-asking;
+        ask-title: root.w-save-title;
+        ask-save-label: root.w-save;
+        dont-label: root.w-dont-save;
+        cancel-label: root.w-cancel;
+        throw-away => { root.form-thrown(); }
         title: root.f-title;
         chips: root.bi-kinds;
         chip <=> root.bi-kind;
@@ -1258,6 +1402,12 @@ export component BudgetWindow inherits PlentyWindow {
 
     // ---------------------------------------------------------------- a goal
     if root.screen == 17: BudgetForm {
+        asking <=> root.f-asking;
+        ask-title: root.w-save-title;
+        ask-save-label: root.w-save;
+        dont-label: root.w-dont-save;
+        cancel-label: root.w-cancel;
+        throw-away => { root.form-thrown(); }
         title: root.f-title;
         save-label: root.w-save;
         red-label: root.f-red;
@@ -1276,6 +1426,12 @@ export component BudgetWindow inherits PlentyWindow {
 
     // ---------------------------------------------------------------- Check receipt
     if root.screen == 12: BudgetForm {
+        asking <=> root.f-asking;
+        ask-title: root.w-save-title;
+        ask-save-label: root.w-save;
+        dont-label: root.w-dont-save;
+        cancel-label: root.w-cancel;
+        throw-away => { root.form-thrown(); }
         title: root.cr-title;
         back-label: root.w-back;
         save-label: root.cr-save;
@@ -1311,8 +1467,9 @@ export component BudgetWindow inherits PlentyWindow {
         HorizontalLayout {
             spacing: 8px;
             TextBox { horizontal-stretch: 1; label: root.cr-shop-label; text <=> root.cr-shop; }
+            // the day takes 40% at most, so the shop's name has room (it was cut to "Colesworth S")
             VerticalLayout {
-                horizontal-stretch: 1;
+                width: 40%;
                 spacing: 6px;
                 Text { text: root.cr-date-label; color: PlentyTheme.quiet; font-size: 1.0rem; accessible-role: none; }
                 Card { Row { label: root.cr-date; opens: true; clicked => { root.cr-date-tapped(); } } }
@@ -1332,13 +1489,27 @@ export component BudgetWindow inherits PlentyWindow {
                         TextBox { horizontal-stretch: 3; label: root.cr-item-label; text: it.name; edited(t) => { root.cr-name-edited(i, t); } }
                         TextBox { horizontal-stretch: 1; label: root.cr-amount-label; input-type: InputType.decimal; text: it.amount; edited(t) => { root.cr-amount-edited(i, t); } }
                     }
+                    // the category and the account as small outlined chips (an account other than Paid from in gold),
+                    // Remove item in red at the end of the same line (handover §5.9; they drew as plain words, with a
+                    // gap under each item the Pixel check found)
                     HorizontalLayout {
                         spacing: 6px;
-                        alignment: start;
-                        Chip { label: it.category; clicked => { root.cr-category-tapped(i); } }
-                        Chip { label: it.account; chosen: it.other; clicked => { root.cr-account-tapped(i); } }
+                        ItemChip { label: it.category; spoken: root.cr-category-word + ": " + it.category; clicked => { root.cr-category-tapped(i); } }
+                        ItemChip { label: it.account; gold: it.other; spoken: root.cr-account-word + ": " + it.account; clicked => { root.cr-account-tapped(i); } }
+                        Rectangle { horizontal-stretch: 1; }
+                        Rectangle {
+                            min-height: PlentyTheme.touch;
+                            accessible-role: button;
+                            accessible-label: root.cr-remove + ", " + it.name;
+                            accessible-action-default => { root.cr-remove-tapped(i); }
+                            HorizontalLayout {
+                                padding-left: 6px;
+                                Text { text: root.cr-remove; color: PlentyTheme.danger; font-size: 0.929rem; font-weight: 700; vertical-alignment: center; accessible-role: none; }
+                            }
+                            TouchArea { clicked => { root.cr-remove-tapped(i); } }
+                        }
                     }
-                    HorizontalLayout { alignment: start; Button { label: root.cr-remove; danger: true; clicked => { root.cr-remove-tapped(i); } } }
+                    if i < root.cr-items.length - 1: Rectangle { height: 1px; background: PlentyTheme.quiet.with-alpha(0.3); }
                 }
             }
         }
@@ -1374,6 +1545,7 @@ export component BudgetWindow inherits PlentyWindow {
         title: root.pk-title;
         search-hint: root.pk-hint;
         search <=> root.pk-search;
+        items-label: root.pk-label;
         items: root.pk-items;
         go-back => { root.pk-back(); }
         searched(t) => { root.pk-searched(t); }
@@ -1411,6 +1583,7 @@ export component BudgetWindow inherits PlentyWindow {
     if root.screen == 2: FirstOpen {
         icon: @image-url("../../../docs/icon.svg");
         show-icon: true;
+        whole-icon: true;
         title: root.fo-title;
         body: root.fo-body;
         tagline: root.fo-tagline;
