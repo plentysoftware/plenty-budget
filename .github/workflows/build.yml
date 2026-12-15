@@ -41,8 +41,8 @@ jobs:
           tool: cargo-deny
       - name: Licences of every crate in the app (deny.toml), the text reader's crates included
         run: |
-          cargo deny --manifest-path Cargo.toml check --config deny.toml licenses
-          cargo deny --manifest-path crates/app/Cargo.toml check --config deny.toml licenses
+          cargo deny --manifest-path Cargo.toml check licenses
+          cargo deny --manifest-path crates/app/Cargo.toml check licenses
       - name: The app's own tests (crates/app on the computer; fontconfig for Slint's fonts)
         working-directory: crates/app
         run: |
