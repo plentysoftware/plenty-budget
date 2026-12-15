@@ -426,6 +426,7 @@ pub(crate) fn words(win: &BudgetWindow) {
 /// Opens Accounts, Categories, Bills and pay or Savings goals.
 pub(crate) fn open_list(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone, which: &str) {
     st.list = which.into();
+    st.list_back = if win.get_screen() == 1 { 1 } else { 0 };
     st.list_query.clear();
     win.set_l_search(SharedString::new());
     show_list(win, st, phone);
@@ -1085,8 +1086,13 @@ pub(crate) fn wire(win: &BudgetWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
     on!(win, st, phone, on_l_back, || {
         let mut s = st.borrow_mut();
         s.list.clear();
-        show_main(&win, &mut s, phone.as_ref());
-        win.set_screen(0);
+        if s.list_back == 1 {
+            crate::show_settings(&win, &s, phone.as_ref());
+            win.set_screen(1);
+        } else {
+            show_main(&win, &mut s, phone.as_ref());
+            win.set_screen(0);
+        }
     });
     on!(win, st, phone, on_l_searched, |q| {
         let mut s = st.borrow_mut();
