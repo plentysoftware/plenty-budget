@@ -382,7 +382,10 @@ fn row_of(book: &Book, r: &ledger::DayRow<'_>, selected: &[String], style: &Styl
             money::format(t.cents, style, false),
         ),
         _ => (
-            if t.note.is_empty() {
+            // no note and no category: "Expense" over "No category · Spending" (it said "No category" twice)
+            if t.note.is_empty() && t.category.is_empty() {
+                w("bd_expense")
+            } else if t.note.is_empty() {
                 category_name(book, &t.category)
             } else {
                 t.note.clone()

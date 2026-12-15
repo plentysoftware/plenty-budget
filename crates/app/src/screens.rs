@@ -899,14 +899,16 @@ fn toggle_selected(st: &mut Ui, ids: Vec<String>) {
     }
 }
 
-/// Back from whichever screen is open.
-fn screen_back(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone) {
+/// Back from whichever screen is open (Android's Back). The screens' own back handlers borrow the app's state
+/// themselves, so it isn't held while they run (it was, and Back crashed the app on every screen but the tabs: the
+/// Pixel check, 15 Dec 2026).
+fn screen_back(win: &BudgetWindow, st: &Rc<RefCell<Ui>>, phone: &dyn AppPhone) {
     match win.get_screen() {
         1 => win.invoke_settings_back(),
         3 => win.set_screen(2),
-        4 => crate::forms::back_to_step_one(win, st),
+        4 => crate::forms::back_to_step_one(win, &mut st.borrow_mut()),
         5 => {
-            crate::show_settings(win, st, phone);
+            crate::show_settings(win, &st.borrow(), phone);
             win.set_screen(1);
         }
         6 => win.invoke_e_back(),
@@ -919,7 +921,7 @@ fn screen_back(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone) {
         14..=17 => win.invoke_f_back(),
         19 => win.invoke_pk_back(),
         _ => {
-            show_main(win, st, phone);
+            show_main(win, &mut st.borrow_mut(), phone);
             win.set_screen(0);
         }
     }
@@ -927,8 +929,7 @@ fn screen_back(win: &BudgetWindow, st: &mut Ui, phone: &dyn AppPhone) {
 
 pub(crate) fn wire(win: &BudgetWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
     on!(win, st, phone, on_screen_back, || {
-        let mut s = st.borrow_mut();
-        screen_back(&win, &mut s, phone.as_ref());
+        screen_back(&win, &st, phone.as_ref());
     });
     on!(win, st, phone, on_tab_chosen, |i| {
         let mut s = st.borrow_mut();
