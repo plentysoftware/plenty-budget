@@ -60,6 +60,7 @@ struct Patterns {
     times: Regex,
     stuck: Regex,
     spaced: Regex,
+    lost_point: Regex,
 }
 
 // every pattern here is fixed and built by the tests, so it can't fail on a phone
@@ -84,6 +85,7 @@ fn p() -> &'static Patterns {
         times: re(r"^\s*\d+\s*[xX@]\s*\$?[\d.,]*\s*"),
         stuck: re(r"([A-Za-z])(-?\$?\d{1,5}[.,]\d{2}\s*-?\s*[A-Za-z]{0,2})$"),
         spaced: re(r"^(.*[A-Za-z].*\s\$?\d{1,5}) (\d{2}\s*-?\s*[A-Za-z]{0,2})$"),
+        lost_point: re(r"^(.*[A-Za-z].*\s\$?)(\d{1,3})(\d{2})$"),
     })
 }
 
@@ -94,11 +96,47 @@ pub fn parse(text: &str, today: Date) -> Parsed {
         .map(|l| mend(&l.split_whitespace().collect::<Vec<_>>().join(" ")))
         .filter(|l| !l.is_empty())
         .collect();
+    let total = total(&lines);
     Parsed {
         shop: shop(&lines),
         date: date(&lines, today),
-        total: total(&lines),
-        items: items(&lines),
+        total,
+        items: with_lost_points(&lines, total),
+    }
+}
+
+/// The items, and those whose price lost its point to the text reader ("DOG BISCUITS 3KG 1800" for 18.00, the Pixel
+/// check on thermal-style print) taken in only when they make the items add up exactly to the receipt's total, so a
+/// bare number on a line ("TEA BAGS 100") is never guessed into a price.
+fn with_lost_points(lines: &[String], total: Option<i64>) -> Vec<Line> {
+    let found = items(lines);
+    let Some(total) = total else { return found };
+    let sum: i64 = found.iter().map(|l| l.cents).sum();
+    if sum >= total {
+        return found;
+    }
+    let mended: Vec<String> = lines
+        .iter()
+        .map(|l| {
+            if price_of(l).is_some() || p().skip.is_match(l) || p().header_skip.is_match(l) {
+                return l.clone();
+            }
+            match p().lost_point.captures(l) {
+                Some(c) => format!(
+                    "{}{}.{}",
+                    c.get(1).map_or("", |m| m.as_str()),
+                    c.get(2).map_or("", |m| m.as_str()),
+                    c.get(3).map_or("", |m| m.as_str())
+                ),
+                None => l.clone(),
+            }
+        })
+        .collect();
+    let again = items(&mended);
+    if again.iter().map(|l| l.cents).sum::<i64>() == total {
+        again
+    } else {
+        found
     }
 }
 
@@ -508,6 +546,23 @@ pub fn row_line(txns: &[&Txn], account_name: impl Fn(&str) -> String) -> String 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_lost_point_only_when_the_total_says_so() {
+        let today = jiff::civil::date(2026, 12, 15);
+        let text = "SHOP\nMILK 2L 3.40\nDISHWASH LIQUID 395\nDOG BISCUITS 3KG 1800\nTOTAL 25.35\n";
+        let r = parse(text, today);
+        assert_eq!(
+            r.items.iter().map(|l| l.cents).collect::<Vec<_>>(),
+            vec![340, 395, 1800]
+        );
+        // a bare number that doesn't make the total is left alone
+        let r = parse("SHOP\nMILK 2L 3.40\nTEA BAGS 100\nTOTAL 7.90\n", today);
+        assert_eq!(
+            r.items.iter().map(|l| l.cents).collect::<Vec<_>>(),
+            vec![340]
+        );
+    }
 
     #[test]
     fn a_line_named_above() {

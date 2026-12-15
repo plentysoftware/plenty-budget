@@ -480,7 +480,10 @@ impl Kept {
                                 "{what}, {}",
                                 budget::money::format(cents("cents"), &style, false)
                             ),
-                            text("date"),
+                            // "3 December 2026", not the kept "2026-12-03" (the Pixel check)
+                            budget::dates::parse(&text("date"))
+                                .map(budget::dates::day_month_year)
+                                .unwrap_or_else(|| text("date")),
                         )
                     }
                     Recurring::KIND => (
