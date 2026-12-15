@@ -56,7 +56,8 @@ pub fn app() -> App {
     }
 }
 
-/// The crates About thanks (handover §7.7, §11), with the text reader's models.
+/// The crates About thanks (handover §7.7, §11), with the text reader's models: CC BY-SA 4.0 (they inherit the
+/// HierText dataset's licence), credited in the words their author asks for.
 pub fn credits() -> Vec<String> {
     [
         "Slint (GPL-3.0)",
@@ -69,7 +70,7 @@ pub fn credits() -> Vec<String> {
         "base64 (MIT or Apache-2.0)",
         "image (MIT or Apache-2.0)",
         "ocrs and rten, by Robert Knight (MIT or Apache-2.0)",
-        "ocrs-models: the English text detection and recognition models (Apache-2.0)",
+        "Ocrs models (https://github.com/robertknight/ocrs-models), trained on the HierText dataset by Google Research. Licensed under CC BY-SA 4.0.",
         "ureq and rustls (MIT or Apache-2.0)",
         "zxing-android-embedded (Apache-2.0)",
     ]
