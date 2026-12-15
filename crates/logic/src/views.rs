@@ -833,8 +833,9 @@ pub fn goals(k: &Kept, style: &Style) -> Vec<Item> {
         .map(|g| {
             let pc = ledger::goal_percent(g, &book.txns);
             let saved = ledger::saved(g, &book.txns);
+            // "want it by 1 Mar 2027", or just "no date" (it said "want it by no date"; handover §5.8)
             let by = dates::parse(&g.by)
-                .map(dates::day_month_year)
+                .map(|d| fill("go_want_by", &[&dates::day_month_year(d)]))
                 .unwrap_or_else(|| w("bm_no_date").to_lowercase());
             let mut line = format!(
                 "{} · {}",
@@ -845,7 +846,7 @@ pub fn goals(k: &Kept, style: &Style) -> Vec<Item> {
                         &money::whole(g.target_cents, style)
                     ]
                 ),
-                fill("go_want_by", &[&by])
+                by
             );
             if !g.account.is_empty() {
                 line.push_str(&format!(" · {}", book.account_name(&g.account)));
