@@ -2,7 +2,7 @@
 
 # Plenty Budget: design handover for the Rust rewrite
 
-**For:** Claude Code, building Plenty Budget again in Rust on Plenty Core. **From:** the Plenty Budget design chat, 14 December 2026, after reading the repo (`main` at 541625a, 0.2.1; the branches `p3-budget-020`, `p3-budget-021` and `p2-screens`; the screenshots on `ci-results`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core look changes 1.2.0, Plenty Core's icon set (`crates/plenty-ui/ui/icons/`), the app's card and the rewrite handover 1.1.0. **Replaces:** `20261212 Plenty Budget rewrite handover 1.1.0.md` and this handover's 1.0.0; move both to `9-Old/`. **New in 1.1.0:** every Settings icon is Plenty Core's own drawing (§4 #20, §7.1, §12 #10), on Declan's note that some weren't standard.
+**For:** the build session, building Plenty Budget again in Rust on Plenty Core. **From:** the Plenty Budget design chat, 14 December 2026, after reading the repo (`main` at 541625a, 0.2.1; the branches `p3-budget-020`, `p3-budget-021` and `p2-screens`; the screenshots on `ci-results`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core look changes 1.2.0, Plenty Core's icon set (`crates/plenty-ui/ui/icons/`), the app's card and the rewrite handover 1.1.0. **Replaces:** `20261212 Plenty Budget rewrite handover 1.1.0.md` and this handover's 1.0.0; move both to `9-Old/`. **New in 1.1.0:** every Settings icon is Plenty Core's own drawing (§4 #20, §7.1, §12 #10), on Declan's note that some weren't standard.
 
 Budget is turn 5 of 14 in the move to Rust. It follows Calculator: where Calculator's handover already settled something shared (the Settings page style, Make it yours, About, the Recycle bin, first open), Budget does it the same way. Where this handover and `plenty-ui` disagree, fix `plenty-ui` first (Standard §17 rule 9), not the app.
 
@@ -29,7 +29,7 @@ Budget is turn 5 of 14 in the move to Rust. It follows Calculator: where Calcula
 
 ## 1. Read this first
 
-- **Rules that never bend:** no Claude credit anywhere (no `Co-Authored-By`, no `Claude-Session`, nothing in commits, PRs, notes, files or comments); commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
+- **Rules that never bend:** commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
 - **Outline first.** Before writing code, give Declan the rewrite outline the Standard asks for (§17 rule 7): what you'll build, in what order, the crates, how long. Wait for his go. This handover is what the outline is built from.
 - **Our own code.** Today's Kotlin is a guide to what the app does. Don't copy it, or Fossify's, or any other project's (Actual Budget, Ivy Wallet and Cashew were ideas only). Record shapes, ids, keys and file formats are facts and must stay exactly as §9 says.
 - **Android first.** No iPhone work, designs or documents.
@@ -524,7 +524,7 @@ Candidates. Test each on the Pixel 9a, run `cargo deny`, credit each in About an
 - The pictures → `/srv/plenty-inbox/4-Apps/Budget/Designs/` (unzip `20261214 Plenty Budget design pictures 1.1.0.zip` there; the zip itself isn't needed after)
 - `20261212 Plenty Budget rewrite handover 1.1.0.md` and `20261214 Plenty Budget design handover 1.0.0.md` (if filed) → `/srv/plenty-inbox/9-Old/`
 
-Then a Claude Code session updates the card (`4-Apps/Budget/README.md`: the handover line, and "Next" pointing at this handover) and adds a line to `Inbox-log.md`.
+Then a build session updates the card (`4-Apps/Budget/README.md`: the handover line, and "Next" pointing at this handover) and adds a line to `Inbox-log.md`.
 
 **The pictures** (390 px wide at 2×, true black; amounts and account colours made up):
 
@@ -561,4 +561,4 @@ Then a Claude Code session updates the card (`4-Apps/Budget/README.md`: the hand
 | `20261214 Plenty Budget Settings Recycle bin.png` | The bin with Bring it back (§4 #16) |
 | `20261214 Plenty Budget Widget and shortcuts.png` | The widget's three states and the shortcuts (§5.13) |
 
-The live design canvas these came from is Declan's, in Claude ("Plenty Budget design").
+The live design canvas these came from is Declan's ("Plenty Budget design").
