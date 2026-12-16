@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), on `main` and `rust`, VERSION_CODE 4 (APKs 41, 42, 43), on **Plenty Core 0.17.0** (8fb511d, Budget's pieces released). Before it: 0.2.1 (beta), Kotlin.
+Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at 8f9c39f`), on `main` and `rust`, VERSION_CODE 4 (APKs 41, 42, 43), on **Plenty Core 0.17.0** (8fb511d, Budget's pieces released). Before it: 0.2.1 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
