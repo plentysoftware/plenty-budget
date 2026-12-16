@@ -1,15 +1,16 @@
 # household-release: success
 
-- commit: 8f9c39f84817772279d307c9d058bf1320fdf9bf
+- commit: 0b80a327dfbd9cef4f908ac38e5e5206c1f94178
 - ref: main
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/49455067434
-- time: 2026-12-15T04:00:41Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/49731981838
+- time: 2026-12-16T06:39:18Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+
 > Task :app:compileFossReleaseJavaWithJavac
 > Task :app:mergeFossReleaseGeneratedProguardFiles
 > Task :app:compressFossReleaseJavaRes
@@ -22,7 +23,7 @@
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797305450762.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797401404003.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -32,7 +33,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m
+BUILD SUCCESSFUL in 2m 58s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -107,7 +108,6 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Categories > Add a category: opened a new screen
 - Settings > Categories > Add a category > ✓ Spending: **nothing happened**
 - Settings > Categories > Add a category > Money in: opened a new screen
-- Settings > Categories > Add a category > Recycle bin: opened a new screen
 - Settings > Categories > Add a category > Accounts: opened a new screen
 - Settings > Categories > Add a category > Categories: opened a new screen
 - Settings > Categories > Add a category > Bills and pay: opened a new screen
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:P-aNUIluShZTcCDvm_r2nss5TJcHJdnN-0-n9j0YRXEqQPEtY6DPSc-8dpEtnKxFCAL3tOHR", "dev_yUkWNPiH.", "on", null]], "records": {}}
-- uninstalled and installed again: {"devices": [["s1:P-aNUIluShZTcCDvm_r2nss5TJcHJdnN-0-n9j0YRXEqQPEtY6DPSc-8dpEtnKxFCAL3tOHR", "dev_yUkWNPiH.", "removed", "dev_rNburwFvDOqV"], ["s1:P-aNUIluShZTcCDvm_r2nss5TJcHJdnN-0-n9j0YRXEqQPEtY6DPSc-8dpEtnKxFCAL3tOHR", "dev_rNburwFv.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:P-aNUIluShZTcCDvm_r2nss5TJcHJdnN-0-n9j0YRXEqQPEtY6DPSc-8dpEtnKxFCAL3tOHR", "dev_yUkWNPiH.", "removed", "dev_rNburwFvDOqV"], ["s1:P-aNUIluShZTcCDvm_r2nss5TJcHJdnN-0-n9j0YRXEqQPEtY6DPSc-8dpEtnKxFCAL3tOHR", "dev_rNburwFv.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:cHPBW8aXLLRklXIomiH1ubREjQDLdEhx2DtsQwU-ztd8a8BlctkGVjCYyxiz6yY8KLaEAhG8", "dev_rB7TKGmL.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:cHPBW8aXLLRklXIomiH1ubREjQDLdEhx2DtsQwU-ztd8a8BlctkGVjCYyxiz6yY8KLaEAhG8", "dev_rB7TKGmL.", "removed", "dev_XlDZGP4fL8uo"], ["s1:cHPBW8aXLLRklXIomiH1ubREjQDLdEhx2DtsQwU-ztd8a8BlctkGVjCYyxiz6yY8KLaEAhG8", "dev_XlDZGP4f.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:cHPBW8aXLLRklXIomiH1ubREjQDLdEhx2DtsQwU-ztd8a8BlctkGVjCYyxiz6yY8KLaEAhG8", "dev_rB7TKGmL.", "removed", "dev_XlDZGP4fL8uo"], ["s1:cHPBW8aXLLRklXIomiH1ubREjQDLdEhx2DtsQwU-ztd8a8BlctkGVjCYyxiz6yY8KLaEAhG8", "dev_XlDZGP4f.", "on", null]], "records": {}}
 2 problems
 ```
