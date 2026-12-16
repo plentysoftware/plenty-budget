@@ -1,0 +1,107 @@
+# Screens check: org.plentysoftware.budget.debug
+
+## Problems
+
+None.
+
+## dark
+
+- `001.png` dark: first open 1
+- `002.png` dark: first open 2
+- `003.png` dark: first open 3
+- `004.png` dark: main screen
+- `005.png` dark: Settings
+- `006.png` dark: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `007.png` dark: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `008.png` dark: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `009.png` dark: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `010.png` dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `011.png` dark: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `012.png` dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `013.png` dark: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: opened another app or Android's own screen
+  - Choose what to import: opened another app or Android's own screen
+- `014.png` dark: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `015.png` dark: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `016.png` dark: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `017.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+  - Bring in a statement. CSV, QIF or OFX, from your bank or another app. Adds only what isn't here yet.: opened another app or Android's own screen
+  - Export activity as CSV. A spreadsheet of every entry. It has no password, so keep it safe.: opened another app or Android's own screen
+- `018.png` dark: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `019.png` dark: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `020.png` dark: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `021.png` dark: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `022.png` dark: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `023.png` dark: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `024.png` dark: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `025.png` dark: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `026.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `027.png` dark: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `028.png` dark: Settings › Accounts
+  - Accounts: opened Accounts
+- `029.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00
+  - Bills, Automatic payments and bigger costs, $0.00: opened Change an account
+- `030.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 1 of 8 (switched)
+  - Colour 1 of 8: switched on, then back
+- `031.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 1 of 8, chosen (switched)
+  - Colour 1 of 8, chosen: switched (no change shown), then back
+- `032.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 2 of 8 (switched)
+  - Colour 2 of 8: switched on, then back
+- `033.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 2 of 8, chosen (switched)
+  - Colour 2 of 8, chosen: switched (no change shown), then back
+- `034.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 3 of 8 (switched)
+  - Colour 3 of 8: switched on, then back
+- `035.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 3 of 8, chosen (switched)
+  - Colour 3 of 8, chosen: switched (no change shown), then back
+- `036.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 4 of 8 (switched)
+  - Colour 4 of 8: switched on, then back
+- `037.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 4 of 8, chosen (switched)
+  - Colour 4 of 8, chosen: switched (no change shown), then back
+- `038.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 5 of 8 (switched)
+  - Colour 5 of 8: switched on, then back
+- `039.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 5 of 8, chosen (switched)
+  - Colour 5 of 8, chosen: switched (no change shown), then back
+- `040.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 6 of 8 (switched)
+  - Colour 6 of 8: switched on, then back
+- `041.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 6 of 8, chosen (switched)
+  - Colour 6 of 8, chosen: switched (no change shown), then back
+- `042.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 7 of 8 (switched)
+  - Colour 7 of 8: switched on, then back
+- `043.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 7 of 8, chosen (switched)
+  - Colour 7 of 8, chosen: switched (no change shown), then back
+- `044.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 8 of 8 (switched)
+  - Colour 8 of 8: switched on, then back
+- `045.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 8 of 8, chosen (switched)
+  - Colour 8 of 8, chosen: switched (no change shown), then back
+- `046.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Save
+  - Save: opened Accounts
+  - (came back to Settings, not Change an account)
+  - (came back to Home, not Accounts)
+  - (came back to , not Settings)
