@@ -4,7 +4,11 @@
 //! Backups (Plenty Core's schedule), the settings file and Plenty Connect's settings copy, and What's stored.
 //! Everything is read and written through the engine, so 0.2.1 reads what this writes and the other way.
 
+use std::collections::HashSet;
+
+use budget::record::{Goal, Meta, Record, Recurring, Txn};
 use budget::statement::{self, Row};
+use budget::sync::{server_id, split_id, COLLECTION};
 use plenty_backup::schedule::{self, Every};
 use serde_json::{json, Map, Value};
 
@@ -62,9 +66,101 @@ pub fn take_settings(k: &mut Kept, v: &Value) -> usize {
     n
 }
 
-/// Budget's backup file (Choose what to export, Transfer between devices, Backups): its name and bytes.
+/// How long the bin keeps things (30 days, ms).
+const BIN_KEEP_MS: i64 = 30 * 86_400_000;
+
+/// A binned record's fields (no `meta`), when it reads as its kind.
+fn fields_of<R: Record>(o: &Map<String, Value>) -> Option<Map<String, Value>> {
+    R::read(o).ok().map(|r| r.fields())
+}
+
+/// The recycle bin for a backup (17 Dec, Declan: every backup carries the bin): each entry, bill and goal waiting
+/// there, `{"id": its server id, "at": when it went in, "data": its fields}`.
+fn bin_for_backup(k: &Kept) -> Vec<Value> {
+    k.store
+        .bin(COLLECTION)
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|s| {
+            let (kind, _) = split_id(&s.id)?;
+            let o = s.data.as_object()?;
+            let data = match kind {
+                Txn::KIND => fields_of::<Txn>(o),
+                Recurring::KIND => fields_of::<Recurring>(o),
+                Goal::KIND => fields_of::<Goal>(o),
+                _ => None,
+            }?;
+            Some(json!({"id": s.id, "at": s.deleted_at.unwrap_or(0), "data": data}))
+        })
+        .collect()
+}
+
+/// A binned record from a backup as it's kept here (sound, its id the one it was binned under, no sync details).
+fn kept_again<R: Record>(o: &Map<String, Value>, id: &str) -> Option<Map<String, Value>> {
+    let mut r = R::read(o).ok()?;
+    if r.id() != id || !r.sound() {
+        return None;
+    }
+    *r.meta_mut() = Meta::default();
+    Some(r.stored())
+}
+
+/// Puts what a backup's bin held back into the bin, each with the time it went in: never live, never over anything
+/// here with its id (live or binned), and nothing that has waited 30 days. Returns how many went in.
+fn bin_back(k: &Kept, now: i64, bin: &[Value]) -> usize {
+    let mut n = 0;
+    for e in bin {
+        let Some(sid) = e.get("id").and_then(Value::as_str) else {
+            continue;
+        };
+        let at = e.get("at").and_then(Value::as_i64).unwrap_or(0);
+        if at <= 0 || now.saturating_sub(at) >= BIN_KEEP_MS {
+            continue;
+        }
+        let Some(o) = e.get("data").and_then(Value::as_object) else {
+            continue;
+        };
+        let Some((kind, id)) = split_id(sid) else {
+            continue;
+        };
+        let data = match kind {
+            Txn::KIND => kept_again::<Txn>(o, id),
+            Recurring::KIND => kept_again::<Recurring>(o, id),
+            Goal::KIND => kept_again::<Goal>(o, id),
+            _ => None,
+        };
+        let Some(data) = data else { continue };
+        if !matches!(k.store.get(COLLECTION, sid), Ok(None)) {
+            continue;
+        }
+        if k.store
+            .put(COLLECTION, sid, Value::Object(data), now)
+            .is_err()
+        {
+            continue;
+        }
+        if k.store.delete(COLLECTION, sid, at).is_ok() {
+            n += 1;
+        } else {
+            // never left live
+            let _ = k.store.forget(COLLECTION, sid);
+        }
+    }
+    n
+}
+
+/// Takes out of a list brought in what this phone has in its bin (it stays there, not brought back to life).
+/// Returns how many.
+fn drop_binned<R: Record>(list: &mut Vec<R>, binned: &HashSet<String>) -> usize {
+    let before = list.len();
+    list.retain(|r| !binned.contains(&server_id(R::KIND, r.id())));
+    before.saturating_sub(list.len())
+}
+
+/// Budget's backup file (Choose what to export, Transfer between devices, Backups): its name and bytes. It carries
+/// the recycle bin too.
 pub fn backup(k: &Kept) -> Option<(String, Vec<u8>)> {
-    budget::backup::export(&k.book, |h| k.photo(h)).ok()
+    budget::backup::export_with_bin(&k.book, &bin_for_backup(k), |h| k.photo(h)).ok()
 }
 
 /// Export everything and Transfer between devices: (name, type, bytes).
@@ -83,12 +179,29 @@ pub fn export_everything(k: &Kept) -> Option<(String, String, Vec<u8>)> {
 pub fn bring_in(k: &mut Kept, phone: &dyn Phone, bytes: &[u8]) -> Result<String, String> {
     let has = |h: &str| k.has_photo(h);
     let mut book = k.book.clone();
-    let got = budget::backup::bring_in(&mut book, bytes, has).map_err(|_| w("bd_not_backup"))?;
+    let mut got =
+        budget::backup::bring_in(&mut book, bytes, has).map_err(|_| w("bd_not_backup"))?;
+    let binned: HashSet<String> = k
+        .store
+        .bin(COLLECTION)
+        .unwrap_or_default()
+        .into_iter()
+        .map(|s| s.id)
+        .collect();
+    if !binned.is_empty() {
+        got.txns = got
+            .txns
+            .saturating_sub(drop_binned(&mut book.txns, &binned));
+        let others =
+            drop_binned(&mut book.recurring, &binned) + drop_binned(&mut book.goals, &binned);
+        got.others = got.others.saturating_sub(others);
+    }
     for (name, b) in &got.photos {
         let _ = k.keep_photo(name, b);
     }
     k.book = book;
     k.commit(phone.now()).map_err(|p| p.0)?;
+    bin_back(k, phone.now(), &got.bin);
     crate::act::changed(phone);
     Ok(got.words())
 }
@@ -284,5 +397,59 @@ mod tests {
         assert!(take_settings(&mut k2, &copy) > 0);
         assert!(!k2.state.settings.rollover);
         assert!(whats_stored(&k).contains("2 entries"));
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let d = tempfile::tempdir().unwrap();
+        let mut k = Kept::open(d.path()).unwrap();
+        let f = Fake::new(1_796_511_600_000, None);
+        let accounts = budget::starter::accounts(&budget::starter::choices(), 1).unwrap();
+        crate::act::set_up(&mut k, accounts, "both", &f).unwrap();
+        let t1 = Txn::new("t1", "expense", 1250, "a_spending", "2026-12-05", 1);
+        crate::act::save_txn(&mut k, t1, &f).unwrap();
+        let t2 = Txn::new("t2", "expense", 995, "a_spending", "2026-12-06", 1);
+        crate::act::save_txn(&mut k, t2, &f).unwrap();
+        let (_, before) = backup(&k).unwrap();
+        crate::act::to_bin(&mut k, Txn::KIND, &["t2".into()], &f).unwrap();
+        let at = k
+            .store
+            .get(COLLECTION, "txn.t2")
+            .unwrap()
+            .unwrap()
+            .deleted_at;
+        assert!(at.is_some());
+        // a backup from before it was binned leaves it in this phone's bin
+        bring_in(&mut k, &f, &before).unwrap();
+        let here = k.store.get(COLLECTION, "txn.t2").unwrap().unwrap();
+        assert!(here.deleted);
+        assert_eq!(k.book.txns.len(), 1);
+
+        let (_, bytes) = backup(&k).unwrap();
+        let d2 = tempfile::tempdir().unwrap();
+        let mut k2 = Kept::open(d2.path()).unwrap();
+        bring_in(&mut k2, &f, &bytes).unwrap();
+        assert_eq!(k2.book.txns.len(), 1);
+        assert_eq!(k2.book.txns[0].id, "t1");
+        let binned = k2.store.get(COLLECTION, "txn.t2").unwrap().unwrap();
+        assert!(binned.deleted);
+        assert_eq!(binned.deleted_at, at);
+        assert_eq!(k2.bin_rows().len(), 1);
+
+        // again: nothing more, nothing live
+        assert_eq!(
+            bring_in(&mut k2, &f, &bytes).unwrap(),
+            "Added 0 accounts, 0 categories and 0 transactions."
+        );
+        assert_eq!(k2.bin_rows().len(), 1);
+        assert_eq!(k2.book.txns.len(), 1);
+        assert_eq!(
+            k2.store
+                .get(COLLECTION, "txn.t2")
+                .unwrap()
+                .unwrap()
+                .deleted_at,
+            at
+        );
     }
 }

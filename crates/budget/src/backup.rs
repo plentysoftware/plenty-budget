@@ -27,6 +27,9 @@ pub const ZIP_NAME: &str = "plenty-budget-backup.zip";
 pub const MAX_RECORDS: usize = 200_000;
 /// The biggest `budget.json` read (50 MB).
 pub const MAX_JSON: u64 = 50 * 1024 * 1024;
+/// The recycle bin's key (17 Dec): entries, bills and goals waiting there, each `{"id": its server id, "at": when
+/// it went in, "data": its fields}`. 0.2.1 and the first Rust builds read only the lists, so they leave it.
+pub const BIN_KEY: &str = "bin";
 
 /// Something that stopped a file coming in, in plain words.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -68,7 +71,20 @@ pub fn export(
     book: &Book,
     photo: impl Fn(&str) -> Option<Vec<u8>>,
 ) -> Result<(String, Vec<u8>), std::io::Error> {
-    let text = serde_json::to_vec(&json(book)).map_err(std::io::Error::other)?;
+    export_with_bin(book, &[], photo)
+}
+
+/// [`export`], with the recycle bin under [`BIN_KEY`].
+pub fn export_with_bin(
+    book: &Book,
+    bin: &[Value],
+    photo: impl Fn(&str) -> Option<Vec<u8>>,
+) -> Result<(String, Vec<u8>), std::io::Error> {
+    let mut v = json(book);
+    if let (false, Some(o)) = (bin.is_empty(), v.as_object_mut()) {
+        o.insert(BIN_KEY.into(), Value::Array(bin.to_vec()));
+    }
+    let text = serde_json::to_vec(&v).map_err(std::io::Error::other)?;
     let mut seen = std::collections::HashSet::new();
     let mut found = Vec::new();
     for r in &book.receipts {
@@ -115,6 +131,8 @@ pub struct Brought {
     pub others: usize,
     /// Photos to keep (name, bytes), each already checked.
     pub photos: Vec<(String, Vec<u8>)>,
+    /// What waited in the recycle bin ([`BIN_KEY`]), as written, for the app to put back in its bin.
+    pub bin: Vec<Value>,
 }
 
 impl Brought {
@@ -174,7 +192,20 @@ pub fn bring_in(
     if o.get("kind").and_then(Value::as_str) != Some(KIND) {
         return Err(NotBudget);
     }
-    let mut got = Brought::default();
+    let mut got = Brought {
+        bin: o
+            .get(BIN_KEY)
+            .and_then(Value::as_array)
+            .map(|a| {
+                a.iter()
+                    .filter(|e| e.is_object())
+                    .take(MAX_RECORDS)
+                    .cloned()
+                    .collect()
+            })
+            .unwrap_or_default(),
+        ..Brought::default()
+    };
 
     let have: Vec<String> = book.accounts.iter().map(|a| a.id.clone()).collect();
     for a in read_kind::<Account>(o, "accounts") {
