@@ -1,5 +1,52 @@
 # Plenty Budget: status
 
+## 0.22.0 ready (18 Dec 2026, on `rust`; the main session releases)
+
+On **Plenty Core 0.32.0's content** (the submodule at Core `main` 43bf3ad, from 0.17.0; v0.32.0 is the same code). VERSION_CODE 5 (APKs 51, 52, 53). Release note: `.github/release-note.md`. Runs: **paused 18 Dec (laptop heat) while the code commit's (d301dee) Build, Screens and Household ran on GitHub; not yet seen green. Next: check those runs, fix anything red, fill in the run ids here.** Code, version, release note and this list are done.
+
+**Plenty Core 0.32.0's changes, done:**
+- `Tapped::Move(m)` answered as the moves were before; `Tapped::Open(url)` opens Help's Plenty Software row; Help opens the help page (Core 0.18.0).
+- **The restore:** nothing to hand Plenty Connect. Budget's records keep their own ids (`<kind>.<id>`, 0.2.1's) and a first sync pulls everything before sending, so your own entries, bills, goals and receipts already come back after a reinstall or on a new phone, as yours; `AppInfo` already sent `group` and `install`. Household (plenty-apps' shared check, now also on `rust`) runs its reinstall and leave-and-join-again scenarios.
+- Slint from `plenty-core/tools/slint.sh` (Build, Release, Screens, `tools/build-rust.sh` for Household); licence `GPL-3.0-only`.
+- `privacy` in `Ctx`; `export` in `settings::App` is **no password and no Plenty Connect details** (Budget's file carries neither: Your data and Transfer no longer mention them).
+- Receipt photos (Choose a photo) through Android's photo picker (`files::Pick::Image`).
+- **The privacy round's pieces:** Offline mode (Budget reaches only your own Plenty Connect, which it stops), Is this app genuine? in About. Budget's own Privacy page (What leaves this phone, its own Our promise) gets them as Plenty Core's page does (a copy of Core's private `with_privacy`: a Core item).
+- Screens: `PLENTY_SCREENS_BEFORE=tools/screens-before.sh` (screenshots allowed, plus made-up accounts, categories, this month's entries and a plan as 0.2.1's files), 180 minutes; Gradle with 4 GB.
+
+**Findings fixed** (Phone click-through 1.2.0 §22; alignment findings part 1 §7):
+- UI 4: with nothing planned, Home's card says **Spent so far** "$12.50" and "$12.50 spent · nothing planned yet: plan it on the Budget tab" (no ⚠, no red, no 100%), tested.
+- UI 3: the categories sit straight under the amount, so they show above the keyboard while the amount is typed and Save doesn't move under the finger when it closes.
+- UI 5: Activity names the account alone under a category title ("Eating out" over "Spending"; tested); the Budget tab's hint says "Tap Money in or a planned amount to change it."
+- UI 2: the first questions' lines are short ("Log what comes in and goes out.", "Plan each category, then tick it off.", "A plan that fills in as you log."); Both stays chosen to start (the handover's suggestion).
+- Part 1 §7.1: Home with nothing planned and nothing in or out is one line and one button ("Nothing in or out yet" · Add money in or out), Standard §6.2. §7.2 (five tab labels running together at large text): Plenty Core 0.32.0. §7.3 (the walk ending at Accounts): Core 0.32.0's walk; made-up money gives it more to see. §7.5: STATUS's stale "Next" and "Before release" are gone.
+- Broken 1 and Missing 6 (Join with the camera denied, no paste): **left for Plenty Core 0.33.0's Join Plenty Connect flow** (the brief, step 5).
+
+**Feature parity (0.22.0)** — 0.2.1's README and screens, the handover, the family review answers and the Standard 3.3.0:
+- [x] Five tabs: Home, Activity, Scan, Budget, Insights
+- [x] Accounts with a starting balance, what each is for, counting towards Left to spend or for saving; colours; Write your own
+- [x] Left to spend for the month or fortnight with a day's share (and Spent so far while nothing is planned)
+- [x] The budget sheet: Plan, Spent and Left per category and account, Money in, Still to plan, Not planned, Put aside
+- [x] Every dollar, Budget sheet or Both; monthly (any day 1 to 28) or fortnightly, with rollover
+- [x] Scanning receipts on the phone (Take a photo or Choose a photo): items, suggested categories, the total checked, a duplicate check, the photo kept if you like, several photos for a long receipt
+- [x] Bills and pay that put themselves down or wait under Coming up; reminders with Mark paid
+- [x] Savings goals with Want it by
+- [x] Insights by week, month or year, by category and by account
+- [x] CSV, QIF and OFX statements in; the activity CSV out (with the formula guard)
+- [x] Budget's own backup file; Transfer between devices (all six buttons); scheduled backups carrying the recycle bin
+- [x] The recycle bin with Undo, explained once
+- [x] Plenty Connect (with receipt photos where the server keeps them) and Other ways to sync; your own back after a reinstall
+- [x] The Left to spend widget; two icon shortcuts
+- [x] Make it yours, Accessibility, Language and region, Format, Notifications, Permissions
+- [x] Privacy and security: App lock, Hide from screenshots, **Offline mode (new)**; About with App and Core versions, Privacy last, **Is this app genuine? (new)**
+- [x] Join Plenty Connect from first open (QR) and from Settings (QR or paste)
+- [ ] Join by pasting a link from first open, or with the Plenty Connect already on the phone — **waits for Plenty Core 0.33.0** (the brief)
+- [ ] Share privately for receipt photos (the privacy round's table names Budget) — **belongs in Plenty Core**: the shell's `share_files` is where every app's files go out (a Core item)
+- [x] The private keyboard (the privacy round's table: "Budget (account numbers)") — nothing to turn on: Budget keeps no account numbers (an account has a name, a purpose and a colour), and App lock's and the backup password's boxes are Plenty Core's
+- [ ] A group title for bill notifications ("3 bills due tomorrow") — **needs Plenty Core** (its notifications have no group title; Android groups them without one)
+- [ ] Tablet layouts of the handover's §5.12 — **needs Declan's eye on a tablet** (decided 15 Dec: one and two a row everywhere until a tablet check; no tablet here)
+
+**Left, and why:** real shop receipts (Declan's, held since 15 Dec: no camera shots from here); the phone round (the main session's); README screenshots, the website's and F-Droid's pictures, one tagline everywhere and the inbox card (the main session's, at the 0.22.0 milestone).
+
 ## Version
 
 Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at 8f9c39f`), on `main` and `rust`, VERSION_CODE 4 (APKs 41, 42, 43), on **Plenty Core 0.17.0** (8fb511d, Budget's pieces released). Before it: 0.2.1 (beta), Kotlin.
@@ -10,7 +57,6 @@ Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at 8f9c39f
 - **Part 2 (15 Dec, done):** `crates/logic` finished (15 tests: Plenty Connect's round with photos, Your data, Backups, Other ways to sync, Settings pages, Check receipt, the screens in words, reminders and Mark paid, the widget and shortcuts); `crates/app` (every screen of handover §5 and §7, built for Android); `android/` (0.2.1's names kept); Build (fmt, clippy, tests, licences, Android clippy, three debug APKs with the text reader's models) and Release as Warranty's. `docs/REWRITE.md` has the ticks (**A** = in the app).
 - **Part 3 (15 Dec, the Pixel 9a check, done):** GitHub's debug APK checked on the Pixel with made-up data (below); 19 things fixed on `rust` and 5 on Plenty Core's `budget-core` (Check green). Screenshots in `/srv/plenty-inbox/4-Apps/Budget/20261215 Budget 0.21.0 Pixel screenshots/`.
 - **Released (15 Dec):** Plenty Core 0.17.0 with Budget's pieces, the submodule moved to it, then 0.21.0 (beta) to GitHub, F-Droid and the website.
-- **Next:** Declan tries real receipts (Woolworths, Coles, Bunnings, a petrol station) and the click-tests on the card; anything they find goes in 0.21.1.
 
 ## Checked on the Pixel 9a (15 Dec, part 3)
 
@@ -47,10 +93,6 @@ Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at 8f9c39f
 ## Held (waiting for Declan's go)
 
 - Nothing.
-
-## Before release
-
-- Declan's real receipts (Woolworths, Coles, Bunnings, a petrol station) on the Pixel; Plenty Core released with Budget's pieces and the submodule moved to it.
 
 ## For the Plenty Core chat
 
