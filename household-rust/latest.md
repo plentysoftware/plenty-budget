@@ -1,15 +1,18 @@
 # household-rust: success
 
-- commit: d301deee11e2280e83541d9915d790af16544338
+- commit: f56d0d0a232d88fc5b8a21a1ba6aaecd4507c700
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/50245931414
-- time: 2026-12-18T07:37:41Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/50373634346
+- time: 2026-12-18T19:54:59Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -87,7 +90,7 @@ w: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connec
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797578674074.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797623188428.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -97,7 +100,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 13s
+BUILD SUCCESSFUL in 1m 52s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.budget.debug before its first start (run-as)
@@ -125,9 +128,6 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev__zD8cwYq.", "on", null]], "records": {}}
-- screenshots allowed in org.plentysoftware.budget.debug before its first start (run-as)
-- uninstalled and installed again: {"devices": [["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev__zD8cwYq.", "removed", "dev_vOXwYPA9O62Z"], ["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev_vOXwYPA9.", "on", null]], "records": {}}
-- left and joined again: {"devices": [["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev__zD8cwYq.", "removed", "dev_vOXwYPA9O62Z"], ["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev_vOXwYPA9.", "on", null], ["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev_4kfIO4CH.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [], "records": {}}
 2 problems
 ```

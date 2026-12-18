@@ -3,7 +3,7 @@
 ## Problems
 
 - Nothing happened after tapping **Settings > Start fresh > Both. A plan that fills in as you log.**
-- Leave and join again: the app got a new device instead of its own back (its things aren't its own any more)
+- Fresh install after Plenty Connect was joined: the app didn't join through Use Plenty Connect?
 - screenshots allowed in org.plentysoftware.budget.debug before its first start (run-as)
 
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -93,34 +93,7 @@ Settings > Start fresh > Next > Done
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev__zD8cwYq.", "on", null]], "records": {}}
-
-- screenshots allowed in org.plentysoftware.budget.debug before its first start (run-as)
-
-![reinstalled: first open 1](shots/016-reinstalled-first-open-1.png)  
-reinstalled: first open 1
-
-![reinstalled: after Use Plenty Connect](shots/017-reinstalled-after-use-plenty-connect.png)  
-reinstalled: after Use Plenty Connect
-
-![reinstalled: first open 2](shots/018-reinstalled-first-open-2.png)  
-reinstalled: first open 2
-
-- uninstalled and installed again: {"devices": [["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev__zD8cwYq.", "removed", "dev_vOXwYPA9O62Z"], ["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev_vOXwYPA9.", "on", null]], "records": {}}
-
-![reinstalled: main screen](shots/019-reinstalled-main-screen.png)  
-reinstalled: main screen
-
-![Plenty Connect page](shots/020-plenty-connect-page.png)  
-Plenty Connect page
-
-![left Plenty Connect](shots/021-left-plenty-connect.png)  
-left Plenty Connect
-
-![join screen](shots/022-join-screen.png)  
-join screen
-
-- left and joined again: {"devices": [["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev__zD8cwYq.", "removed", "dev_vOXwYPA9O62Z"], ["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev_vOXwYPA9.", "on", null], ["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev_4kfIO4CH.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -138,5 +111,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-ymYcQ0
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-F3ncCE
 ```
