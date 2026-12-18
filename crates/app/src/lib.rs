@@ -79,6 +79,10 @@ pub type GotText = Box<dyn FnOnce(Option<String>) + Send>;
 pub trait AppPhone: Phone {
     /// Opens a link (the privacy policy, feedback, Help).
     fn open_link(&self, _url: &str) {}
+    /// Is this app genuine? (Some(true): signed with the Plenty app key alone; None when the phone didn't say.)
+    fn genuine(&self) -> Option<bool> {
+        None
+    }
     /// One of Android's own settings pages (`notifications`, `app`, `accessibility`).
     fn open_system(&self, _page: &str) {}
     /// Hide from screenshots.
@@ -282,6 +286,8 @@ pub(crate) struct Picking {
 /// What's on screen besides what's kept.
 pub(crate) struct Ui {
     pub(crate) k: Arc<Mutex<Kept>>,
+    /// Is this app genuine? (the app's signature against the Plenty app key), asked once at start.
+    pub(crate) genuine: Option<bool>,
     pub(crate) nav: Nav,
     /// Activity's search and its account chip (None: All).
     pub(crate) query: String,
@@ -391,13 +397,27 @@ impl Ui {
             accent: ACCENT,
             phone_country: self.country.clone(),
             today: today(),
-            licence: "GPL-3.0".into(),
+            licence: "GPL-3.0-only".into(),
             credits: pages::credits(),
             internet: true,
             your_data: pages::your_data(),
             lock: (t.state.lock.on, t.state.lock.after_ms),
             online: pages::online(),
             phone_first_day: self.first_day.get(),
+            privacy: self.privacy(),
+        }
+    }
+
+    /// The privacy round's pieces Budget turns on (docs/PRIVACY-ROUND.md): offline mode (Budget reaches only your
+    /// own Plenty Connect, which it stops), and Is this app genuine? in About.
+    fn privacy(&self) -> plenty_ui::privacy::Privacy {
+        plenty_ui::privacy::Privacy {
+            pieces: plenty_ui::privacy::Pieces {
+                offline: true,
+                ..Default::default()
+            },
+            genuine: self.genuine,
+            ..Default::default()
         }
     }
 }
@@ -619,6 +639,40 @@ fn allowed(phone: &dyn AppPhone) -> pages::Allowed {
 }
 
 /// The pages Budget fills, or None for Plenty Core to build.
+
+/// Budget's own Privacy and security (What leaves this phone, its own Our promise) with the privacy round's rows, put
+/// in as Plenty Core puts them in its own page (`plenty_ui::shared`'s private `with_privacy`): Going online's
+/// switches join the page's Going online, the rest go before the last section.
+fn with_privacy(mut page: Page, extra: Vec<plenty_ui::settings::Section>) -> Page {
+    use plenty_ui::words::word;
+    let online = word("plenty_core_going_online").to_string();
+    let none = word("plenty_core_going_online_none").to_string();
+    let intro = [
+        word("plenty_core_going_online_info").to_string(),
+        word("plenty_core_going_online_info_fixed").to_string(),
+    ];
+    for sec in extra {
+        if sec.label.as_deref() == Some(online.as_str()) {
+            if let Some(own) = page
+                .sections
+                .iter_mut()
+                .find(|s| s.label.as_deref() == Some(online.as_str()))
+            {
+                own.rows.retain(
+                    |r| !matches!(r, Row::Note { text } if *text == none || intro.contains(text)),
+                );
+                own.rows.extend(sec.rows);
+                let first = plenty_ui::settings::going_online_intro(&own.rows);
+                own.rows.insert(0, first);
+                continue;
+            }
+        }
+        let at = page.sections.len().saturating_sub(1);
+        page.sections.insert(at, sec);
+    }
+    page
+}
+
 fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
     let client = phone.client();
     let joined = client.as_ref().is_some_and(|c| c.is_joined());
@@ -634,7 +688,10 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
     }
     let t = st.t();
     match id {
-        ids::PRIVACY => Some(pages::privacy(&t, &pages::online())),
+        ids::PRIVACY => Some(with_privacy(
+            pages::privacy(&t, &pages::online()),
+            plenty_ui::privacy::sections(&st.privacy(), &t.state.shared),
+        )),
         ids::BACKUPS => Some(budget_logic::data::backups_page(
             &t,
             phone.has_backup_password(),
@@ -855,6 +912,9 @@ fn set_value(
         c
     };
     if changed {
+        if key == "plenty_offline" {
+            kept::privacy_changed(&st.t());
+        }
         if key == "plenty_secure_screen" {
             phone.secure_screen(st.t().state.shared.hide_screens);
         }
@@ -1170,6 +1230,7 @@ pub fn run(
     let k = kept::kept(files_dir.as_deref(), phone.as_ref());
     let st = Rc::new(RefCell::new(Ui {
         k: k.clone(),
+        genuine: phone.genuine(),
         nav: Nav::default(),
         query: String::new(),
         account: None,
@@ -2154,6 +2215,9 @@ fn wire_settings(win: &BudgetWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
                     settings_action(&win, &mut s, phone.as_ref(), &id)
                 }
             }
+            // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0): answered as they were before
+            Tapped::Move(m) => settings_action(&win, &mut s, phone.as_ref(), m.id()),
+            Tapped::Open(url) => phone.open_link(&url),
             Tapped::Colour => {
                 if let Row::Colour {
                     title,

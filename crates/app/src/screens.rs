@@ -108,8 +108,30 @@ fn show_home(
         );
         return;
     }
+    // nothing planned and nothing in or out yet: one line and one button (Standard §6.2), not a page of $0.00
+    let nothing = {
+        let t = st.t();
+        t.book.txns.is_empty() && t.book.plans.iter().all(|p| p.cents == 0)
+    };
+    if nothing {
+        set_empty(
+            win,
+            &w("bd_home_empty"),
+            &w("bd_home_empty_body"),
+            &w("bd_home_empty_button"),
+        );
+        return;
+    }
     let h = views::home(&st.t(), today, st.step[0], style);
     win.set_period(h.period.into());
+    win.set_h_left_label(
+        w(if h.nothing_planned {
+            "bd_spent_so_far"
+        } else {
+            "bd_left_to_spend"
+        })
+        .into(),
+    );
     win.set_h_left(h.left.into());
     win.set_h_over(h.over);
     win.set_h_line(h.line.into());

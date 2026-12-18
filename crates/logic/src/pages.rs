@@ -53,6 +53,11 @@ pub fn app() -> App {
             make::note(&w("bd_shortcuts_note")),
         ],
         bottom_bar: true,
+        // Budget's file has no password and no Plenty Connect details (settings travel through the settings copy)
+        export: plenty_ui::settings::Export {
+            password: false,
+            connect: false,
+        },
     }
 }
 

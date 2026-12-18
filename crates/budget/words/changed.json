@@ -7,7 +7,7 @@
     "bd_carried": "%1$s includes %2$s carried over",
     "bd_privacy_leaves_note": "Nothing, unless you join Plenty Connect or pair another phone. Then everything goes to your own server: your records, your receipts and their photos, and your settings. Only you can open them there. There is no bank, card or online service in Budget.",
     "bd_nothing_coming": "No bills coming up. Add one under Bills and pay.",
-    "bd_tap_to_change": "Tap any underlined number to change it.",
+    "bd_tap_to_change": "Tap Money in or a planned amount to change it.",
     "bm_purpose": "What it's for",
     "bm_auto_info": "On the day it's due, Budget adds it to Activity. Off: it waits under Coming up for you to mark it paid, and Budget reminds you the day before."
   }

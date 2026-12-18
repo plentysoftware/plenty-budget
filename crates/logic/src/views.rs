@@ -79,8 +79,10 @@ pub struct Home {
     pub has_accounts: bool,
     /// The period's name.
     pub period: String,
-    /// Left to spend's amount.
+    /// Left to spend's amount (what's spent so far, when nothing is planned).
     pub left: String,
+    /// Nothing is planned for the period: the card says Spent so far, not Left to spend.
+    pub nothing_planned: bool,
     /// It's below zero.
     pub over: bool,
     /// "$887.60 of $1,500.00 spent · $34.02 a day", or "⚠ $42.10 over · $1,500.00 planned".
@@ -117,6 +119,19 @@ pub fn left_words(
     style: &Style,
 ) -> (String, bool, String, f32, String) {
     let l = ledger::left_to_spend(sheet, today);
+    // with nothing planned there's nothing to be over: the first expense isn't an overspend (the click-through)
+    if l.plan == 0 {
+        return (
+            money::format(l.spent, style, false),
+            false,
+            fill(
+                "bd_spent_nothing_planned",
+                &[&money::format(l.spent, style, false)],
+            ),
+            0.0,
+            w("bd_nothing_planned_spoken"),
+        );
+    }
     let over = l.left < 0;
     let amount = if over {
         format!("⚠ {}", money::format(l.left, style, false))
@@ -165,6 +180,7 @@ pub fn home(k: &Kept, today: Date, step: i64, style: &Style) -> Home {
     let p = period_at(&rules, today, step);
     let sheet = sheet_of(k, &p);
     let (left, over, line, used, used_spoken) = left_words(&sheet, today, style);
+    let nothing_planned = ledger::left_to_spend(&sheet, today).plan == 0;
     let accounts = active
         .iter()
         .map(|a| {
@@ -219,6 +235,7 @@ pub fn home(k: &Kept, today: Date, step: i64, style: &Style) -> Home {
         })
         .collect();
     Home {
+        nothing_planned,
         has_accounts: true,
         period: period::name(&p),
         left,
@@ -390,11 +407,17 @@ fn row_of(book: &Book, r: &ledger::DayRow<'_>, selected: &[String], style: &Styl
             } else {
                 t.note.clone()
             },
-            format!(
-                "{} · {}",
-                category_name(book, &t.category),
+            // the category isn't said twice when it's already the title ("Eating out" over "Spending", not over
+            // "Eating out · Spending": the click-through)
+            if t.note.is_empty() && !t.category.is_empty() {
                 book.account_name(&t.account)
-            ),
+            } else {
+                format!(
+                    "{} · {}",
+                    category_name(book, &t.category),
+                    book.account_name(&t.account)
+                )
+            },
             money::format(-t.cents, style, false),
         ),
     };

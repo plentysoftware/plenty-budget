@@ -1,30 +1,29 @@
-**Plenty Budget 0.21.0 (beta)**
+**Plenty Budget 0.22.0 (beta)**
 
-Rewritten in Rust on Plenty Core. Everything is where it was, and the update keeps it all: your accounts, entries, budget plans, bills and pay, savings goals, receipts and their photos, settings, the bin and Plenty Connect.
+The family alignment update: Plenty Budget moves to the same Plenty Core as every other Plenty app, with fixes from going through every screen on a phone.
 
-**Everything 0.2.1 did, still here:** five tabs (Home, Activity, Scan, Budget, Insights); several accounts with a starting balance, what each is for, and which count towards Left to spend or are for saving; Left to spend for the month or fortnight with a day's share; the budget sheet with Plan, Spent and Left per category and account, money in, Still to plan, Not planned and Put aside; Every dollar, Budget sheet or Both; monthly (from any day 1 to 28) or fortnightly budgets with rollover; scanning receipts read on the phone, with items, suggested categories, the total checked and a duplicate check, the photo kept if you like; bills and pay that put themselves down or wait under Coming up; savings goals; Insights by week, month or year, by category and by account; bringing in CSV, QIF and OFX statements and exporting a CSV; Budget's own backup file; Transfer between devices; scheduled backups; the recycle bin; Plenty Connect and Other ways to sync; the Left to spend widget; App lock and Hide from screenshots.
+**Fixed**
 
-**New:**
+- **Your first expense isn't an overspend:** with nothing planned yet, Home says what you've spent so far ("$12.50 spent · nothing planned yet") instead of a red warning.
+- **Home with nothing in it** says so in one line, with one button to add money in or out, instead of a page of $0.00.
+- **Adding an entry:** the categories sit straight under the amount, so they show above the keyboard while you type, and Save no longer jumps under your finger.
+- **Activity** no longer says a category twice ("Eating out" over "Spending", not "Eating out · Spending").
+- The Budget tab says which numbers you can tap: Money in and the planned amounts.
+- The first questions are shorter.
+- **Transfer between devices works:** Save to a folder, Share, Send to a device nearby, From a file, Scan another device's code and What's stored all do what they say, and say nothing about a password or Plenty Connect details, which Budget's file doesn't carry.
+- **Receipt photos** are picked with Android's photo picker, which never shows your other files' names.
+- **Help** opens the help page, and Help's Plenty Software row opens plentysoftware.org; About shows the Plenty Core version and ends with Privacy.
+- At large text the five bottom-bar labels no longer run into each other; long rows in Settings grow instead of overlapping.
+- Leaving Plenty Connect and joining again keeps this phone as the same device.
+- A text box only brings up the keyboard when you tap it, not when a scroll starts on it.
 
-- **Pick your accounts when you start:** tick Bills, Spending, Savings or Investments, and write in as many of your own as you like.
-- **Split a receipt across accounts:** each item has its own category and its own account.
-- **Up to 4 photos a receipt** for a long one, each read and added under the others: take another, or choose one you already took.
-- **Reminders the evening before a bill** that doesn't put itself down, with **Mark paid** right on the notification. Set the time in Settings › Notifications.
-- **A bar under Left to spend** on Home and on the widget, showing how much of the plan is used.
-- **A one-line summary on Insights:** where most of the money went, and how that compares with the time before.
-- **Change several entries at once:** hold an entry in Activity to select, then delete, change the category or move them to another account, with Undo.
-- **Shortcuts on Budget's icon:** Add an expense and Scan a receipt.
-- **Keeping track:** Budget's own settings page has a proper name.
-- **Bills and pay grouped:** Going out, Coming in, and Moving between accounts.
-- **Hide from screenshots is on to start** for new installs (an update keeps your choice).
+**New**
 
-**Also:**
+- **Privacy and security › Offline mode:** nothing leaves the phone, Plenty Connect included, until you turn it off.
+- **About › Is this app genuine?** checks this copy is Plenty Software's own build.
 
-- First open is one screen: Start fresh, Bring in a backup or Join Plenty Connect, then two quick choices.
-- Deleting asks nothing: the first time, Budget says how the recycle bin works; after that, "Moved to the bin" with Undo.
-- Overspending shows in its own colour with ⚠ and the word "over", never red alone; the charts' colours are easy to tell apart in every theme, and a screen reader reads every slice and bar.
-- Accounts, Categories, Bills and pay and Savings goals open from Settings and from ⋮ on Budget, each with a back arrow; Categories has a search.
-- Settings look like every other Plenty app's, with Help, Send feedback and About at the end; Bring in a statement and Export activity as CSV are in Your data.
-- Receipts are read by a new reader, built into the app (no Tesseract), in about 3 seconds a photo on a recent phone. A petrol receipt's fuel line is read with its name, and Check receipt says when the items don't add up to the total.
-- Leaving a form with changes asks "Save your changes?".
-- One download per kind of phone processor, so it's smaller.
+**Still to come**
+
+- Joining Plenty Connect from the welcome screen without a camera (pasting a join link there) comes with the next Plenty Core.
+
+Everything 0.21.0 did is still here: five tabs (Home, Activity, Scan, Budget, Insights), accounts, Left to spend, the budget sheet, Every dollar, Budget sheet or Both, monthly or fortnightly budgets with rollover, scanning receipts on the phone, bills and pay, savings goals, Insights, CSV, QIF and OFX statements, Budget's own backup file, scheduled backups, the recycle bin, Plenty Connect and Other ways to sync, the widget, App lock and Hide from screenshots.
