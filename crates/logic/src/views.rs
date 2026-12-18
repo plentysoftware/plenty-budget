@@ -960,6 +960,25 @@ mod tests {
     use budget::record::Txn;
 
     #[test]
+    fn nothing_planned_is_spent_so_far_not_over() {
+        let d = tempfile::tempdir().unwrap();
+        let mut k = Kept::open(d.path()).unwrap();
+        let f = Fake::new(1_796_511_600_000, None);
+        let made = budget::starter::accounts(&budget::starter::choices(), 1).unwrap();
+        crate::act::set_up(&mut k, made, "both", &f).unwrap();
+        let today = jiff::civil::date(2026, 12, 6);
+        let style = Style::default();
+        let mut t = Txn::new("t1", EXPENSE, 1_250, "a_spending", "2026-12-05", 1);
+        t.category = "c_eating".into();
+        crate::act::save_txn(&mut k, t, &f).unwrap();
+        let h = home(&k, today, 0, &style);
+        assert!(h.nothing_planned);
+        assert!(!h.over, "the first expense isn't an overspend");
+        assert_eq!(h.left, "$12.50");
+        assert!(!h.line.contains('⚠'), "{}", h.line);
+    }
+
+    #[test]
     fn home_activity_budget_and_insights_in_words() {
         let d = tempfile::tempdir().unwrap();
         let mut k = Kept::open(d.path()).unwrap();
@@ -995,7 +1014,8 @@ mod tests {
         assert_eq!(days[0].heading, "Today");
         assert_eq!(days[0].total, "+$2,310.00");
         assert_eq!(days[1].rows[0].title, "Groceries");
-        assert_eq!(days[1].rows[0].line, "Groceries · Spending");
+        // the category is the title already: the line names only the account (the click-through)
+        assert_eq!(days[1].rows[0].line, "Spending");
         assert_eq!(days[1].rows[0].amount, "−$887.60");
         let (found, _) = activity(&k, today, None, "groc", &[], &style);
         assert_eq!(found.len(), 1);
