@@ -4,43 +4,46 @@
 
 None.
 
+The app's language: en-AU.
+Made-up content: tools/screens-before.sh (done).
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
+
 ## sideways
 
 - `001.png` sideways: first open 1
 - `002.png` sideways: first open 2
 - `003.png` sideways: first open 3
-- `004.png` sideways: main screen
-- `005.png` sideways: Settings
-- `006.png` sideways: Settings › Plenty Connect
+- `004.png` sideways: first open 4
+- `005.png` sideways: main screen
+- `006.png` sideways: the Activity tab
+  - Activity tab: pictured
+- `007.png` sideways: the Scan tab
+  - Scan tab: pictured
+- `008.png` sideways: the Budget tab
+  - Budget tab: pictured
+- `009.png` sideways: the Insights tab
+  - Insights tab: pictured
+- `010.png` sideways: Settings
+- `011.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `007.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
+- `012.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `008.png` sideways: Settings › Other ways to sync
+- `013.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `009.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `014.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `010.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `015.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `011.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+- `016.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `012.png` sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
-  - Lock the sync files, With the backup password: opened a dialog
-- `013.png` sideways: Settings › Your data
+  - Lock the sync files, With the backup password: did nothing on screen
+- `017.png` sideways: Settings › Your data
   - Your data: opened Your data
-  - Choose what to export: opened another app or Android's own screen
+  - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
-- `014.png` sideways: Settings › Your data › Transfer between devices
-  - Transfer between devices: opened Move your data
-- `015.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `016.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
-- `017.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
-  - Send to a device nearby: opened a dialog
-  - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
+  - Transfer between devices: did nothing on screen
   - Bring in a statement. CSV, QIF or OFX, from your bank or another app. Adds only what isn't here yet.: opened another app or Android's own screen
   - Export activity as CSV. A spreadsheet of every entry. It has no password, so keep it safe.: opened another app or Android's own screen
 - `018.png` sideways: Settings › Your data › What's stored (over the page)
@@ -50,58 +53,242 @@ None.
   - Backup folder, Not chosen: opened another app or Android's own screen
 - `020.png` sideways: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `021.png` sideways: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
+- `021.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
 - `022.png` sideways: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
 - `023.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
 - `024.png` sideways: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `025.png` sideways: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `026.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `027.png` sideways: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `028.png` sideways: Settings › Accounts
+  - Recycle bin: did nothing on screen
+- `025.png` sideways: Settings › Accounts
   - Accounts: opened Accounts
-- `029.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00
-  - Bills, Automatic payments and bigger costs, $0.00: opened Change an account
-- `030.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 1 of 8 (switched)
+- `026.png` sideways: Settings › Accounts › Bills, −$142.00
+  - Bills, −$142.00: opened Change an account
+- `027.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8 (switched)
   - Colour 1 of 8: switched on, then back
-- `031.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 1 of 8, chosen (switched)
+- `028.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8, chosen (switched)
   - Colour 1 of 8, chosen: switched (no change shown), then back
-- `032.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 2 of 8 (switched)
+- `029.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8 (switched)
   - Colour 2 of 8: switched on, then back
-- `033.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 2 of 8, chosen (switched)
+- `030.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8, chosen (switched)
   - Colour 2 of 8, chosen: switched (no change shown), then back
-- `034.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 3 of 8 (switched)
+- `031.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8 (switched)
   - Colour 3 of 8: switched on, then back
-- `035.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 3 of 8, chosen (switched)
+- `032.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8, chosen (switched)
   - Colour 3 of 8, chosen: switched (no change shown), then back
-- `036.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 4 of 8 (switched)
+- `033.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8 (switched)
   - Colour 4 of 8: switched on, then back
-- `037.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 4 of 8, chosen (switched)
+- `034.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8, chosen (switched)
   - Colour 4 of 8, chosen: switched (no change shown), then back
-- `038.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 5 of 8 (switched)
+- `035.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8 (switched)
   - Colour 5 of 8: switched on, then back
-- `039.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 5 of 8, chosen (switched)
+- `036.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8, chosen (switched)
   - Colour 5 of 8, chosen: switched (no change shown), then back
-- `040.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 6 of 8 (switched)
+- `037.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8 (switched)
   - Colour 6 of 8: switched on, then back
-- `041.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 6 of 8, chosen (switched)
+- `038.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8, chosen (switched)
   - Colour 6 of 8, chosen: switched (no change shown), then back
-- `042.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 7 of 8 (switched)
+- `039.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8 (switched)
   - Colour 7 of 8: switched on, then back
-- `043.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 7 of 8, chosen (switched)
+- `040.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8, chosen (switched)
   - Colour 7 of 8, chosen: switched (no change shown), then back
-- `044.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 8 of 8 (switched)
+- `041.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8 (switched)
   - Colour 8 of 8: switched on, then back
-- `045.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 8 of 8, chosen (switched)
+- `042.png` sideways: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8, chosen (switched)
   - Colour 8 of 8, chosen: switched (no change shown), then back
-- `046.png` sideways: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Save
-  - Save: opened Accounts
-  - (came back to Settings, not Change an account)
-  - (came back to Home, not Accounts)
-  - (came back to , not Settings)
+- `043.png` sideways: Settings › Accounts › Bills, −$142.00 › Save (back to Accounts)
+  - Save: closed Change an account, back to Accounts
+  - (opened Change an account again to carry on)
+- `044.png` sideways: Settings › Accounts › Spending, Counts towards Left to spend, $2,132.95
+  - Spending, Counts towards Left to spend, $2,132.95: opened Change an account
+- `045.png` sideways: Settings › Accounts › Savings, Saving account, $0.00
+  - Savings, Saving account, $0.00: opened Change an account
+- `046.png` sideways: Settings › Accounts › Add an account
+  - Add an account: opened Add an account
+- `047.png` sideways: Settings › Accounts › Add an account › Colour 1 of 8, chosen (switched)
+  - Colour 1 of 8, chosen: switched (no change shown), then back
+- `048.png` sideways: Settings › Accounts › Add an account › Colour 2 of 8 (switched)
+  - Colour 2 of 8: switched on, then back
+- `049.png` sideways: Settings › Accounts › Add an account › Colour 1 of 8 (switched)
+  - Colour 1 of 8: switched on, then back
+- `050.png` sideways: Settings › Accounts › Add an account › Colour 3 of 8 (switched)
+  - Colour 3 of 8: switched on, then back
+- `051.png` sideways: Settings › Accounts › Add an account › Colour 3 of 8, chosen (switched)
+  - Colour 3 of 8, chosen: switched (no change shown), then back
+- `052.png` sideways: Settings › Accounts › Add an account › Colour 4 of 8 (switched)
+  - Colour 4 of 8: switched on, then back
+- `053.png` sideways: Settings › Accounts › Add an account › Colour 4 of 8, chosen (switched)
+  - Colour 4 of 8, chosen: switched (no change shown), then back
+- `054.png` sideways: Settings › Accounts › Add an account › Colour 5 of 8 (switched)
+  - Colour 5 of 8: switched on, then back
+- `055.png` sideways: Settings › Accounts › Add an account › Colour 5 of 8, chosen (switched)
+  - Colour 5 of 8, chosen: switched (no change shown), then back
+- `056.png` sideways: Settings › Accounts › Add an account › Colour 6 of 8 (switched)
+  - Colour 6 of 8: switched on, then back
+- `057.png` sideways: Settings › Accounts › Add an account › Colour 6 of 8, chosen (switched)
+  - Colour 6 of 8, chosen: switched (no change shown), then back
+- `058.png` sideways: Settings › Accounts › Add an account › Colour 7 of 8 (switched)
+  - Colour 7 of 8: switched on, then back
+- `059.png` sideways: Settings › Accounts › Add an account › Colour 7 of 8, chosen (switched)
+  - Colour 7 of 8, chosen: switched (no change shown), then back
+- `060.png` sideways: Settings › Accounts › Add an account › Colour 8 of 8 (switched)
+  - Colour 8 of 8: switched on, then back
+- `061.png` sideways: Settings › Accounts › Add an account › Colour 8 of 8, chosen (switched)
+  - Colour 8 of 8, chosen: switched (no change shown), then back
+- `062.png` sideways: Settings › Accounts › Add an account › Save (over the page)
+  - Save: changed the page
+- `063.png` sideways: Settings › Accounts › Add an account › Counts towards Left to spend (switched)
+  - Counts towards Left to spend: switched on, then back
+- `064.png` sideways: Settings › Accounts › Add an account › Saving account (switched)
+  - Saving account: switched on, then back
+  - (asked whether to save the changes: left without saving)
+- `065.png` sideways: Settings › Categories
+  - Categories: opened Categories
+- `066.png` sideways: Settings › Categories › Groceries, Spending
+  - Groceries, Spending: opened Change a category
+- `067.png` sideways: Settings › Categories › Groceries, Spending › Spending (switched)
+  - Spending: switched (no change shown), then back
+- `068.png` sideways: Settings › Categories › Groceries, Spending › Money in (switched)
+  - Money in: switched on, then back
+- `069.png` sideways: Settings › Categories › Groceries, Spending › Save (back to Categories)
+  - Save: closed Change a category, back to Categories
+  - (opened Change a category again to carry on)
+- `070.png` sideways: Settings › Categories › Eating out, Spending
+  - Eating out, Spending: opened Change a category
+- `071.png` sideways: Settings › Categories › Add a category
+  - Add a category: opened Add a category
+- `072.png` sideways: Settings › Categories › Add a category › Spending (switched)
+  - Spending: switched (no change shown), then back
+- `073.png` sideways: Settings › Categories › Add a category › Money in (switched)
+  - Money in: switched on, then back
+- `074.png` sideways: Settings › Categories › Add a category › Bills (switched)
+  - Bills: switched on, then back
+- `075.png` sideways: Settings › Categories › Add a category › Savings (switched)
+  - Savings: switched on, then back
+- `076.png` sideways: Settings › Categories › Add a category › None (switched)
+  - None: switched on, then back
+  - Save: did nothing on screen
+  - (asked whether to save the changes: left without saving)
+- `077.png` sideways: Settings › Categories › Petrol, Spending
+  - Petrol, Spending: opened Change a category
+- `078.png` sideways: Settings › Categories › Power, Spending
+  - Power, Spending: opened Change a category
+- `079.png` sideways: Settings › Categories › Pay, Money in
+  - Pay, Money in: opened Change a category
+- `080.png` sideways: Settings › Bills and pay
+  - Bills and pay: opened Bills and pay
+- `081.png` sideways: Settings › Bills and pay › Add a bill or pay
+  - Add a bill or pay: opened Add a bill or pay
+- `082.png` sideways: Settings › Bills and pay › Add a bill or pay › Expense (switched)
+  - Expense: switched (no change shown), then back
+- `083.png` sideways: Settings › Bills and pay › Add a bill or pay › Income (switched)
+  - Income: switched on, then back
+- `084.png` sideways: Settings › Bills and pay › Add a bill or pay › Transfer (switched)
+  - Transfer: switched on, then back
+- `085.png` sideways: Settings › Bills and pay › Add a bill or pay › Bills (switched)
+  - Bills: switched on, then back
+- `086.png` sideways: Settings › Bills and pay › Add a bill or pay › Spending (switched)
+  - Spending: switched (no change shown), then back
+- `087.png` sideways: Settings › Bills and pay › Add a bill or pay › Savings (switched)
+  - Savings: switched on, then back
+- `088.png` sideways: Settings › Bills and pay › Add a bill or pay › Save (over the page)
+  - Save: changed the page
+- `089.png` sideways: Settings › Bills and pay › Add a bill or pay › Category, None
+  - Category, None: opened Pick a category
+- `090.png` sideways: Settings › Bills and pay › Add a bill or pay › Repeats, Every month (over the page)
+  - Repeats, Every month: opened a dialog
+- `091.png` sideways: Settings › Bills and pay › Add a bill or pay › Next one on, 18/12/2026 (over the page)
+  - Next one on, 18/12/2026: opened a dialog
+- `092.png` sideways: Settings › Bills and pay › Add a bill or pay › Put it down by itself (switched)
+  - Put it down by itself: switched on, then back
+- `093.png` sideways: Settings › Savings goals
+  - Savings goals: opened Savings goals
+- `094.png` sideways: Settings › Savings goals › Add a goal
+  - Add a goal: opened Add a goal
+- `095.png` sideways: Settings › Savings goals › Add a goal › Bills (switched)
+  - Bills: switched (no change shown), then back
+- `096.png` sideways: Settings › Savings goals › Add a goal › Spending (switched)
+  - Spending: switched (no change shown), then back
+- `097.png` sideways: Settings › Savings goals › Add a goal › Savings (switched)
+  - Savings: switched (no change shown), then back
+- `098.png` sideways: Settings › Savings goals › Add a goal › Save (over the page)
+  - Save: changed the page
+- `099.png` sideways: Settings › Savings goals › Add a goal › None (switched)
+  - None: switched (no change shown), then back
+  - Want it by, No date: did nothing on screen
+- `100.png` sideways: Settings › Savings goals › Add a goal › Done (switched)
+  - Done: switched on, then back
+  - Keeping track: did nothing on screen
+- `101.png` sideways: Settings › Notifications
+  - Notifications: opened Notifications
+- `102.png` sideways: Settings › Notifications › Bill reminders. The evening before a bill that doesn't put itself down (switched)
+  - Bill reminders. The evening before a bill that doesn't put itself down: switched on, then back
+- `103.png` sideways: Settings › Notifications › Bill reminders (switched)
+  - Bill reminders: switched on, then back
+- `104.png` sideways: Settings › Notifications › Remind me at, 6:00 pm (over the page)
+  - Remind me at, 6:00 pm: opened a dialog
+  - Notification settings: opened another app or Android's own screen
+- `105.png` sideways: Settings › Permissions
+  - Permissions: opened Permissions
+  - Camera, Not allowed. To scan receipts. The photo is read on this phone.: opened another app or Android's own screen
+  - Notifications, Allowed. So Budget can remind you about bills coming up.: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+- `106.png` sideways: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the Left to spend widget: opened another app or Android's own screen
+- `107.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `108.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `109.png` sideways: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `110.png` sideways: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `111.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched (no change shown), then back
+- `112.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+  - Corners, Round: did nothing on screen
+- `113.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `114.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+  - Accessibility: did nothing on screen
+- `115.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `116.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `117.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `118.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `119.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `120.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `121.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+  - Energy, Region default: Kilojoules (kJ): did nothing on screen
+- `122.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+  - Time format, Region default: 12-hour: did nothing on screen
+- `123.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `124.png` sideways: Settings › Format
+  - Format: opened Format
+  - Privacy and security: did nothing on screen
+  - Help: opened another app or Android's own screen
+- `125.png` sideways: Settings › About
+  - About: opened About
+- `126.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `127.png` sideways: Settings › About › Core version, 0.31.2 (over the page)
+  - Core version, 0.31.2: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
