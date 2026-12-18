@@ -4,104 +4,339 @@
 
 None.
 
+The app's language: en-AU.
+Made-up content: tools/screens-before.sh (done).
+
 ## dark
 
 - `001.png` dark: first open 1
 - `002.png` dark: first open 2
 - `003.png` dark: first open 3
-- `004.png` dark: main screen
-- `005.png` dark: Settings
-- `006.png` dark: Settings › Plenty Connect
+- `004.png` dark: first open 4
+- `005.png` dark: main screen
+- `006.png` dark: the Activity tab
+  - Activity tab: pictured
+- `007.png` dark: the Scan tab
+  - Scan tab: pictured
+- `008.png` dark: the Budget tab
+  - Budget tab: pictured
+- `009.png` dark: the Insights tab
+  - Insights tab: pictured
+- `010.png` dark: Settings
+- `011.png` dark: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `007.png` dark: Settings › Plenty Connect › Paste a join link (over the page)
+- `012.png` dark: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `008.png` dark: Settings › Other ways to sync
+- `013.png` dark: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `009.png` dark: Settings › Other ways to sync › Sync with another device, Off
+- `014.png` dark: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `010.png` dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `015.png` dark: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `011.png` dark: Settings › Other ways to sync › Sync through a folder, Off
+- `016.png` dark: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `012.png` dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `017.png` dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `013.png` dark: Settings › Your data
+- `018.png` dark: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: opened another app or Android's own screen
   - Choose what to import: opened another app or Android's own screen
-- `014.png` dark: Settings › Your data › Transfer between devices
+- `019.png` dark: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `015.png` dark: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `016.png` dark: Settings › Your data › Transfer between devices › Share (over the page)
+  - Save to a folder: did nothing on screen
+- `020.png` dark: Settings › Your data › Transfer between devices › Share (over the page)
   - Share: opened a dialog
-- `017.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `021.png` dark: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
+  - Scan another device's code: did nothing on screen
   - Bring in a statement. CSV, QIF or OFX, from your bank or another app. Adds only what isn't here yet.: opened another app or Android's own screen
   - Export activity as CSV. A spreadsheet of every entry. It has no password, so keep it safe.: opened another app or Android's own screen
-- `018.png` dark: Settings › Your data › What's stored (over the page)
-  - What's stored: opened a dialog
-- `019.png` dark: Settings › Backups
+  - What's stored: did nothing on screen
+- `022.png` dark: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `020.png` dark: Settings › Backups › How often, Off (over the page)
+- `023.png` dark: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `021.png` dark: Settings › Backups › Keep, The newest 7 (a list of 9)
+- `024.png` dark: Settings › Backups › Keep, The newest 7 (a list of 9)
   - Keep, The newest 7: opened a list of 9 choices
-- `022.png` dark: Settings › Backups › Password for backups (switched)
+- `025.png` dark: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `023.png` dark: Settings › Backups › Cancel (over the page)
+- `026.png` dark: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `024.png` dark: Settings › Backups › Back up now, Never (over the page)
+- `027.png` dark: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `025.png` dark: Settings › Recycle bin
+- `028.png` dark: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `026.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
+- `029.png` dark: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `027.png` dark: Settings › Recycle bin › Cancel (over the page)
+- `030.png` dark: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `028.png` dark: Settings › Accounts
+- `031.png` dark: Settings › Accounts
   - Accounts: opened Accounts
-- `029.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00
-  - Bills, Automatic payments and bigger costs, $0.00: opened Change an account
-- `030.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 1 of 8 (switched)
+- `032.png` dark: Settings › Accounts › Bills, −$142.00
+  - Bills, −$142.00: opened Change an account
+- `033.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8 (switched)
   - Colour 1 of 8: switched on, then back
-- `031.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 1 of 8, chosen (switched)
+- `034.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8, chosen (switched)
   - Colour 1 of 8, chosen: switched (no change shown), then back
-- `032.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 2 of 8 (switched)
+- `035.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8 (switched)
   - Colour 2 of 8: switched on, then back
-- `033.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 2 of 8, chosen (switched)
+- `036.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8, chosen (switched)
   - Colour 2 of 8, chosen: switched (no change shown), then back
-- `034.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 3 of 8 (switched)
+- `037.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8 (switched)
   - Colour 3 of 8: switched on, then back
-- `035.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 3 of 8, chosen (switched)
+- `038.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8, chosen (switched)
   - Colour 3 of 8, chosen: switched (no change shown), then back
-- `036.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 4 of 8 (switched)
+- `039.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8 (switched)
   - Colour 4 of 8: switched on, then back
-- `037.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 4 of 8, chosen (switched)
+- `040.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8, chosen (switched)
   - Colour 4 of 8, chosen: switched (no change shown), then back
-- `038.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 5 of 8 (switched)
+- `041.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8 (switched)
   - Colour 5 of 8: switched on, then back
-- `039.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 5 of 8, chosen (switched)
+- `042.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8, chosen (switched)
   - Colour 5 of 8, chosen: switched (no change shown), then back
-- `040.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 6 of 8 (switched)
+- `043.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8 (switched)
   - Colour 6 of 8: switched on, then back
-- `041.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 6 of 8, chosen (switched)
+- `044.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8, chosen (switched)
   - Colour 6 of 8, chosen: switched (no change shown), then back
-- `042.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 7 of 8 (switched)
+- `045.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8 (switched)
   - Colour 7 of 8: switched on, then back
-- `043.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 7 of 8, chosen (switched)
+- `046.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8, chosen (switched)
   - Colour 7 of 8, chosen: switched (no change shown), then back
-- `044.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 8 of 8 (switched)
+- `047.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8 (switched)
   - Colour 8 of 8: switched on, then back
-- `045.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Colour 8 of 8, chosen (switched)
+- `048.png` dark: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8, chosen (switched)
   - Colour 8 of 8, chosen: switched (no change shown), then back
-- `046.png` dark: Settings › Accounts › Bills, Automatic payments and bigger costs, $0.00 › Save
-  - Save: opened Accounts
-  - (came back to Settings, not Change an account)
-  - (came back to Home, not Accounts)
-  - (came back to , not Settings)
+- `049.png` dark: Settings › Accounts › Bills, −$142.00 › Save (back to Accounts)
+  - Save: closed Change an account, back to Accounts
+  - (opened Change an account again to carry on)
+- `050.png` dark: Settings › Accounts › Bills, −$142.00 › Counts towards Left to spend (switched)
+  - Counts towards Left to spend: switched on, then back
+- `051.png` dark: Settings › Accounts › Bills, −$142.00 › Saving account (switched)
+  - Saving account: switched on, then back
+- `052.png` dark: Settings › Accounts › Spending, Counts towards Left to spend, $2,132.95
+  - Spending, Counts towards Left to spend, $2,132.95: opened Change an account
+- `053.png` dark: Settings › Accounts › Savings, Saving account, $0.00
+  - Savings, Saving account, $0.00: opened Change an account
+- `054.png` dark: Settings › Accounts › Add an account
+  - Add an account: opened Add an account
+- `055.png` dark: Settings › Accounts › Add an account › Colour 1 of 8, chosen (switched)
+  - Colour 1 of 8, chosen: switched (no change shown), then back
+- `056.png` dark: Settings › Accounts › Add an account › Colour 2 of 8 (switched)
+  - Colour 2 of 8: switched on, then back
+- `057.png` dark: Settings › Accounts › Add an account › Colour 1 of 8 (switched)
+  - Colour 1 of 8: switched on, then back
+- `058.png` dark: Settings › Accounts › Add an account › Colour 3 of 8 (switched)
+  - Colour 3 of 8: switched on, then back
+- `059.png` dark: Settings › Accounts › Add an account › Colour 3 of 8, chosen (switched)
+  - Colour 3 of 8, chosen: switched (no change shown), then back
+- `060.png` dark: Settings › Accounts › Add an account › Colour 4 of 8 (switched)
+  - Colour 4 of 8: switched on, then back
+- `061.png` dark: Settings › Accounts › Add an account › Colour 4 of 8, chosen (switched)
+  - Colour 4 of 8, chosen: switched (no change shown), then back
+- `062.png` dark: Settings › Accounts › Add an account › Colour 5 of 8 (switched)
+  - Colour 5 of 8: switched on, then back
+- `063.png` dark: Settings › Accounts › Add an account › Colour 5 of 8, chosen (switched)
+  - Colour 5 of 8, chosen: switched (no change shown), then back
+- `064.png` dark: Settings › Accounts › Add an account › Colour 6 of 8 (switched)
+  - Colour 6 of 8: switched on, then back
+- `065.png` dark: Settings › Accounts › Add an account › Colour 6 of 8, chosen (switched)
+  - Colour 6 of 8, chosen: switched (no change shown), then back
+- `066.png` dark: Settings › Accounts › Add an account › Colour 7 of 8 (switched)
+  - Colour 7 of 8: switched on, then back
+- `067.png` dark: Settings › Accounts › Add an account › Colour 7 of 8, chosen (switched)
+  - Colour 7 of 8, chosen: switched (no change shown), then back
+- `068.png` dark: Settings › Accounts › Add an account › Colour 8 of 8 (switched)
+  - Colour 8 of 8: switched on, then back
+- `069.png` dark: Settings › Accounts › Add an account › Colour 8 of 8, chosen (switched)
+  - Colour 8 of 8, chosen: switched (no change shown), then back
+- `070.png` dark: Settings › Accounts › Add an account › Counts towards Left to spend (switched)
+  - Counts towards Left to spend: switched on, then back
+- `071.png` dark: Settings › Accounts › Add an account › Saving account (switched)
+  - Saving account: switched on, then back
+- `072.png` dark: Settings › Accounts › Add an account › Save (over the page)
+  - Save: changed the page
+  - (asked whether to save the changes: left without saving)
+- `073.png` dark: Settings › Categories
+  - Categories: opened Categories
+- `074.png` dark: Settings › Categories › Groceries, Spending
+  - Groceries, Spending: opened Change a category
+- `075.png` dark: Settings › Categories › Groceries, Spending › Spending (switched)
+  - Spending: switched (no change shown), then back
+- `076.png` dark: Settings › Categories › Groceries, Spending › Money in (switched)
+  - Money in: switched on, then back
+- `077.png` dark: Settings › Categories › Groceries, Spending › Bills (switched)
+  - Bills: switched on, then back
+- `078.png` dark: Settings › Categories › Groceries, Spending › Savings (switched)
+  - Savings: switched on, then back
+- `079.png` dark: Settings › Categories › Groceries, Spending › None (switched)
+  - None: switched (no change shown), then back
+- `080.png` dark: Settings › Categories › Groceries, Spending › Save (back to Categories)
+  - Save: closed Change a category, back to Categories
+  - (opened Change a category again to carry on)
+- `081.png` dark: Settings › Categories › Eating out, Spending
+  - Eating out, Spending: opened Change a category
+- `082.png` dark: Settings › Categories › Petrol, Spending
+  - Petrol, Spending: opened Change a category
+- `083.png` dark: Settings › Categories › Power, Spending
+  - Power, Spending: opened Change a category
+- `084.png` dark: Settings › Categories › Add a category
+  - Add a category: opened Add a category
+- `085.png` dark: Settings › Categories › Add a category › Spending (switched)
+  - Spending: switched (no change shown), then back
+- `086.png` dark: Settings › Categories › Add a category › Money in (switched)
+  - Money in: switched on, then back
+- `087.png` dark: Settings › Categories › Add a category › Bills (switched)
+  - Bills: switched on, then back
+- `088.png` dark: Settings › Categories › Add a category › Savings (switched)
+  - Savings: switched on, then back
+- `089.png` dark: Settings › Categories › Add a category › None (switched)
+  - None: switched on, then back
+- `090.png` dark: Settings › Categories › Add a category › Save (over the page)
+  - Save: changed the page
+  - (asked whether to save the changes: left without saving)
+- `091.png` dark: Settings › Categories › Pay, Money in
+  - Pay, Money in: opened Change a category
+- `092.png` dark: Settings › Bills and pay
+  - Bills and pay: opened Bills and pay
+- `093.png` dark: Settings › Bills and pay › Add a bill or pay
+  - Add a bill or pay: opened Add a bill or pay
+- `094.png` dark: Settings › Bills and pay › Add a bill or pay › Expense (switched)
+  - Expense: switched (no change shown), then back
+- `095.png` dark: Settings › Bills and pay › Add a bill or pay › Income (switched)
+  - Income: switched on, then back
+- `096.png` dark: Settings › Bills and pay › Add a bill or pay › Transfer (switched)
+  - Transfer: switched on, then back
+- `097.png` dark: Settings › Bills and pay › Add a bill or pay › Bills (switched)
+  - Bills: switched on, then back
+- `098.png` dark: Settings › Bills and pay › Add a bill or pay › Spending (switched)
+  - Spending: switched (no change shown), then back
+- `099.png` dark: Settings › Bills and pay › Add a bill or pay › Savings (switched)
+  - Savings: switched on, then back
+- `100.png` dark: Settings › Bills and pay › Add a bill or pay › Category, None
+  - Category, None: opened Pick a category
+- `101.png` dark: Settings › Bills and pay › Add a bill or pay › Repeats, Every month (over the page)
+  - Repeats, Every month: opened a dialog
+- `102.png` dark: Settings › Bills and pay › Add a bill or pay › Next one on, 18/12/2026 (over the page)
+  - Next one on, 18/12/2026: opened a dialog
+- `103.png` dark: Settings › Bills and pay › Add a bill or pay › Put it down by itself (switched)
+  - Put it down by itself: switched on, then back
+- `104.png` dark: Settings › Bills and pay › Add a bill or pay › Save (over the page)
+  - Save: changed the page
+- `105.png` dark: Settings › Savings goals
+  - Savings goals: opened Savings goals
+- `106.png` dark: Settings › Savings goals › Add a goal
+  - Add a goal: opened Add a goal
+- `107.png` dark: Settings › Savings goals › Add a goal › Bills (switched)
+  - Bills: switched on, then back
+- `108.png` dark: Settings › Savings goals › Add a goal › Spending (switched)
+  - Spending: switched on, then back
+- `109.png` dark: Settings › Savings goals › Add a goal › Savings (switched)
+  - Savings: switched on, then back
+- `110.png` dark: Settings › Savings goals › Add a goal › None (switched)
+  - None: switched (no change shown), then back
+- `111.png` dark: Settings › Savings goals › Add a goal › Want it by, No date (over the page)
+  - Want it by, No date: opened a dialog
+- `112.png` dark: Settings › Savings goals › Add a goal › Save (over the page)
+  - Save: changed the page
+- `113.png` dark: Settings › Savings goals › Add a goal › Done (switched)
+  - Done: switched on, then back
+- `114.png` dark: Settings › Keeping track
+  - Keeping track: opened Keeping track
+- `115.png` dark: Settings › Keeping track › Ways of keeping track, Both (over the page)
+  - Ways of keeping track, Both: opened a dialog
+- `116.png` dark: Settings › Keeping track › Budget period, Monthly (over the page)
+  - Budget period, Monthly: opened a dialog
+- `117.png` dark: Settings › Keeping track › Month starts on day, 1 (a list of 9)
+  - Month starts on day, 1: opened a list of 9 choices
+- `118.png` dark: Settings › Keeping track › Roll over what is left (switched)
+  - Roll over what is left: switched on, then back
+- `119.png` dark: Settings › Keeping track › Keep receipt photos (switched)
+  - Keep receipt photos: switched (no change shown), then back
+- `120.png` dark: Settings › Notifications
+  - Notifications: opened Notifications
+- `121.png` dark: Settings › Notifications › Bill reminders. The evening before a bill that doesn't put itself down (switched)
+  - Bill reminders. The evening before a bill that doesn't put itself down: switched on, then back
+- `122.png` dark: Settings › Notifications › Bill reminders (switched)
+  - Bill reminders: switched on, then back
+- `123.png` dark: Settings › Notifications › Remind me at, 6:00 pm (over the page)
+  - Remind me at, 6:00 pm: opened a dialog
+  - Notification settings: opened another app or Android's own screen
+- `124.png` dark: Settings › Permissions
+  - Permissions: opened Permissions
+  - Camera, Not allowed. To scan receipts. The photo is read on this phone.: opened another app or Android's own screen
+  - Notifications, Allowed. So Budget can remind you about bills coming up.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+  - Make it yours: did nothing on screen
+- `125.png` dark: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `126.png` dark: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `127.png` dark: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `128.png` dark: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `129.png` dark: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `130.png` dark: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `131.png` dark: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `132.png` dark: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `133.png` dark: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `134.png` dark: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `135.png` dark: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `136.png` dark: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `137.png` dark: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `138.png` dark: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `139.png` dark: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `140.png` dark: Settings › Language and region
+  - Language and region: opened Language and region
+- `141.png` dark: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `142.png` dark: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `143.png` dark: Settings › Language and region › Format
+  - Format: opened Format
+- `144.png` dark: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `145.png` dark: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `146.png` dark: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `147.png` dark: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `148.png` dark: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `149.png` dark: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `150.png` dark: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `151.png` dark: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `152.png` dark: Settings › Format
+  - Format: opened Format
+  - Privacy and security: did nothing on screen
+  - Help: opened another app or Android's own screen
+- `153.png` dark: Settings › About
+  - About: opened About
+- `154.png` dark: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `155.png` dark: Settings › About › Core version, 0.31.2 (over the page)
+  - Core version, 0.31.2: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: did nothing on screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
