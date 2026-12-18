@@ -2,34 +2,17 @@
 
 ## Problems
 
-- The screenshot for **light: first open 1** came out empty
-- The screenshot for **light: main screen** came out empty
-- The screenshot for **light: main screen: Every dollar. Log each expense and income, and the budget fills in from them.** came out empty
-- The screenshot for **light: settings** came out empty
-- The screenshot for **Settings > Start fresh** came out empty
-- The screenshot for **Settings > Start fresh > Every dollar. Log each expense and income, and the budget fills in from them. (changed)** came out empty
-- The screenshot for **Settings > Start fresh > Budget sheet. Set how much goes to each category, then tick it off as you go. Like a spreadsheet. (changed)** came out empty
-- Nothing happened after tapping **Settings > Start fresh > Both. A budget sheet that fills itself in from what you log.**
-- The screenshot for **Settings > Start fresh > Next** came out empty
-- The screenshot for **Settings > Start fresh > Next > Bills (changed)** came out empty
-- The screenshot for **Settings > Start fresh > Next > Spending. Counts towards Left to spend (changed)** came out empty
-- The screenshot for **Settings > Start fresh > Next > Savings. Saving account (changed)** came out empty
-- The screenshot for **Settings > Start fresh > Next > Investments. Saving account (changed)** came out empty
-- The screenshot for **Settings > Start fresh > Next > Add (changed)** came out empty
-- The screenshot for **Settings > Start fresh > Next > Done** came out empty
-- The screenshot for **reinstalled: first open 1** came out empty
-- The screenshot for **reinstalled: after Use Plenty Connect** came out empty
-- The screenshot for **reinstalled: first open 2** came out empty
-- The screenshot for **reinstalled: main screen** came out empty
-- The screenshot for **Plenty Connect page** came out empty
-- The screenshot for **left Plenty Connect** came out empty
-- The screenshot for **join screen** came out empty
+- Nothing happened after tapping **Settings > Start fresh > Both. A plan that fills in as you log.**
 - Leave and join again: the app got a new device instead of its own back (its things aren't its own any more)
+- screenshots allowed in org.plentysoftware.budget.debug before its first start (run-as)
+
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
 ## Plenty Connect app first
 
+
+- screenshots allowed in org.plentysoftware.connect.debug before its first start (run-as)
 
 ![Plenty Connect app: joined](shots/001-plenty-connect-app-joined.png)  
 Plenty Connect app: joined
@@ -46,10 +29,10 @@ light: first open 1
 ![light: main screen](shots/003-light-main-screen.png)  
 light: main screen
 
-![light: main screen: Every dollar. Log each expense and income, and the budget fills in from them.](shots/004-light-main-screen-every-dollar-log-each-expense-and-income-a.png)  
-light: main screen: Every dollar. Log each expense and income, and the budget fills in from them.
+![light: main screen: Every dollar. Log what comes in and goes out.](shots/004-light-main-screen-every-dollar-log-what-comes-in-and-goes-ou.png)  
+light: main screen: Every dollar. Log what comes in and goes out.
 
-- light: main screen: opened Every dollar. Log each expense and income, and the budget fills in from them.
+- light: main screen: opened Every dollar. Log what comes in and goes out.
 
 ![light: settings](shots/005-light-settings.png)  
 light: settings
@@ -59,17 +42,17 @@ Settings > Start fresh
 
 - Settings > Start fresh: opened a new screen
 
-- Settings > Start fresh > Every dollar. Log each expense and income, and the budget fills in from them.: changed something on the page
+- Settings > Start fresh > Every dollar. Log what comes in and goes out.: changed something on the page
 
-![Settings > Start fresh > Every dollar. Log each expense and income, and the budget fills in from them. (changed)](shots/007-settings-start-fresh-every-dollar-log-each-expense-and-incom.png)  
-Settings > Start fresh > Every dollar. Log each expense and income, and the budget fills in from them. (changed)
+![Settings > Start fresh > Every dollar. Log what comes in and goes out. (changed)](shots/007-settings-start-fresh-every-dollar-log-what-comes-in-and-goes.png)  
+Settings > Start fresh > Every dollar. Log what comes in and goes out. (changed)
 
-- Settings > Start fresh > Budget sheet. Set how much goes to each category, then tick it off as you go. Like a spreadsheet.: changed something on the page
+- Settings > Start fresh > Budget sheet. Plan each category, then tick it off.: changed something on the page
 
-![Settings > Start fresh > Budget sheet. Set how much goes to each category, then tick it off as you go. Like a spreadsheet. (changed)](shots/008-settings-start-fresh-budget-sheet-set-how-much-goes-to-each-.png)  
-Settings > Start fresh > Budget sheet. Set how much goes to each category, then tick it off as you go. Like a spreadsheet. (changed)
+![Settings > Start fresh > Budget sheet. Plan each category, then tick it off. (changed)](shots/008-settings-start-fresh-budget-sheet-plan-each-category-then-ti.png)  
+Settings > Start fresh > Budget sheet. Plan each category, then tick it off. (changed)
 
-- Settings > Start fresh > Both. A budget sheet that fills itself in from what you log.: **nothing happened**
+- Settings > Start fresh > Both. A plan that fills in as you log.: **nothing happened**
 
 ![Settings > Start fresh > Next](shots/009-settings-start-fresh-next.png)  
 Settings > Start fresh > Next
@@ -110,7 +93,9 @@ Settings > Start fresh > Next > Done
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:ElsypJElGAtPFyzhydqnY1m3NHt5QmISbbaGnTJpaTb47TOPFnVh2oOFa7c6RWuGyvhV1p1x", "dev_b23Z97sC.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev__zD8cwYq.", "on", null]], "records": {}}
+
+- screenshots allowed in org.plentysoftware.budget.debug before its first start (run-as)
 
 ![reinstalled: first open 1](shots/016-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -121,7 +106,7 @@ reinstalled: after Use Plenty Connect
 ![reinstalled: first open 2](shots/018-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-- uninstalled and installed again: {"devices": [["s1:ElsypJElGAtPFyzhydqnY1m3NHt5QmISbbaGnTJpaTb47TOPFnVh2oOFa7c6RWuGyvhV1p1x", "dev_b23Z97sC.", "removed", "dev_DZsR7gb4QL6T"], ["s1:ElsypJElGAtPFyzhydqnY1m3NHt5QmISbbaGnTJpaTb47TOPFnVh2oOFa7c6RWuGyvhV1p1x", "dev_DZsR7gb4.", "on", null]], "records": {}}
+- uninstalled and installed again: {"devices": [["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev__zD8cwYq.", "removed", "dev_vOXwYPA9O62Z"], ["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev_vOXwYPA9.", "on", null]], "records": {}}
 
 ![reinstalled: main screen](shots/019-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -135,7 +120,7 @@ left Plenty Connect
 ![join screen](shots/022-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:ElsypJElGAtPFyzhydqnY1m3NHt5QmISbbaGnTJpaTb47TOPFnVh2oOFa7c6RWuGyvhV1p1x", "dev_b23Z97sC.", "removed", "dev_DZsR7gb4QL6T"], ["s1:ElsypJElGAtPFyzhydqnY1m3NHt5QmISbbaGnTJpaTb47TOPFnVh2oOFa7c6RWuGyvhV1p1x", "dev_DZsR7gb4.", "on", null], ["s1:ElsypJElGAtPFyzhydqnY1m3NHt5QmISbbaGnTJpaTb47TOPFnVh2oOFa7c6RWuGyvhV1p1x", "dev_Dw04k0Si.", "on", null]], "records": {}}
+- left and joined again: {"devices": [["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev__zD8cwYq.", "removed", "dev_vOXwYPA9O62Z"], ["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev_vOXwYPA9.", "on", null], ["s1:Zx2CsJSXXbvLhJx8iLyxPSKM1Uu20iwiatMspuKjcf12XKRfGRCKjG22j3rmXy1IHEjTuInN", "dev_4kfIO4CH.", "on", null]], "records": {}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -153,5 +138,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.33.0 on port 8787, data in /tmp/household-wUqZlw
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-ymYcQ0
 ```
