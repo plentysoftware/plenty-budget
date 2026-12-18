@@ -52,7 +52,7 @@ pub const APP: &str = "budget";
 /// The app's ID.
 pub const APP_ID: &str = "org.plentysoftware.budget";
 /// The version.
-pub const VERSION: &str = "0.21.0";
+pub const VERSION: &str = "0.22.0";
 
 /// A word: Budget's own (the engine's words), else Plenty Core's.
 pub fn w(key: &str) -> String {

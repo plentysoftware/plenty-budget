@@ -23,9 +23,9 @@
     "fo_step": "Step %1$d of %2$d",
     "fo_track_title": "How do you like to keep track?",
     "fo_track_line": "You can change this any time in Settings › Keeping track.",
-    "fo_track_dollar_line": "Log each expense and income, and the budget fills in from them.",
-    "fo_track_sheet_line": "Set how much goes to each category, then tick it off as you go. Like a spreadsheet.",
-    "fo_track_both_line": "A budget sheet that fills itself in from what you log.",
+    "fo_track_dollar_line": "Log what comes in and goes out.",
+    "fo_track_sheet_line": "Plan each category, then tick it off.",
+    "fo_track_both_line": "A plan that fills in as you log.",
     "fo_accounts_title": "Which accounts?",
     "fo_accounts_line": "Tick the ones you use and add your own. You can add, rename and remove accounts later.",
     "fo_write_own": "Write your own",
@@ -153,6 +153,12 @@
     "sc_photo_not_kept": "Photo not kept",
     "pv_of": "of",
     "pv_earlier": "Earlier photo",
-    "pv_later": "Later photo"
+    "pv_later": "Later photo",
+    "bd_spent_so_far": "Spent so far",
+    "bd_spent_nothing_planned": "%1$s spent · nothing planned yet: plan it on the Budget tab",
+    "bd_nothing_planned_spoken": "Nothing planned yet",
+    "bd_home_empty": "Nothing in or out yet",
+    "bd_home_empty_body": "Add what comes in and goes out, or plan your spending on the Budget tab.",
+    "bd_home_empty_button": "Add money in or out"
   }
 }

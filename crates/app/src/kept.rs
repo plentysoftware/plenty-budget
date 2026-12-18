@@ -44,6 +44,7 @@ pub fn kept(files: Option<&Path>, phone: &dyn Phone) -> Arc<Mutex<Kept>> {
         if let Err(p) = budget_logic::takeover::run(&mut k, phone) {
             phone.log(&format!("takeover: stopped ({} words)", p.0.len()));
         }
+        privacy_changed(&k);
         Arc::new(Mutex::new(k))
     })
     .clone()
@@ -170,4 +171,9 @@ pub fn sync(
     drop(t);
     budget_logic::widgets::changed(phone);
     problem
+}
+
+/// Offline mode as the switch now says (the privacy round): nothing reaches Plenty Connect while it's on.
+pub fn privacy_changed(k: &Kept) {
+    let _ = plenty_sync::outside::set(k.state.shared.offline, "");
 }

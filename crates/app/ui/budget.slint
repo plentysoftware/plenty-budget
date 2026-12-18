@@ -1250,13 +1250,15 @@ export component BudgetWindow inherits PlentyWindow {
         save => { root.e-save-tapped(); }
         red => { root.e-delete-tapped(); }
         AmountBox { label: root.e-amount-label; sign: root.w-sign; focus-first: root.e-new; text <=> root.e-amount; problem: root.e-amount-problem; }
+        // the category straight under the amount, so its chips show above the keyboard while the amount is typed (the
+        // click-through: they sat below it, and Save moved under the finger when the keyboard closed)
+        if root.e-category-label != "": SectionTitle { text: root.e-category-label; }
+        if root.e-category-label != "": ChipWrap { labels: root.e-categories; chosen: root.e-category; picked(i) => { root.e-category-picked(i); } }
         SectionTitle { text: root.e-from-label; }
         ChipWrap { labels: root.e-accounts; chosen: root.e-from; picked(i) => { root.e-from = i; root.e-from-picked(i); } }
         if root.e-to-label != "": SectionTitle { text: root.e-to-label; }
         if root.e-to-label != "": ChipWrap { labels: root.e-accounts; chosen: root.e-to; picked(i) => { root.e-to = i; root.e-to-picked(i); } }
         if root.e-account-problem != "": Text { text: root.e-account-problem; color: PlentyTheme.danger; font-size: 1.0rem; wrap: word-wrap; accessible-role: AccessibleRole.text; accessible-live-region: assertive; }
-        if root.e-category-label != "": SectionTitle { text: root.e-category-label; }
-        if root.e-category-label != "": ChipWrap { labels: root.e-categories; chosen: root.e-category; picked(i) => { root.e-category-picked(i); } }
         Card { Row { label: root.e-date-label; value: root.e-date; opens: true; clicked => { root.e-date-tapped(); } } }
         TextBox { label: root.e-note-label; text <=> root.e-note; }
     }
