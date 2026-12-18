@@ -159,6 +159,16 @@
     "bd_nothing_planned_spoken": "Nothing planned yet",
     "bd_home_empty": "Nothing in or out yet",
     "bd_home_empty_body": "Add what comes in and goes out, or plan your spending on the Budget tab.",
-    "bd_home_empty_button": "Add money in or out"
+    "bd_home_empty_button": "Add money in or out",
+    "bd_help_q1": "Does it connect to my bank?",
+    "bd_help_a1": "No, and it never will. Budget is fully manual: you type amounts in or scan a receipt. That is what keeps it private, and it means no bank login ever goes near the app.",
+    "bd_help_q2": "What is \"Left to spend\"?",
+    "bd_help_a2": "On Home, it is what is left of what you planned for your day-to-day account (Spending, usually) this month or fortnight, and what that comes to each day for the days that are left. Spending over the plan shows in red.",
+    "bd_help_q3": "How do I scan a receipt?",
+    "bd_help_a3": "Open Scan and tap Take a photo (or Choose a photo). Lay the receipt flat on a dark table in good light. Budget finds the receipt's edges (drag a corner if it needs it), reads it on the phone, shows the shop, date, total and items, and checks that they add up. Tap an item's category or account to change it; a long receipt can take up to four photos. Save puts down one expense per item, together as one receipt. Budget keeps the photo with the receipt (tap a recent receipt to see it). It is in your backups and, if you join Plenty Connect, on your own server, where only you can open it. To keep no photos, turn off Keep receipt photos in Settings › Keeping track.",
+    "bd_help_q4": "What is the difference between the ways of keeping track?",
+    "bd_help_a4": "Every dollar: you log each expense and income, and the budget fills in from them. Budget sheet: you plan amounts and type what you spent straight into the sheet, like a spreadsheet. Both: the sheet fills itself in from what you log and scan. Change it any time in Settings.",
+    "bd_help_q5": "What does the CSV file hold?",
+    "bd_help_a5": "Your transactions, or the budget sheet, in a plain file that opens in Excel or LibreOffice. A CSV is not locked: Budget warns you before it makes one, since anyone who gets the file can read it."
   }
 }

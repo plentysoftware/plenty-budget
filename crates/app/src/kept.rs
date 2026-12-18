@@ -44,7 +44,9 @@ pub fn kept(files: Option<&Path>, phone: &dyn Phone) -> Arc<Mutex<Kept>> {
         if let Err(p) = budget_logic::takeover::run(&mut k, phone) {
             phone.log(&format!("takeover: stopped ({} words)", p.0.len()));
         }
-        privacy_changed(&k);
+        // the privacy round (Plenty Core 0.33.0's privacy_round): every hook comes through here first
+        plenty_shell::privacy_round::start(files.map(Path::to_path_buf), crate::pieces());
+        let _ = plenty_shell::privacy_round::apply(&k.state.shared);
         Arc::new(Mutex::new(k))
     })
     .clone()
@@ -171,9 +173,4 @@ pub fn sync(
     drop(t);
     budget_logic::widgets::changed(phone);
     problem
-}
-
-/// Offline mode as the switch now says (the privacy round): nothing reaches Plenty Connect while it's on.
-pub fn privacy_changed(k: &Kept) {
-    let _ = plenty_sync::outside::set(k.state.shared.offline, "");
 }

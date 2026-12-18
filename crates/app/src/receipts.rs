@@ -538,6 +538,16 @@ pub(crate) fn settings_action(
                 }),
             );
         }
+        "choose_export" if plenty_shell::privacy_round::lock_exports() => {
+            // Lock exports and backups is on: a password first, then the file in the age format
+            st.pass_for = "choose_export".into();
+            crate::ask_password(
+                win,
+                &w("plenty_protect_title"),
+                &w("plenty_protect_body"),
+                &w("ok"),
+            );
+        }
         "choose_export" => {
             let made = budget_logic::data::export_everything(&st.t());
             match made {
