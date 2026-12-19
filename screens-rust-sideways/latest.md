@@ -1,133 +1,133 @@
 # screens-rust-sideways: success
 
-- commit: d301deee11e2280e83541d9915d790af16544338
+- commit: f56d0d0a232d88fc5b8a21a1ba6aaecd4507c700
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-budget/actions/runs/50245930732
-- time: 2026-12-18T09:48:58Z
+- run: https://github.com/plentysoftware/plenty-budget/actions/runs/50373633821
+- time: 2026-12-19T07:13:22Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-     Copying libraries to /home/runner/work/plenty-budget/plenty-budget/crates/app/jniLibs
-plenty-ocr models ready in android/app/src/main/assets
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :app:generateDebugRFile
-> Task :shell:generateDebugRFile
-> Task :app:mergeDebugAssets
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:compressDebugAssets
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :app:mapDebugSourceSetPaths
-> Task :shell:writeDebugAarMetadata
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-budget/plenty-budget/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-budget/plenty-budget/android/app/src/main/AndroidManifest.xml:20:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-budget/plenty-budget/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-budget/plenty-budget/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:mergeLibDexDebug
-> Task :app:processDebugManifest
-> Task :shell:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :app:processDebugManifestForPackage
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-> Task :app:mergeDebugNativeLibs
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libocrs.so, libplenty_budget.so, librten.so. Run with --info option to learn more.
-
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for arm64-v8a.
-There are no .so files available to package in the APK for armeabi-v7a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797579529221.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-budget/plenty-budget/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 54s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-127 screenshots, 0 problems: out/report.md
+walk: sideways: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8, chosen
+walk: sideways: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8
+walk: sideways: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8, chosen
+walk: sideways: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8
+walk: sideways: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8, chosen
+walk: sideways: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8
+walk: sideways: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8, chosen
+walk: sideways: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8
+walk: sideways: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8, chosen
+walk: sideways: Settings › Accounts › Bills, −$142.00 › Save
+walk: sideways: Settings › Accounts › Spending, Counts towards Left to spend, $2,132.95
+walk: sideways: Settings › Accounts › Savings, Saving account, $0.00
+walk: sideways: Settings › Accounts › Add an account
+walk: sideways: Settings › Accounts › Add an account › Colour 1 of 8, chosen
+walk: sideways: Settings › Accounts › Add an account › Colour 2 of 8
+walk: sideways: Settings › Accounts › Add an account › Colour 1 of 8
+walk: sideways: Settings › Accounts › Add an account › Colour 3 of 8
+walk: sideways: Settings › Accounts › Add an account › Colour 3 of 8, chosen
+walk: sideways: Settings › Accounts › Add an account › Colour 4 of 8
+walk: sideways: Settings › Accounts › Add an account › Colour 4 of 8, chosen
+walk: sideways: Settings › Accounts › Add an account › Colour 5 of 8
+walk: sideways: Settings › Accounts › Add an account › Colour 5 of 8, chosen
+walk: sideways: Settings › Accounts › Add an account › Colour 6 of 8
+walk: sideways: Settings › Accounts › Add an account › Colour 6 of 8, chosen
+walk: sideways: Settings › Accounts › Add an account › Colour 7 of 8
+walk: sideways: Settings › Accounts › Add an account › Colour 7 of 8, chosen
+walk: sideways: Settings › Accounts › Add an account › Colour 8 of 8
+walk: sideways: Settings › Accounts › Add an account › Colour 8 of 8, chosen
+walk: sideways: Settings › Accounts › Add an account › Save
+walk: sideways: Settings › Accounts › Add an account › Counts towards Left to spend
+walk: sideways: Settings › Accounts › Add an account › Saving account
+walk: sideways: Settings › Categories
+walk: sideways: Settings › Bills and pay
+walk: sideways: Settings › Bills and pay › Add a bill or pay
+walk: sideways: Settings › Bills and pay › Add a bill or pay › Expense
+walk: sideways: Settings › Bills and pay › Add a bill or pay › Income
+walk: sideways: Settings › Bills and pay › Add a bill or pay › Transfer
+walk: sideways: Settings › Bills and pay › Add a bill or pay › Bills
+walk: sideways: Settings › Bills and pay › Add a bill or pay › Spending
+walk: sideways: Settings › Bills and pay › Add a bill or pay › Savings
+walk: sideways: Settings › Bills and pay › Add a bill or pay › Save
+walk: sideways: Settings › Bills and pay › Add a bill or pay › Category, None
+walk: sideways: Settings › Bills and pay › Add a bill or pay › Repeats, Every month
+walk: sideways: Settings › Bills and pay › Add a bill or pay › Next one on, 19/12/2026
+walk: sideways: Settings › Bills and pay › Add a bill or pay › Put it down by itself
+walk: sideways: Settings › Savings goals
+walk: sideways: Settings › Savings goals › Add a goal
+walk: sideways: Settings › Savings goals › Add a goal › Bills
+walk: sideways: Settings › Savings goals › Add a goal › Spending
+walk: sideways: Settings › Savings goals › Add a goal › Savings
+walk: sideways: Settings › Savings goals › Add a goal › Save
+walk: sideways: Settings › Savings goals › Add a goal › None
+walk: sideways: Settings › Savings goals › Add a goal › Want it by, No date
+walk: sideways: Settings › Savings goals › Add a goal › Done
+walk: sideways: Settings › Keeping track
+walk: sideways: Settings › Keeping track › Ways of keeping track, Both
+walk: sideways: Settings › Keeping track › Budget period, Monthly
+walk: sideways: Settings › Keeping track › Month starts on day, 1
+walk: sideways: Settings › Keeping track › Roll over what is left
+walk: sideways: Settings › Keeping track › Keep receipt photos
+walk: sideways: Settings › Notifications
+walk: sideways: Settings › Notifications › Bill reminders. The evening before a bill that doesn't put itself down
+walk: sideways: Settings › Notifications › Bill reminders
+walk: sideways: Settings › Notifications › Remind me at, 6:00 pm
+walk: sideways: Settings › Notifications › Notification settings
+walk: sideways: Settings › Permissions
+walk: sideways: Settings › Make it yours
+walk: sideways: Settings › Make it yours › Add the Left to spend widget
+walk: sideways: Settings › Make it yours › Widget style, Match the app
+walk: sideways: Settings › Make it yours › Theme, Follow phone
+walk: sideways: Settings › Make it yours › App colour
+walk: sideways: Settings › Make it yours › Accent
+walk: sideways: Settings › Make it yours › Same colours in every Plenty app
+walk: sideways: Settings › Make it yours › Style, Plenty
+walk: sideways: Settings › Make it yours › Corners, Round
+walk: sideways: Settings › Make it yours › Spacing, Normal
+walk: sideways: Settings › Make it yours › Names under the tabs, Always
+walk: sideways: Settings › Accessibility
+walk: sideways: Settings › Language and region
+walk: sideways: Settings › Language and region › Language, English
+walk: sideways: Settings › Language and region › Region, As the phone: Australia
+walk: sideways: Settings › Language and region › Format
+walk: sideways: Settings › Language and region › Format › Units, Region default: Metric
+walk: sideways: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Language and region › Format › Currency, Region default: AUD
+walk: sideways: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Language and region › Format › Date format, Region default: 19/12/2026
+walk: sideways: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: sideways: Settings › Format
+walk: sideways: Settings › Privacy and security
+walk: sideways: Settings › Privacy and security › App lock, Off
+walk: sideways: Settings › Privacy and security › Hide from screenshots
+walk: sideways: Settings › Privacy and security › Offline mode
+walk: sideways: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: sideways: Settings › Privacy and security › What this app sent. Nothing this month
+walk: sideways: Settings › Privacy and security › Share privately
+walk: sideways: Settings › Privacy and security › Plain file names
+walk: sideways: Settings › Privacy and security › Lock exports and backups
+walk: sideways: Settings › Help
+walk: sideways: Settings › Help › Does it connect to my bank?
+walk: sideways: Settings › Help › What is "Left to spend"?
+walk: sideways: Settings › Help › How do I scan a receipt?
+walk: sideways: Settings › Help › What is the difference between the ways of keeping track?
+walk: sideways: Settings › Help › What does the CSV file hold?
+walk: sideways: Settings › Help › Is it really free? What's the catch?
+walk: sideways: Settings › Help › Do I need a server or an account?
+walk: sideways: Settings › Help › How do I keep my things safe?
+walk: sideways: Settings › Help › How do I get updates?
+walk: sideways: Settings › Help › More help on the web
+walk: sideways: Settings › About
+walk: sideways: Settings › About › App version, 0.22.0
+walk: sideways: Settings › About › Core version, 0.33.0
+walk: sideways: Settings › About › Made by, Plenty Software
+walk: sideways: Settings › About › What's new
+walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: sideways: Settings › About › Privacy
+walk: sideways: Settings › Plenty Software
+134 screenshots, 0 problems: out/report.md
 ```
