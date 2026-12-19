@@ -13,318 +13,353 @@ Made-up content: tools/screens-before.sh (done).
 - `002.png` small-phone: first open 2
 - `003.png` small-phone: first open 3
 - `004.png` small-phone: first open 4
-- `005.png` small-phone: main screen
-- `006.png` small-phone: the Activity tab
+- `005.png` small-phone: Join Plenty Connect
+- `006.png` small-phone: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `007.png` small-phone: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `008.png` small-phone: main screen
+- `009.png` small-phone: the Activity tab
   - Activity tab: pictured
-- `007.png` small-phone: the Scan tab
+- `010.png` small-phone: the Scan tab
   - Scan tab: pictured
-- `008.png` small-phone: the Budget tab
+- `011.png` small-phone: the Budget tab
   - Budget tab: pictured
-- `009.png` small-phone: the Insights tab
+- `012.png` small-phone: the Insights tab
   - Insights tab: pictured
-- `010.png` small-phone: Settings
-- `011.png` small-phone: Settings › Plenty Connect
+- `013.png` small-phone: Settings
+- `014.png` small-phone: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `012.png` small-phone: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `013.png` small-phone: Settings › Other ways to sync
+- `015.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `016.png` small-phone: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `014.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+- `017.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `015.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `018.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `016.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
+- `019.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `017.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `020.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `018.png` small-phone: Settings › Your data
+- `021.png` small-phone: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: opened another app or Android's own screen
   - Choose what to import: opened another app or Android's own screen
-- `019.png` small-phone: Settings › Your data › Transfer between devices
+- `022.png` small-phone: Settings › Your data › Lock exports and backups (switched)
+  - Lock exports and backups: switched on, then back
+- `023.png` small-phone: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `020.png` small-phone: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
+- `024.png` small-phone: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
   - Share: did nothing on screen
-- `021.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `025.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
   - Bring in a statement. CSV, QIF or OFX, from your bank or another app. Adds only what isn't here yet.: opened another app or Android's own screen
   - Export activity as CSV. A spreadsheet of every entry. It has no password, so keep it safe.: opened another app or Android's own screen
-- `022.png` small-phone: Settings › Your data › What's stored (over the page)
+- `026.png` small-phone: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `023.png` small-phone: Settings › Backups
+- `027.png` small-phone: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `024.png` small-phone: Settings › Backups › How often, Off (over the page)
+- `028.png` small-phone: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `025.png` small-phone: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
-- `026.png` small-phone: Settings › Backups › Password for backups (switched)
+- `029.png` small-phone: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `030.png` small-phone: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `027.png` small-phone: Settings › Backups › Cancel (over the page)
+- `031.png` small-phone: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `028.png` small-phone: Settings › Backups › Back up now, Never (over the page)
+- `032.png` small-phone: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `029.png` small-phone: Settings › Recycle bin
+- `033.png` small-phone: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `030.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+- `034.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `031.png` small-phone: Settings › Recycle bin › Cancel (over the page)
+- `035.png` small-phone: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `032.png` small-phone: Settings › Accounts
+- `036.png` small-phone: Settings › Accounts
   - Accounts: opened Accounts
-- `033.png` small-phone: Settings › Accounts › Bills, −$142.00
+- `037.png` small-phone: Settings › Accounts › Bills, −$142.00
   - Bills, −$142.00: opened Change an account
-- `034.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8 (switched)
+- `038.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8 (switched)
   - Colour 1 of 8: switched on, then back
-- `035.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8, chosen (switched)
+- `039.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8, chosen (switched)
   - Colour 1 of 8, chosen: switched (no change shown), then back
-- `036.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8 (switched)
+- `040.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8 (switched)
   - Colour 2 of 8: switched on, then back
-- `037.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8, chosen (switched)
+- `041.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8, chosen (switched)
   - Colour 2 of 8, chosen: switched (no change shown), then back
-- `038.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8 (switched)
+- `042.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8 (switched)
   - Colour 3 of 8: switched on, then back
-- `039.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8, chosen (switched)
+- `043.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8, chosen (switched)
   - Colour 3 of 8, chosen: switched (no change shown), then back
-- `040.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8 (switched)
+- `044.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8 (switched)
   - Colour 4 of 8: switched on, then back
-- `041.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8, chosen (switched)
+- `045.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8, chosen (switched)
   - Colour 4 of 8, chosen: switched (no change shown), then back
-- `042.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8 (switched)
+- `046.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8 (switched)
   - Colour 5 of 8: switched on, then back
-- `043.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8, chosen (switched)
+- `047.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8, chosen (switched)
   - Colour 5 of 8, chosen: switched (no change shown), then back
-- `044.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8 (switched)
+- `048.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8 (switched)
   - Colour 6 of 8: switched on, then back
-- `045.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8, chosen (switched)
+- `049.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8, chosen (switched)
   - Colour 6 of 8, chosen: switched (no change shown), then back
-- `046.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8 (switched)
+- `050.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8 (switched)
   - Colour 7 of 8: switched on, then back
-- `047.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8, chosen (switched)
+- `051.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8, chosen (switched)
   - Colour 7 of 8, chosen: switched (no change shown), then back
-- `048.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8 (switched)
+- `052.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8 (switched)
   - Colour 8 of 8: switched on, then back
-- `049.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8, chosen (switched)
+- `053.png` small-phone: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8, chosen (switched)
   - Colour 8 of 8, chosen: switched (no change shown), then back
-- `050.png` small-phone: Settings › Accounts › Bills, −$142.00 › Save (back to Accounts)
+- `054.png` small-phone: Settings › Accounts › Bills, −$142.00 › Save (back to Accounts)
   - Save: closed Change an account, back to Accounts
   - (opened Change an account again to carry on)
-- `051.png` small-phone: Settings › Accounts › Bills, −$142.00 › Counts towards Left to spend (switched)
+- `055.png` small-phone: Settings › Accounts › Bills, −$142.00 › Counts towards Left to spend (switched)
   - Counts towards Left to spend: switched on, then back
-- `052.png` small-phone: Settings › Accounts › Bills, −$142.00 › Saving account (switched)
+- `056.png` small-phone: Settings › Accounts › Bills, −$142.00 › Saving account (switched)
   - Saving account: switched on, then back
-- `053.png` small-phone: Settings › Accounts › Spending, Counts towards Left to spend, $2,132.95
+- `057.png` small-phone: Settings › Accounts › Spending, Counts towards Left to spend, $2,132.95
   - Spending, Counts towards Left to spend, $2,132.95: opened Change an account
-- `054.png` small-phone: Settings › Accounts › Savings, Saving account, $0.00
+- `058.png` small-phone: Settings › Accounts › Savings, Saving account, $0.00
   - Savings, Saving account, $0.00: opened Change an account
-- `055.png` small-phone: Settings › Accounts › Add an account
+- `059.png` small-phone: Settings › Accounts › Add an account
   - Add an account: opened Add an account
-- `056.png` small-phone: Settings › Accounts › Add an account › Colour 1 of 8, chosen (switched)
+- `060.png` small-phone: Settings › Accounts › Add an account › Colour 1 of 8, chosen (switched)
   - Colour 1 of 8, chosen: switched (no change shown), then back
-- `057.png` small-phone: Settings › Accounts › Add an account › Colour 2 of 8 (switched)
+- `061.png` small-phone: Settings › Accounts › Add an account › Colour 2 of 8 (switched)
   - Colour 2 of 8: switched on, then back
-- `058.png` small-phone: Settings › Accounts › Add an account › Colour 1 of 8 (switched)
+- `062.png` small-phone: Settings › Accounts › Add an account › Colour 1 of 8 (switched)
   - Colour 1 of 8: switched on, then back
-- `059.png` small-phone: Settings › Accounts › Add an account › Colour 3 of 8 (switched)
+- `063.png` small-phone: Settings › Accounts › Add an account › Colour 3 of 8 (switched)
   - Colour 3 of 8: switched on, then back
-- `060.png` small-phone: Settings › Accounts › Add an account › Colour 3 of 8, chosen (switched)
+- `064.png` small-phone: Settings › Accounts › Add an account › Colour 3 of 8, chosen (switched)
   - Colour 3 of 8, chosen: switched (no change shown), then back
-- `061.png` small-phone: Settings › Accounts › Add an account › Colour 4 of 8 (switched)
+- `065.png` small-phone: Settings › Accounts › Add an account › Colour 4 of 8 (switched)
   - Colour 4 of 8: switched on, then back
-- `062.png` small-phone: Settings › Accounts › Add an account › Colour 4 of 8, chosen (switched)
+- `066.png` small-phone: Settings › Accounts › Add an account › Colour 4 of 8, chosen (switched)
   - Colour 4 of 8, chosen: switched (no change shown), then back
-- `063.png` small-phone: Settings › Accounts › Add an account › Colour 5 of 8 (switched)
+- `067.png` small-phone: Settings › Accounts › Add an account › Colour 5 of 8 (switched)
   - Colour 5 of 8: switched on, then back
-- `064.png` small-phone: Settings › Accounts › Add an account › Colour 5 of 8, chosen (switched)
+- `068.png` small-phone: Settings › Accounts › Add an account › Colour 5 of 8, chosen (switched)
   - Colour 5 of 8, chosen: switched (no change shown), then back
-- `065.png` small-phone: Settings › Accounts › Add an account › Colour 6 of 8 (switched)
+- `069.png` small-phone: Settings › Accounts › Add an account › Colour 6 of 8 (switched)
   - Colour 6 of 8: switched on, then back
-- `066.png` small-phone: Settings › Accounts › Add an account › Colour 6 of 8, chosen (switched)
+- `070.png` small-phone: Settings › Accounts › Add an account › Colour 6 of 8, chosen (switched)
   - Colour 6 of 8, chosen: switched (no change shown), then back
-- `067.png` small-phone: Settings › Accounts › Add an account › Colour 7 of 8 (switched)
+- `071.png` small-phone: Settings › Accounts › Add an account › Colour 7 of 8 (switched)
   - Colour 7 of 8: switched on, then back
-- `068.png` small-phone: Settings › Accounts › Add an account › Colour 7 of 8, chosen (switched)
+- `072.png` small-phone: Settings › Accounts › Add an account › Colour 7 of 8, chosen (switched)
   - Colour 7 of 8, chosen: switched (no change shown), then back
-- `069.png` small-phone: Settings › Accounts › Add an account › Colour 8 of 8 (switched)
+- `073.png` small-phone: Settings › Accounts › Add an account › Colour 8 of 8 (switched)
   - Colour 8 of 8: switched on, then back
-- `070.png` small-phone: Settings › Accounts › Add an account › Colour 8 of 8, chosen (switched)
+- `074.png` small-phone: Settings › Accounts › Add an account › Colour 8 of 8, chosen (switched)
   - Colour 8 of 8, chosen: switched (no change shown), then back
-- `071.png` small-phone: Settings › Accounts › Add an account › Counts towards Left to spend (switched)
+- `075.png` small-phone: Settings › Accounts › Add an account › Counts towards Left to spend (switched)
   - Counts towards Left to spend: switched on, then back
-- `072.png` small-phone: Settings › Accounts › Add an account › Saving account (switched)
+- `076.png` small-phone: Settings › Accounts › Add an account › Saving account (switched)
   - Saving account: switched on, then back
-- `073.png` small-phone: Settings › Accounts › Add an account › Save (over the page)
+- `077.png` small-phone: Settings › Accounts › Add an account › Save (over the page)
   - Save: changed the page
   - (asked whether to save the changes: left without saving)
-- `074.png` small-phone: Settings › Categories
+- `078.png` small-phone: Settings › Categories
   - Categories: opened Categories
-- `075.png` small-phone: Settings › Categories › Groceries, Spending
+- `079.png` small-phone: Settings › Categories › Groceries, Spending
   - Groceries, Spending: opened Change a category
-- `076.png` small-phone: Settings › Categories › Groceries, Spending › Spending (switched)
+- `080.png` small-phone: Settings › Categories › Groceries, Spending › Spending (switched)
   - Spending: switched (no change shown), then back
-- `077.png` small-phone: Settings › Categories › Groceries, Spending › Money in (switched)
+- `081.png` small-phone: Settings › Categories › Groceries, Spending › Money in (switched)
   - Money in: switched on, then back
-- `078.png` small-phone: Settings › Categories › Groceries, Spending › Bills (switched)
+- `082.png` small-phone: Settings › Categories › Groceries, Spending › Bills (switched)
   - Bills: switched on, then back
-- `079.png` small-phone: Settings › Categories › Groceries, Spending › Savings (switched)
+- `083.png` small-phone: Settings › Categories › Groceries, Spending › Savings (switched)
   - Savings: switched on, then back
-- `080.png` small-phone: Settings › Categories › Groceries, Spending › None (switched)
+- `084.png` small-phone: Settings › Categories › Groceries, Spending › None (switched)
   - None: switched (no change shown), then back
-- `081.png` small-phone: Settings › Categories › Groceries, Spending › Save (back to Categories)
+- `085.png` small-phone: Settings › Categories › Groceries, Spending › Save (back to Categories)
   - Save: closed Change a category, back to Categories
   - (opened Change a category again to carry on)
-- `082.png` small-phone: Settings › Categories › Eating out, Spending
+- `086.png` small-phone: Settings › Categories › Eating out, Spending
   - Eating out, Spending: opened Change a category
-- `083.png` small-phone: Settings › Categories › Petrol, Spending
+- `087.png` small-phone: Settings › Categories › Petrol, Spending
   - Petrol, Spending: opened Change a category
-- `084.png` small-phone: Settings › Categories › Power, Spending
+- `088.png` small-phone: Settings › Categories › Power, Spending
   - Power, Spending: opened Change a category
-- `085.png` small-phone: Settings › Categories › Add a category
+- `089.png` small-phone: Settings › Categories › Add a category
   - Add a category: opened Add a category
-- `086.png` small-phone: Settings › Categories › Add a category › Spending (switched)
+- `090.png` small-phone: Settings › Categories › Add a category › Spending (switched)
   - Spending: switched (no change shown), then back
-- `087.png` small-phone: Settings › Categories › Add a category › Money in (switched)
+- `091.png` small-phone: Settings › Categories › Add a category › Money in (switched)
   - Money in: switched on, then back
-- `088.png` small-phone: Settings › Categories › Add a category › Bills (switched)
+- `092.png` small-phone: Settings › Categories › Add a category › Bills (switched)
   - Bills: switched on, then back
-- `089.png` small-phone: Settings › Categories › Add a category › Savings (switched)
+- `093.png` small-phone: Settings › Categories › Add a category › Savings (switched)
   - Savings: switched on, then back
-- `090.png` small-phone: Settings › Categories › Add a category › None (switched)
+- `094.png` small-phone: Settings › Categories › Add a category › None (switched)
   - None: switched on, then back
-- `091.png` small-phone: Settings › Categories › Add a category › Save (over the page)
+- `095.png` small-phone: Settings › Categories › Add a category › Save (over the page)
   - Save: changed the page
   - (asked whether to save the changes: left without saving)
-- `092.png` small-phone: Settings › Categories › Pay, Money in
+- `096.png` small-phone: Settings › Categories › Pay, Money in
   - Pay, Money in: opened Change a category
-- `093.png` small-phone: Settings › Bills and pay
+- `097.png` small-phone: Settings › Bills and pay
   - Bills and pay: opened Bills and pay
-- `094.png` small-phone: Settings › Bills and pay › Add a bill or pay
+- `098.png` small-phone: Settings › Bills and pay › Add a bill or pay
   - Add a bill or pay: opened Add a bill or pay
-- `095.png` small-phone: Settings › Bills and pay › Add a bill or pay › Expense (switched)
+- `099.png` small-phone: Settings › Bills and pay › Add a bill or pay › Expense (switched)
   - Expense: switched (no change shown), then back
-- `096.png` small-phone: Settings › Bills and pay › Add a bill or pay › Income (switched)
+- `100.png` small-phone: Settings › Bills and pay › Add a bill or pay › Income (switched)
   - Income: switched on, then back
-- `097.png` small-phone: Settings › Bills and pay › Add a bill or pay › Transfer (switched)
+- `101.png` small-phone: Settings › Bills and pay › Add a bill or pay › Transfer (switched)
   - Transfer: switched on, then back
-- `098.png` small-phone: Settings › Bills and pay › Add a bill or pay › Bills (switched)
+- `102.png` small-phone: Settings › Bills and pay › Add a bill or pay › Bills (switched)
   - Bills: switched on, then back
-- `099.png` small-phone: Settings › Bills and pay › Add a bill or pay › Spending (switched)
+- `103.png` small-phone: Settings › Bills and pay › Add a bill or pay › Spending (switched)
   - Spending: switched (no change shown), then back
-- `100.png` small-phone: Settings › Bills and pay › Add a bill or pay › Savings (switched)
+- `104.png` small-phone: Settings › Bills and pay › Add a bill or pay › Savings (switched)
   - Savings: switched on, then back
-- `101.png` small-phone: Settings › Bills and pay › Add a bill or pay › Category, None
+- `105.png` small-phone: Settings › Bills and pay › Add a bill or pay › Category, None
   - Category, None: opened Pick a category
-- `102.png` small-phone: Settings › Bills and pay › Add a bill or pay › Repeats, Every month (over the page)
+- `106.png` small-phone: Settings › Bills and pay › Add a bill or pay › Repeats, Every month (over the page)
   - Repeats, Every month: opened a dialog
-- `103.png` small-phone: Settings › Bills and pay › Add a bill or pay › Next one on, 18/12/2026 (over the page)
-  - Next one on, 18/12/2026: opened a dialog
-- `104.png` small-phone: Settings › Bills and pay › Add a bill or pay › Put it down by itself (switched)
+- `107.png` small-phone: Settings › Bills and pay › Add a bill or pay › Next one on, 19/12/2026 (over the page)
+  - Next one on, 19/12/2026: opened a dialog
+- `108.png` small-phone: Settings › Bills and pay › Add a bill or pay › Put it down by itself (switched)
   - Put it down by itself: switched on, then back
-- `105.png` small-phone: Settings › Bills and pay › Add a bill or pay › Save (over the page)
+- `109.png` small-phone: Settings › Bills and pay › Add a bill or pay › Save (over the page)
   - Save: changed the page
-- `106.png` small-phone: Settings › Savings goals
+- `110.png` small-phone: Settings › Savings goals
   - Savings goals: opened Savings goals
-- `107.png` small-phone: Settings › Savings goals › Add a goal
+- `111.png` small-phone: Settings › Savings goals › Add a goal
   - Add a goal: opened Add a goal
-- `108.png` small-phone: Settings › Savings goals › Add a goal › Bills (switched)
+- `112.png` small-phone: Settings › Savings goals › Add a goal › Bills (switched)
   - Bills: switched on, then back
-- `109.png` small-phone: Settings › Savings goals › Add a goal › Spending (switched)
+- `113.png` small-phone: Settings › Savings goals › Add a goal › Spending (switched)
   - Spending: switched on, then back
-- `110.png` small-phone: Settings › Savings goals › Add a goal › Savings (switched)
+- `114.png` small-phone: Settings › Savings goals › Add a goal › Savings (switched)
   - Savings: switched on, then back
-- `111.png` small-phone: Settings › Savings goals › Add a goal › None (switched)
+- `115.png` small-phone: Settings › Savings goals › Add a goal › None (switched)
   - None: switched (no change shown), then back
-- `112.png` small-phone: Settings › Savings goals › Add a goal › Want it by, No date (over the page)
+- `116.png` small-phone: Settings › Savings goals › Add a goal › Want it by, No date (over the page)
   - Want it by, No date: opened a dialog
-- `113.png` small-phone: Settings › Savings goals › Add a goal › Save (over the page)
+- `117.png` small-phone: Settings › Savings goals › Add a goal › Save (over the page)
   - Save: changed the page
-- `114.png` small-phone: Settings › Savings goals › Add a goal › Done (switched)
+- `118.png` small-phone: Settings › Savings goals › Add a goal › Done (switched)
   - Done: switched on, then back
   - Keeping track: did nothing on screen
-- `115.png` small-phone: Settings › Notifications
+- `119.png` small-phone: Settings › Notifications
   - Notifications: opened Notifications
-- `116.png` small-phone: Settings › Notifications › Bill reminders. The evening before a bill that doesn't put itself down (switched)
+- `120.png` small-phone: Settings › Notifications › Bill reminders. The evening before a bill that doesn't put itself down (switched)
   - Bill reminders. The evening before a bill that doesn't put itself down: switched on, then back
-- `117.png` small-phone: Settings › Notifications › Bill reminders (switched)
+- `121.png` small-phone: Settings › Notifications › Bill reminders (switched)
   - Bill reminders: switched on, then back
-- `118.png` small-phone: Settings › Notifications › Remind me at, 6:00 pm (over the page)
+- `122.png` small-phone: Settings › Notifications › Remind me at, 6:00 pm (over the page)
   - Remind me at, 6:00 pm: opened a dialog
   - Notification settings: opened another app or Android's own screen
-- `119.png` small-phone: Settings › Permissions
+- `123.png` small-phone: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed. To scan receipts. The photo is read on this phone.: opened another app or Android's own screen
   - Notifications, Allowed. So Budget can remind you about bills coming up.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
   - Make it yours: did nothing on screen
-- `120.png` small-phone: Settings › Accessibility
+- `124.png` small-phone: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `121.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+- `125.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `122.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `126.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `123.png` small-phone: Settings › Accessibility › Bold text (switched)
+- `127.png` small-phone: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `124.png` small-phone: Settings › Accessibility › High contrast (switched)
+- `128.png` small-phone: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `125.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `129.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `126.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+- `130.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `127.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+- `131.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `128.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `132.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `129.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+- `133.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `130.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `134.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `131.png` small-phone: Settings › Accessibility › No swiping (switched)
+- `135.png` small-phone: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `132.png` small-phone: Settings › Accessibility › Less motion (switched)
+- `136.png` small-phone: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `133.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `137.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `134.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+- `138.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `135.png` small-phone: Settings › Language and region
+- `139.png` small-phone: Settings › Language and region
   - Language and region: opened Language and region
-- `136.png` small-phone: Settings › Language and region › Language, English (over the page)
+- `140.png` small-phone: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `137.png` small-phone: Settings › Language and region › Region, As the phone: Australia (a list of 9)
-  - Region, As the phone: Australia: opened a list of 9 choices
-- `138.png` small-phone: Settings › Language and region › Format
+- `141.png` small-phone: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `142.png` small-phone: Settings › Language and region › Format
   - Format: opened Format
-- `139.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `143.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `140.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `144.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `141.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
-  - Currency, Region default: AUD: opened a list of 9 choices
-- `142.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `145.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `146.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `143.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `147.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `144.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
-- `145.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `148.png` small-phone: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `149.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `146.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `150.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `147.png` small-phone: Settings › Format
+- `151.png` small-phone: Settings › Format
   - Format: opened Format
-  - Privacy and security: did nothing on screen
-  - Help: opened another app or Android's own screen
-- `148.png` small-phone: Settings › About
+- `152.png` small-phone: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `153.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `154.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `155.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `156.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `157.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `158.png` small-phone: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `159.png` small-phone: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched (no change shown), then back
+- `160.png` small-phone: Settings › Privacy and security › Lock exports and backups (switched)
+  - Lock exports and backups: switched on, then back
+- `161.png` small-phone: Settings › Help
+  - Help: opened Help
+  - Does it connect to my bank?: did nothing on screen
+  - What is "Left to spend"?: did nothing on screen
+  - How do I scan a receipt?: did nothing on screen
+  - What is the difference between the ways of keeping track?: did nothing on screen
+  - What does the CSV file hold?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `162.png` small-phone: Settings › About
   - About: opened About
-- `149.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
+- `163.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `150.png` small-phone: Settings › About › Core version, 0.31.2 (over the page)
-  - Core version, 0.31.2: changed the page
+- `164.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
