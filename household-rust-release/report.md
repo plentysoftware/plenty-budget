@@ -3,7 +3,8 @@
 ## Problems
 
 - Nothing happened after tapping **Settings > Start fresh > Both. A plan that fills in as you log.**
-- Leave and join again: the app got a new device instead of its own back (its things aren't its own any more)
+- Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
+- Leave and join again: no "Disconnect this app" on the Plenty Connect page (see the picture)
 - screenshots allowed in org.plentysoftware.budget before its first start (su)
 
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -93,34 +94,23 @@ Settings > Start fresh > Next > Done
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:HffRnftvyuh9gAY7htkmLtPAIOOeB71FKsEMcUrF3Or0WXorbKe0AdECjOL_If7jtB7MIPuh", "dev_ofJtyMP2.", "on", null]], "records": {}}
+- first install, after the Plenty Connect app: {"devices": [["s1:WPHhbzJ6odHA6jcQDGImOquOnL7f2LQEtYMSSTqVf4Rypl1ySUPf62lxdUlDjSrU2i524Bet", "dev_xwCjaugb.", "on", null]], "records": {}}
 
 - screenshots allowed in org.plentysoftware.budget before its first start (su)
 
 ![reinstalled: first open 1](shots/016-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: after Use Plenty Connect](shots/017-reinstalled-after-use-plenty-connect.png)  
-reinstalled: after Use Plenty Connect
+- uninstalled and installed again: {"devices": [["s1:WPHhbzJ6odHA6jcQDGImOquOnL7f2LQEtYMSSTqVf4Rypl1ySUPf62lxdUlDjSrU2i524Bet", "dev_xwCjaugb.", "on", null]], "records": {}}
 
-![reinstalled: first open 2](shots/018-reinstalled-first-open-2.png)  
-reinstalled: first open 2
-
-- uninstalled and installed again: {"devices": [["s1:HffRnftvyuh9gAY7htkmLtPAIOOeB71FKsEMcUrF3Or0WXorbKe0AdECjOL_If7jtB7MIPuh", "dev_ofJtyMP2.", "removed", "dev_-9jJoluq9PdF"], ["s1:HffRnftvyuh9gAY7htkmLtPAIOOeB71FKsEMcUrF3Or0WXorbKe0AdECjOL_If7jtB7MIPuh", "dev_-9jJoluq.", "on", null]], "records": {}}
-
-![reinstalled: main screen](shots/019-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/017-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/020-plenty-connect-page.png)  
+![Plenty Connect page](shots/018-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/021-left-plenty-connect.png)  
-left Plenty Connect
-
-![join screen](shots/022-join-screen.png)  
-join screen
-
-- left and joined again: {"devices": [["s1:HffRnftvyuh9gAY7htkmLtPAIOOeB71FKsEMcUrF3Or0WXorbKe0AdECjOL_If7jtB7MIPuh", "dev_ofJtyMP2.", "removed", "dev_-9jJoluq9PdF"], ["s1:HffRnftvyuh9gAY7htkmLtPAIOOeB71FKsEMcUrF3Or0WXorbKe0AdECjOL_If7jtB7MIPuh", "dev_-9jJoluq.", "on", null], ["s1:HffRnftvyuh9gAY7htkmLtPAIOOeB71FKsEMcUrF3Or0WXorbKe0AdECjOL_If7jtB7MIPuh", "dev_f2JAjlLB.", "on", null]], "records": {}}
+![Plenty Connect page: no Disconnect this app](shots/019-plenty-connect-page-no-disconnect-this-app.png)  
+Plenty Connect page: no Disconnect this app
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -138,5 +128,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-brex1O
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-aTQRFn
 ```
