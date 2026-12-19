@@ -2,7 +2,7 @@
 
 ## 0.22.0 ready (18 Dec 2026, on `rust`; the main session releases)
 
-On **Plenty Core 0.32.0's content** (the submodule at Core `main` 43bf3ad, from 0.17.0; v0.32.0 is the same code). VERSION_CODE 5 (APKs 51, 52, 53). Release note: `.github/release-note.md`. Runs: **paused 18 Dec (laptop heat) while the code commit's (d301dee) Build, Screens and Household ran on GitHub; not yet seen green. Next: check those runs, fix anything red, fill in the run ids here.** Code, version, release note and this list are done.
+On **Plenty Core v0.33.0** (the submodule at the tag, b75dbcd; before it Core `main` 43bf3ad, from 0.17.0; v0.32.0 is the same code). VERSION_CODE 5 (APKs 51, 52, 53). Release note: `.github/release-note.md`. Runs: **paused 19 Dec (laptop heat) while the Core v0.33.0 commit's (f56d0d0) Build, Screens and Household ran on GitHub; not yet seen. Next: read every PROBLEM line of any red run, fix them in one push, then release (Recipes, Voice Recorder and Budget by this helper; Calculator by its own helper).** Code on v0.33.0, version, release note and this list are done.
 
 **Plenty Core 0.32.0's changes, done:**
 - `Tapped::Move(m)` answered as the moves were before; `Tapped::Open(url)` opens Help's Plenty Software row; Help opens the help page (Core 0.18.0).
@@ -38,12 +38,15 @@ On **Plenty Core 0.32.0's content** (the submodule at Core `main` 43bf3ad, from 
 - [x] The Left to spend widget; two icon shortcuts
 - [x] Make it yours, Accessibility, Language and region, Format, Notifications, Permissions
 - [x] Privacy and security: App lock, Hide from screenshots, **Offline mode (new)**; About with App and Core versions, Privacy last, **Is this app genuine? (new)**
-- [x] Join Plenty Connect from first open (QR) and from Settings (QR or paste)
-- [ ] Join by pasting a link from first open, or with the Plenty Connect already on the phone — **waits for Plenty Core 0.33.0** (the brief)
-- [ ] Share privately for receipt photos (the privacy round's table names Budget) — **belongs in Plenty Core**: the shell's `share_files` is where every app's files go out (a Core item)
+- [x] Join Plenty Connect, one way (Plenty Core 0.33.0): Use Plenty Connect? when another Plenty app here is joined, else Scan the QR code and Paste a join link on one page, from first open and Settings; the camera asked for only on Scan
+- [x] Share privately and plain file names for receipt photos and exports (Plenty Core 0.33.0's `privacy_round`)
 - [x] The private keyboard (the privacy round's table: "Budget (account numbers)") — nothing to turn on: Budget keeps no account numbers (an account has a name, a purpose and a colour), and App lock's and the backup password's boxes are Plenty Core's
 - [ ] A group title for bill notifications ("3 bills due tomorrow") — **needs Plenty Core** (its notifications have no group title; Android groups them without one)
 - [ ] Tablet layouts of the handover's §5.12 — **needs Declan's eye on a tablet** (decided 15 Dec: one and two a row everywhere until a tablet check; no tablet here)
+
+- [x] Help and Send feedback as the app's own pages (Plenty Core 0.33.0's HelpScreen and FeedbackScreen): the app's questions from its README, then the family's; More help on the web on plentysoftware.org
+- [x] Choice dialogs act on one tap (ChoiceDialog); a dialog's only text box takes the focus
+- [x] Debug builds signed with one key kept in the repo (`android/app/debug.keystore`), so each installs over the last on the test phone
 
 **Left, and why:** real shop receipts (Declan's, held since 15 Dec: no camera shots from here); the phone round (the main session's); README screenshots, the website's and F-Droid's pictures, one tagline everywhere and the inbox card (the main session's, at the 0.22.0 milestone).
 
