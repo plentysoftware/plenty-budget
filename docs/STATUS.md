@@ -1,6 +1,14 @@
 # Plenty Budget: status
 
-## 0.22.0 ready (18 Dec 2026, on `rust`; the main session releases)
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-budget/releases/tag/v0.22.0 (pre-release, beta), from `main` 91cd1dc, Release run 50462635561.
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50463695782 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50465295625 green; plentysoftware.org/apps/budget/ shows 0.22.0.
+- **Old releases:** 0.2.1 deleted; 0.21.0 kept as the fallback. Tags kept.
+
+## 0.22.0 ready (18 Dec 2026, on `rust`; released 19 Dec, above)
 
 On **Plenty Core v0.33.0** (the submodule at the tag, b75dbcd; before it Core `main` 43bf3ad, from 0.17.0; v0.32.0 is the same code). VERSION_CODE 5 (APKs 51, 52, 53). Release note: `.github/release-note.md`. Runs: **paused 19 Dec (laptop heat) while the Core v0.33.0 commit's (f56d0d0) Build, Screens and Household ran on GitHub; not yet seen. Next: read every PROBLEM line of any red run, fix them in one push, then release (Recipes, Voice Recorder and Budget by this helper; Calculator by its own helper).** Code on v0.33.0, version, release note and this list are done.
 
