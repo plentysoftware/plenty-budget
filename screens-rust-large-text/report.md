@@ -13,350 +13,359 @@ Made-up content: tools/screens-before.sh (done).
 - `002.png` large-text: first open 2
 - `003.png` large-text: first open 3
 - `004.png` large-text: first open 4
-- `005.png` large-text: main screen
-- `006.png` large-text: the Activity tab
+- `005.png` large-text: Join Plenty Connect
+- `006.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `007.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `008.png` large-text: main screen
+- `009.png` large-text: the Activity tab
   - Activity tab: pictured
-- `007.png` large-text: the Scan tab
+- `010.png` large-text: the Scan tab
   - Scan tab: pictured
-- `008.png` large-text: the Budget tab
+- `011.png` large-text: the Budget tab
   - Budget tab: pictured
-- `009.png` large-text: the Insights tab
+- `012.png` large-text: the Insights tab
   - Insights tab: pictured
-- `010.png` large-text: Settings
-- `011.png` large-text: Settings › Plenty Connect
+- `013.png` large-text: Settings
+- `014.png` large-text: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `012.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `013.png` large-text: Settings › Other ways to sync
+- `015.png` large-text: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `016.png` large-text: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `014.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+- `017.png` large-text: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `015.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `018.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `016.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+- `019.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `017.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `020.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `018.png` large-text: Settings › Your data
+- `021.png` large-text: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: opened another app or Android's own screen
   - Choose what to import: opened another app or Android's own screen
-- `019.png` large-text: Settings › Your data › Transfer between devices
-  - Transfer between devices: opened Move your data
-- `020.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `021.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
-  - Send to a device nearby: did nothing on screen
-  - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
+- `022.png` large-text: Settings › Your data › Lock exports and backups (switched)
+  - Lock exports and backups: switched on, then back
+  - Transfer between devices: did nothing on screen
   - Bring in a statement. CSV, QIF or OFX, from your bank or another app. Adds only what isn't here yet.: opened another app or Android's own screen
-  - Export activity as CSV. A spreadsheet of every entry. It has no password, so keep it safe.: opened another app or Android's own screen
-- `022.png` large-text: Settings › Your data › What's stored (over the page)
+  - Export activity as CSV. A spreadsheet of every entry. It has no password, so keep it safe.: did nothing on screen
+- `023.png` large-text: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
   - Backups: did nothing on screen
-- `023.png` large-text: Settings › Recycle bin
+- `024.png` large-text: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `024.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+- `025.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `025.png` large-text: Settings › Recycle bin › Cancel (over the page)
+- `026.png` large-text: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `026.png` large-text: Settings › Accounts
+- `027.png` large-text: Settings › Accounts
   - Accounts: opened Accounts
-- `027.png` large-text: Settings › Accounts › Bills, −$142.00
+- `028.png` large-text: Settings › Accounts › Bills, −$142.00
   - Bills, −$142.00: opened Change an account
-- `028.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8 (switched)
+- `029.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8 (switched)
   - Colour 1 of 8: switched on, then back
-- `029.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8, chosen (switched)
+- `030.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 1 of 8, chosen (switched)
   - Colour 1 of 8, chosen: switched (no change shown), then back
-- `030.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8 (switched)
+- `031.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8 (switched)
   - Colour 2 of 8: switched on, then back
-- `031.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8, chosen (switched)
+- `032.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 2 of 8, chosen (switched)
   - Colour 2 of 8, chosen: switched (no change shown), then back
-- `032.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8 (switched)
+- `033.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8 (switched)
   - Colour 3 of 8: switched on, then back
-- `033.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8, chosen (switched)
+- `034.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 3 of 8, chosen (switched)
   - Colour 3 of 8, chosen: switched (no change shown), then back
-- `034.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8 (switched)
+- `035.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8 (switched)
   - Colour 4 of 8: switched on, then back
-- `035.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8, chosen (switched)
+- `036.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 4 of 8, chosen (switched)
   - Colour 4 of 8, chosen: switched (no change shown), then back
-- `036.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8 (switched)
+- `037.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8 (switched)
   - Colour 5 of 8: switched on, then back
-- `037.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8, chosen (switched)
+- `038.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 5 of 8, chosen (switched)
   - Colour 5 of 8, chosen: switched (no change shown), then back
-- `038.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8 (switched)
+- `039.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8 (switched)
   - Colour 6 of 8: switched on, then back
-- `039.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8, chosen (switched)
+- `040.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 6 of 8, chosen (switched)
   - Colour 6 of 8, chosen: switched (no change shown), then back
-- `040.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8 (switched)
+- `041.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8 (switched)
   - Colour 7 of 8: switched on, then back
-- `041.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8, chosen (switched)
+- `042.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 7 of 8, chosen (switched)
   - Colour 7 of 8, chosen: switched (no change shown), then back
-- `042.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8 (switched)
+- `043.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8 (switched)
   - Colour 8 of 8: switched on, then back
-- `043.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8, chosen (switched)
+- `044.png` large-text: Settings › Accounts › Bills, −$142.00 › Colour 8 of 8, chosen (switched)
   - Colour 8 of 8, chosen: switched (no change shown), then back
-- `044.png` large-text: Settings › Accounts › Bills, −$142.00 › Save (back to Accounts)
+- `045.png` large-text: Settings › Accounts › Bills, −$142.00 › Save (back to Accounts)
   - Save: closed Change an account, back to Accounts
   - (opened Change an account again to carry on)
-- `045.png` large-text: Settings › Accounts › Bills, −$142.00 › Counts towards Left to spend (switched)
+- `046.png` large-text: Settings › Accounts › Bills, −$142.00 › Counts towards Left to spend (switched)
   - Counts towards Left to spend: switched on, then back
-- `046.png` large-text: Settings › Accounts › Bills, −$142.00 › Saving account (switched)
+- `047.png` large-text: Settings › Accounts › Bills, −$142.00 › Saving account (switched)
   - Saving account: switched on, then back
-- `047.png` large-text: Settings › Accounts › Spending, Counts towards Left to spend, $2,132.95
+- `048.png` large-text: Settings › Accounts › Spending, Counts towards Left to spend, $2,132.95
   - Spending, Counts towards Left to spend, $2,132.95: opened Change an account
-- `048.png` large-text: Settings › Accounts › Savings, Saving account, $0.00
+- `049.png` large-text: Settings › Accounts › Savings, Saving account, $0.00
   - Savings, Saving account, $0.00: opened Change an account
-- `049.png` large-text: Settings › Accounts › Add an account
+- `050.png` large-text: Settings › Accounts › Add an account
   - Add an account: opened Add an account
-- `050.png` large-text: Settings › Accounts › Add an account › Colour 1 of 8, chosen (switched)
+- `051.png` large-text: Settings › Accounts › Add an account › Colour 1 of 8, chosen (switched)
   - Colour 1 of 8, chosen: switched (no change shown), then back
-- `051.png` large-text: Settings › Accounts › Add an account › Colour 2 of 8 (switched)
+- `052.png` large-text: Settings › Accounts › Add an account › Colour 2 of 8 (switched)
   - Colour 2 of 8: switched on, then back
-- `052.png` large-text: Settings › Accounts › Add an account › Colour 1 of 8 (switched)
+- `053.png` large-text: Settings › Accounts › Add an account › Colour 1 of 8 (switched)
   - Colour 1 of 8: switched on, then back
-- `053.png` large-text: Settings › Accounts › Add an account › Colour 3 of 8 (switched)
+- `054.png` large-text: Settings › Accounts › Add an account › Colour 3 of 8 (switched)
   - Colour 3 of 8: switched on, then back
-- `054.png` large-text: Settings › Accounts › Add an account › Colour 3 of 8, chosen (switched)
+- `055.png` large-text: Settings › Accounts › Add an account › Colour 3 of 8, chosen (switched)
   - Colour 3 of 8, chosen: switched (no change shown), then back
-- `055.png` large-text: Settings › Accounts › Add an account › Colour 4 of 8 (switched)
+- `056.png` large-text: Settings › Accounts › Add an account › Colour 4 of 8 (switched)
   - Colour 4 of 8: switched on, then back
-- `056.png` large-text: Settings › Accounts › Add an account › Colour 4 of 8, chosen (switched)
+- `057.png` large-text: Settings › Accounts › Add an account › Colour 4 of 8, chosen (switched)
   - Colour 4 of 8, chosen: switched (no change shown), then back
-- `057.png` large-text: Settings › Accounts › Add an account › Colour 5 of 8 (switched)
+- `058.png` large-text: Settings › Accounts › Add an account › Colour 5 of 8 (switched)
   - Colour 5 of 8: switched on, then back
-- `058.png` large-text: Settings › Accounts › Add an account › Colour 5 of 8, chosen (switched)
+- `059.png` large-text: Settings › Accounts › Add an account › Colour 5 of 8, chosen (switched)
   - Colour 5 of 8, chosen: switched (no change shown), then back
-- `059.png` large-text: Settings › Accounts › Add an account › Colour 6 of 8 (switched)
+- `060.png` large-text: Settings › Accounts › Add an account › Colour 6 of 8 (switched)
   - Colour 6 of 8: switched on, then back
-- `060.png` large-text: Settings › Accounts › Add an account › Colour 6 of 8, chosen (switched)
+- `061.png` large-text: Settings › Accounts › Add an account › Colour 6 of 8, chosen (switched)
   - Colour 6 of 8, chosen: switched (no change shown), then back
-- `061.png` large-text: Settings › Accounts › Add an account › Colour 7 of 8 (switched)
+- `062.png` large-text: Settings › Accounts › Add an account › Colour 7 of 8 (switched)
   - Colour 7 of 8: switched on, then back
-- `062.png` large-text: Settings › Accounts › Add an account › Colour 7 of 8, chosen (switched)
+- `063.png` large-text: Settings › Accounts › Add an account › Colour 7 of 8, chosen (switched)
   - Colour 7 of 8, chosen: switched (no change shown), then back
-- `063.png` large-text: Settings › Accounts › Add an account › Colour 8 of 8 (switched)
+- `064.png` large-text: Settings › Accounts › Add an account › Colour 8 of 8 (switched)
   - Colour 8 of 8: switched on, then back
-- `064.png` large-text: Settings › Accounts › Add an account › Colour 8 of 8, chosen (switched)
+- `065.png` large-text: Settings › Accounts › Add an account › Colour 8 of 8, chosen (switched)
   - Colour 8 of 8, chosen: switched (no change shown), then back
-- `065.png` large-text: Settings › Accounts › Add an account › Save (over the page)
+- `066.png` large-text: Settings › Accounts › Add an account › Save (over the page)
   - Save: changed the page
-- `066.png` large-text: Settings › Accounts › Add an account › Counts towards Left to spend (switched)
+- `067.png` large-text: Settings › Accounts › Add an account › Counts towards Left to spend (switched)
   - Counts towards Left to spend: switched on, then back
-- `067.png` large-text: Settings › Accounts › Add an account › Saving account (switched)
+- `068.png` large-text: Settings › Accounts › Add an account › Saving account (switched)
   - Saving account: switched on, then back
   - (asked whether to save the changes: left without saving)
-- `068.png` large-text: Settings › Categories
+- `069.png` large-text: Settings › Categories
   - Categories: opened Categories
-- `069.png` large-text: Settings › Categories › Groceries, Spending
+- `070.png` large-text: Settings › Categories › Groceries, Spending
   - Groceries, Spending: opened Change a category
-- `070.png` large-text: Settings › Categories › Groceries, Spending › Spending (switched)
+- `071.png` large-text: Settings › Categories › Groceries, Spending › Spending (switched)
   - Spending: switched (no change shown), then back
-- `071.png` large-text: Settings › Categories › Groceries, Spending › Money in (switched)
+- `072.png` large-text: Settings › Categories › Groceries, Spending › Money in (switched)
   - Money in: switched on, then back
-- `072.png` large-text: Settings › Categories › Groceries, Spending › Bills (switched)
+- `073.png` large-text: Settings › Categories › Groceries, Spending › Bills (switched)
   - Bills: switched on, then back
-- `073.png` large-text: Settings › Categories › Groceries, Spending › Savings (switched)
+- `074.png` large-text: Settings › Categories › Groceries, Spending › Savings (switched)
   - Savings: switched on, then back
-- `074.png` large-text: Settings › Categories › Groceries, Spending › None (switched)
+- `075.png` large-text: Settings › Categories › Groceries, Spending › None (switched)
   - None: switched (no change shown), then back
-- `075.png` large-text: Settings › Categories › Groceries, Spending › Save (back to Categories)
+- `076.png` large-text: Settings › Categories › Groceries, Spending › Save (back to Categories)
   - Save: closed Change a category, back to Categories
   - (opened Change a category again to carry on)
   - (asked whether to save the changes: left without saving)
-- `076.png` large-text: Settings › Categories › Eating out, Spending
+- `077.png` large-text: Settings › Categories › Eating out, Spending
   - Eating out, Spending: opened Change a category
   - (asked whether to save the changes: left without saving)
-- `077.png` large-text: Settings › Categories › Petrol, Spending
+- `078.png` large-text: Settings › Categories › Petrol, Spending
   - Petrol, Spending: opened Change a category
   - (asked whether to save the changes: left without saving)
-- `078.png` large-text: Settings › Categories › Add a category
+- `079.png` large-text: Settings › Categories › Add a category
   - Add a category: opened Add a category
-- `079.png` large-text: Settings › Categories › Add a category › Spending (switched)
+- `080.png` large-text: Settings › Categories › Add a category › Spending (switched)
   - Spending: switched (no change shown), then back
-- `080.png` large-text: Settings › Categories › Add a category › Money in (switched)
+- `081.png` large-text: Settings › Categories › Add a category › Money in (switched)
   - Money in: switched on, then back
-- `081.png` large-text: Settings › Categories › Add a category › Bills (switched)
+- `082.png` large-text: Settings › Categories › Add a category › Bills (switched)
   - Bills: switched on, then back
-- `082.png` large-text: Settings › Categories › Add a category › Savings (switched)
+- `083.png` large-text: Settings › Categories › Add a category › Savings (switched)
   - Savings: switched on, then back
-- `083.png` large-text: Settings › Categories › Add a category › None (switched)
+- `084.png` large-text: Settings › Categories › Add a category › None (switched)
   - None: switched on, then back
-- `084.png` large-text: Settings › Categories › Add a category › Save (over the page)
+- `085.png` large-text: Settings › Categories › Add a category › Save (over the page)
   - Save: changed the page
   - (asked whether to save the changes: left without saving)
-- `085.png` large-text: Settings › Categories › Power, Spending
+- `086.png` large-text: Settings › Categories › Power, Spending
   - Power, Spending: opened Change a category
   - (asked whether to save the changes: left without saving)
-- `086.png` large-text: Settings › Categories › Pay, Money in
+- `087.png` large-text: Settings › Categories › Pay, Money in
   - Pay, Money in: opened Change a category
   - (asked whether to save the changes: left without saving)
-- `087.png` large-text: Settings › Bills and pay
+- `088.png` large-text: Settings › Bills and pay
   - Bills and pay: opened Bills and pay
-- `088.png` large-text: Settings › Bills and pay › Add a bill or pay
+- `089.png` large-text: Settings › Bills and pay › Add a bill or pay
   - Add a bill or pay: opened Add a bill or pay
-- `089.png` large-text: Settings › Bills and pay › Add a bill or pay › Expense (switched)
+- `090.png` large-text: Settings › Bills and pay › Add a bill or pay › Expense (switched)
   - Expense: switched (no change shown), then back
-- `090.png` large-text: Settings › Bills and pay › Add a bill or pay › Income (switched)
+- `091.png` large-text: Settings › Bills and pay › Add a bill or pay › Income (switched)
   - Income: switched on, then back
-- `091.png` large-text: Settings › Bills and pay › Add a bill or pay › Transfer (switched)
+- `092.png` large-text: Settings › Bills and pay › Add a bill or pay › Transfer (switched)
   - Transfer: switched on, then back
-- `092.png` large-text: Settings › Bills and pay › Add a bill or pay › Bills (switched)
+- `093.png` large-text: Settings › Bills and pay › Add a bill or pay › Bills (switched)
   - Bills: switched on, then back
-- `093.png` large-text: Settings › Bills and pay › Add a bill or pay › Spending (switched)
+- `094.png` large-text: Settings › Bills and pay › Add a bill or pay › Spending (switched)
   - Spending: switched (no change shown), then back
-- `094.png` large-text: Settings › Bills and pay › Add a bill or pay › Savings (switched)
+- `095.png` large-text: Settings › Bills and pay › Add a bill or pay › Savings (switched)
   - Savings: switched on, then back
-- `095.png` large-text: Settings › Bills and pay › Add a bill or pay › Category, None
+- `096.png` large-text: Settings › Bills and pay › Add a bill or pay › Category, None
   - Category, None: opened Pick a category
-- `096.png` large-text: Settings › Bills and pay › Add a bill or pay › Repeats, Every month (over the page)
+- `097.png` large-text: Settings › Bills and pay › Add a bill or pay › Repeats, Every month (over the page)
   - Repeats, Every month: opened a dialog
-- `097.png` large-text: Settings › Bills and pay › Add a bill or pay › Next one on, 18/12/2026 (over the page)
-  - Next one on, 18/12/2026: opened a dialog
-- `098.png` large-text: Settings › Bills and pay › Add a bill or pay › Save (over the page)
+- `098.png` large-text: Settings › Bills and pay › Add a bill or pay › Next one on, 19/12/2026 (over the page)
+  - Next one on, 19/12/2026: opened a dialog
+- `099.png` large-text: Settings › Bills and pay › Add a bill or pay › Save (over the page)
   - Save: changed the page
-- `099.png` large-text: Settings › Bills and pay › Add a bill or pay › Put it down by itself (switched)
+- `100.png` large-text: Settings › Bills and pay › Add a bill or pay › Put it down by itself (switched)
   - Put it down by itself: switched on, then back
-- `100.png` large-text: Settings › Savings goals
+- `101.png` large-text: Settings › Savings goals
   - Savings goals: opened Savings goals
-- `101.png` large-text: Settings › Savings goals › Add a goal
+- `102.png` large-text: Settings › Savings goals › Add a goal
   - Add a goal: opened Add a goal
-- `102.png` large-text: Settings › Savings goals › Add a goal › Bills (switched)
+- `103.png` large-text: Settings › Savings goals › Add a goal › Bills (switched)
   - Bills: switched on, then back
-- `103.png` large-text: Settings › Savings goals › Add a goal › Spending (switched)
+- `104.png` large-text: Settings › Savings goals › Add a goal › Spending (switched)
   - Spending: switched on, then back
-- `104.png` large-text: Settings › Savings goals › Add a goal › Savings (switched)
+- `105.png` large-text: Settings › Savings goals › Add a goal › Savings (switched)
   - Savings: switched on, then back
-- `105.png` large-text: Settings › Savings goals › Add a goal › None (switched)
+- `106.png` large-text: Settings › Savings goals › Add a goal › None (switched)
   - None: switched (no change shown), then back
-- `106.png` large-text: Settings › Savings goals › Add a goal › Want it by, No date (over the page)
+- `107.png` large-text: Settings › Savings goals › Add a goal › Want it by, No date (over the page)
   - Want it by, No date: opened a dialog
-- `107.png` large-text: Settings › Savings goals › Add a goal › Save (over the page)
+- `108.png` large-text: Settings › Savings goals › Add a goal › Save (over the page)
   - Save: changed the page
-- `108.png` large-text: Settings › Savings goals › Add a goal › Done (switched)
+- `109.png` large-text: Settings › Savings goals › Add a goal › Done (switched)
   - Done: switched on, then back
-- `109.png` large-text: Settings › Keeping track
+- `110.png` large-text: Settings › Keeping track
   - Keeping track: opened Keeping track
-- `110.png` large-text: Settings › Keeping track › Ways of keeping track, Both (over the page)
+- `111.png` large-text: Settings › Keeping track › Ways of keeping track, Both (over the page)
   - Ways of keeping track, Both: opened a dialog
-- `111.png` large-text: Settings › Keeping track › Budget period, Monthly (over the page)
+- `112.png` large-text: Settings › Keeping track › Budget period, Monthly (over the page)
   - Budget period, Monthly: opened a dialog
-- `112.png` large-text: Settings › Keeping track › Month starts on day, 1 (over the page)
+- `113.png` large-text: Settings › Keeping track › Month starts on day, 1 (over the page)
   - Month starts on day, 1: opened a dialog
-- `113.png` large-text: Settings › Keeping track › Roll over what is left (switched)
+- `114.png` large-text: Settings › Keeping track › Roll over what is left (switched)
   - Roll over what is left: switched (no change shown), then back
-- `114.png` large-text: Settings › Keeping track › Keep receipt photos (switched)
+- `115.png` large-text: Settings › Keeping track › Keep receipt photos (switched)
   - Keep receipt photos: switched on, then back
-- `115.png` large-text: Settings › Notifications
+- `116.png` large-text: Settings › Notifications
   - Notifications: opened Notifications
-- `116.png` large-text: Settings › Notifications › Bill reminders. The evening before a bill that doesn't put itself down (switched)
+- `117.png` large-text: Settings › Notifications › Bill reminders. The evening before a bill that doesn't put itself down (switched)
   - Bill reminders. The evening before a bill that doesn't put itself down: switched on, then back
-- `117.png` large-text: Settings › Notifications › Bill reminders (switched)
+- `118.png` large-text: Settings › Notifications › Bill reminders (switched)
   - Bill reminders: switched on, then back
-- `118.png` large-text: Settings › Notifications › Remind me at, 6:00 pm (over the page)
+- `119.png` large-text: Settings › Notifications › Remind me at, 6:00 pm (over the page)
   - Remind me at, 6:00 pm: opened a dialog
   - Notification settings: opened another app or Android's own screen
-- `119.png` large-text: Settings › Permissions
+- `120.png` large-text: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed. To scan receipts. The photo is read on this phone.: opened another app or Android's own screen
   - Notifications, Allowed. So Budget can remind you about bills coming up.: did nothing on screen
   - App permissions: opened another app or Android's own screen
-- `120.png` large-text: Settings › Make it yours
+- `121.png` large-text: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the Left to spend widget: opened another app or Android's own screen
-  - Widget style, Match the app: did nothing on screen
-- `121.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
+- `122.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `123.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `122.png` large-text: Settings › Make it yours › App colour (a list of 10)
+- `124.png` large-text: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `123.png` large-text: Settings › Make it yours › Accent (a list of 10)
+- `125.png` large-text: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `124.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `126.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched (no change shown), then back
-- `125.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+- `127.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `126.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+- `128.png` large-text: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `127.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
-  - Spacing, Normal: opened a dialog
-- `128.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Spacing, Normal: did nothing on screen
+- `129.png` large-text: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `129.png` large-text: Settings › Accessibility
+- `130.png` large-text: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `130.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+- `131.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `131.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `132.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `132.png` large-text: Settings › Accessibility › Bold text (switched)
+- `133.png` large-text: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `133.png` large-text: Settings › Accessibility › High contrast (switched)
+- `134.png` large-text: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `134.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `135.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `135.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+- `136.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `136.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+- `137.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `137.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `138.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `138.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+- `139.png` large-text: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `139.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `140.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `140.png` large-text: Settings › Accessibility › No swiping (switched)
+- `141.png` large-text: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `141.png` large-text: Settings › Accessibility › Less motion (switched)
+- `142.png` large-text: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `142.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `143.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `143.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+- `144.png` large-text: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `144.png` large-text: Settings › Language and region
+- `145.png` large-text: Settings › Language and region
   - Language and region: opened Language and region
-- `145.png` large-text: Settings › Language and region › Language, English (over the page)
+- `146.png` large-text: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `146.png` large-text: Settings › Language and region › Region, As the phone: Australia (a list of 9)
-  - Region, As the phone: Australia: opened a list of 9 choices
-- `147.png` large-text: Settings › Language and region › Format
+- `147.png` large-text: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `148.png` large-text: Settings › Language and region › Format
   - Format: opened Format
-- `148.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `149.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `149.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `150.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `150.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
-  - Currency, Region default: AUD: opened a list of 9 choices
-- `151.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `151.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `152.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `152.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `153.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `153.png` large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
-- `154.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `154.png` large-text: Settings › Language and region › Format › Date format, Region default: 19/12/2026 (over the page)
+  - Date format, Region default: 19/12/2026: opened a dialog
+- `155.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `155.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `156.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `156.png` large-text: Settings › Format
+- `157.png` large-text: Settings › Format
   - Format: opened Format
-- `157.png` large-text: Settings › Privacy and security
+- `158.png` large-text: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `158.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+- `159.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `159.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+- `160.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `160.png` large-text: Settings › Privacy and security › Offline mode (switched)
+- `161.png` large-text: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-  - Help: opened another app or Android's own screen
-- `161.png` large-text: Settings › About
+- `162.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `163.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `164.png` large-text: Settings › Privacy and security › Share privately (switched)
+  - Share privately: switched on, then back
+- `165.png` large-text: Settings › Privacy and security › Plain file names (switched)
+  - Plain file names: switched on, then back
+- `166.png` large-text: Settings › Privacy and security › Lock exports and backups (switched)
+  - Lock exports and backups: switched (no change shown), then back
+  - Help: did nothing on screen
+- `167.png` large-text: Settings › About
   - About: opened About
-- `162.png` large-text: Settings › About › App version, 0.22.0 (over the page)
+- `168.png` large-text: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `163.png` large-text: Settings › About › Core version, 0.31.2 (over the page)
-  - Core version, 0.31.2: changed the page
+- `169.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
-  - Privacy: did nothing on screen
+  - Privacy: opened another app or Android's own screen
   - Plenty Software: opened another app or Android's own screen
